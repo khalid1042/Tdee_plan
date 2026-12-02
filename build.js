@@ -63,7 +63,10 @@ function updateHtmlForRoute(html, route, routeData) {
   let updatedHtml = html;
   const slug = route.replace(/^\/|\/$/g, '').replace(/\//g, '-');
   const ogImageFilename = slug ? `og-${slug}.png` : 'mobile-final.png';
-  const ogImageUrl = `https://tdeecalculater.com/images/${ogImageFilename}`;
+  const ogImagePath = path.join(__dirname, 'images', ogImageFilename);
+  const ogImageUrl = fs.existsSync(ogImagePath)
+    ? `https://tdeecalculater.com/images/${ogImageFilename}`
+    : 'https://tdeecalculater.com/images/og-blog-what-is-tdee.png';
 
   // Update Title
   updatedHtml = updatedHtml.replace(/<title>.*<\/title>/, `<title>${routeData.title}</title>`);
@@ -86,8 +89,16 @@ function updateHtmlForRoute(html, route, routeData) {
   updatedHtml = updatedHtml.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://tdeecalculater.com${route}">`);
 
   const author = window.TDEEContent.author || 'By Khalid Rauf Khan, founder &amp; TDEE Calculator Team';
-  const pageDate = route === '/blog/how-to-calculate-tdee/' ? '2026-11-23' : '2026-11-19';
-  const pageDateFormatted = route === '/blog/how-to-calculate-tdee/' ? 'November 23, 2026' : (window.TDEEContent.lastUpdated || 'November 19, 2026');
+  const pageDate = routeData.dateModified || (route === '/blog/how-to-calculate-tdee/' ? '2026-11-23' : '2026-11-19');
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const formatIsoDate = (iso) => {
+    const parts = String(iso).split('-');
+    if (parts.length !== 3) return iso;
+    return `${MONTH_NAMES[parseInt(parts[1], 10) - 1]} ${parseInt(parts[2], 10)}, ${parts[0]}`;
+  };
+  const pageDateFormatted = routeData.dateModified
+    ? formatIsoDate(routeData.dateModified)
+    : (route === '/blog/how-to-calculate-tdee/' ? 'November 23, 2026' : (window.TDEEContent.lastUpdated || 'November 19, 2026'));
 
   const trustMetaHTML = `
       <div class="editorial-review-card trust-meta">
@@ -410,7 +421,7 @@ ${routeData.content}
   }
 
   // Inject Route-Specific Structured Data (JSON-LD)
-  const isArticlePage = route.startsWith('/blog/') || route === '/tdee-for-weight-gain/' || route === '/tdee-for-muscle-building/' || route === '/weight-gain/' || route === '/tdee-calculator-for-women-to-gain-weight/' || route === '/how-we-calculate/' || route === '/about/' || route === '/what-is-tdee/' || route === '/how-to-calculate-tdee/' || route === '/healthy-food-and-healthy-life/' || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/' || route === '/how-to-calibrate-tdee-with-weight-trends/' || route === '/activity-factor-questionnaire-for-lifting/' || route === '/tdee-calculator-with-rest-and-training-day-macros/';
+  const isArticlePage = (route.startsWith('/blog/') && route !== '/blog/') || route === '/tdee-for-weight-gain/' || route === '/tdee-for-muscle-building/' || route === '/weight-gain/' || route === '/tdee-calculator-for-women-to-gain-weight/' || route === '/how-we-calculate/' || route === '/about/' || route === '/what-is-tdee/' || route === '/how-to-calculate-tdee/' || route === '/healthy-food-and-healthy-life/' || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/' || route === '/how-to-calibrate-tdee-with-weight-trends/' || route === '/activity-factor-questionnaire-for-lifting/' || route === '/tdee-calculator-with-rest-and-training-day-macros/';
   const isCalcPage = route.includes('calculator') || route.includes('questionnaire') || route.includes('calibrate') || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/' || route === '/how-to-calibrate-tdee-with-weight-trends/' || route === '/activity-factor-questionnaire-for-lifting/';
   const fullUrl = `https://tdeecalculater.com${route}`;
   const pageTitle = (routeData.h1 || routeData.title);
@@ -444,8 +455,8 @@ ${routeData.content}
         {
           "@type": "ListItem",
           "position": 2,
-          "name": categoryName,
-          "item": fullUrl
+          "name": (route.startsWith('/blog/') && route !== '/blog/') ? 'Blog' : categoryName,
+          "item": (route.startsWith('/blog/') && route !== '/blog/') ? 'https://tdeecalculater.com/blog/' : fullUrl
         },
         {
           "@type": "ListItem",
@@ -531,7 +542,7 @@ ${routeData.content}
       "headline": pageTitle,
       "description": pageDesc,
       "mainEntityOfPage": fullUrl,
-      "datePublished": "2026-09-01",
+      "datePublished": routeData.datePublished || "2026-09-01",
       "dateModified": pageDate,
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -728,6 +739,7 @@ function generateSitemapXml() {
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
+  let urlCount = 0;
   for (const [route, conf] of Object.entries(sitemapConfig)) {
     xml += '  <url>\n';
     xml += `    <loc>https://tdeecalculater.com${route}</loc>\n`;
@@ -735,12 +747,26 @@ function generateSitemapXml() {
     xml += `    <changefreq>${conf.changefreq}</changefreq>\n`;
     xml += `    <priority>${conf.priority}</priority>\n`;
     xml += '  </url>\n';
+    urlCount++;
+  }
+
+  // Auto-add any canonical route missing from sitemapConfig (e.g. new daily blog posts)
+  for (const [route, routeData] of Object.entries(routes)) {
+    if (sitemapConfig[route] || !routeData) continue;
+    const lastmod = routeData.dateModified || routeData.datePublished || '2026-11-19';
+    xml += '  <url>\n';
+    xml += `    <loc>https://tdeecalculater.com${route}</loc>\n`;
+    xml += `    <lastmod>${lastmod}</lastmod>\n`;
+    xml += `    <changefreq>monthly</changefreq>\n`;
+    xml += `    <priority>0.7</priority>\n`;
+    xml += '  </url>\n';
+    urlCount++;
   }
 
   xml += '</urlset>\n';
 
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), xml, 'utf-8');
-  console.log(`Generated dynamic sitemap.xml with ${Object.keys(sitemapConfig).length} canonical URLs (honest lastmod mapping)`);
+  console.log(`Generated dynamic sitemap.xml with ${urlCount} canonical URLs (honest lastmod mapping)`);
 }
 
 generateSitemapXml();

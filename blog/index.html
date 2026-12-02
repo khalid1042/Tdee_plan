@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDEE Blog: Calorie, BMR & Metabolism Guides</title>
+  <meta name="description" content="Evidence-based TDEE guides on calories, BMR, metabolism and weight trends, plus free calculators to estimate and calibrate your daily calorie needs.">
+  <link rel="canonical" href="https://tdeecalculater.com/blog/">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="TDEE Blog: Calorie, BMR & Metabolism Guides">
+  <meta property="og:description" content="Evidence-based TDEE guides on calories, BMR, metabolism and weight trends, plus free calculators to estimate and calibrate your daily calorie needs.">
+  <meta property="og:url" content="https://tdeecalculater.com/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tdeecalculater.com/images/og-blog-what-is-tdee.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tdeecalculator">
+  <meta name="twitter:title" content="TDEE Blog: Calorie, BMR & Metabolism Guides">
+  <meta name="twitter:description" content="Evidence-based TDEE guides on calories, BMR, metabolism and weight trends, plus free calculators to estimate and calibrate your daily calorie needs.">
+  <meta name="twitter:image" content="https://tdeecalculater.com/images/og-blog-what-is-tdee.png">
+  
+  <!-- Sitemap Link for Crawlers -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+  <!-- Favicon and Brand Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Google Analytics 4 — Replace G-ESZDYY7BEF with your Measurement ID from https://analytics.google.com/ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESZDYY7BEF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ESZDYY7BEF', {
+      'anonymize_ip': true
+    });
+  </script>
+
+  <!-- Google AdSense Verification & Auto Ads -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2638057267027795"
+    crossorigin="anonymous"></script>
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Theme Initialization (Prevents flash of unstyled theme) -->
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('tdee_theme');
+      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- JSON-LD Structured Data Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": "https://tdeecalculater.com/#website",
+            "url": "https://tdeecalculater.com/",
+            "name": "TDEE Calculator",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Organization",
+            "@id": "https://tdeecalculater.com/#organization",
+            "name": "TDEE Calculator",
+            "url": "https://tdeecalculater.com/"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://tdeecalculater.com/blog/#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://tdeecalculater.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "TDEE Guides",
+                    "item": "https://tdeecalculater.com/blog/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "TDEE Guides & Blog",
+                    "item": "https://tdeecalculater.com/blog/"
+                }
+            ]
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/blog/#webpage",
+            "name": "TDEE Guides & Blog",
+            "url": "https://tdeecalculater.com/blog/",
+            "description": "Evidence-based TDEE guides on calories, BMR, metabolism and weight trends, plus free calculators to estimate and calibrate your daily calorie needs."
+        }
+    ]
+}
+  </script>
+</head>
+
+<body>
+
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="/" class="logo">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">TDEE<span>Calculator</span></div>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link active">Homepage</a></li>
+        <li class="nav-dropdown">
+          <span class="nav-link">Calculators ▼</span>
+          <div class="dropdown-menu">
+            <a href="/bmr-calculator/" class="dropdown-item">BMR Calculator</a>
+            <a href="/maintenance-calorie-calculator/" class="dropdown-item">Maintenance Calorie Calculator</a>
+            <a href="/calorie-deficit-calculator/" class="dropdown-item">Calorie Deficit Calculator</a>
+            <a href="/calorie-surplus-calculator/" class="dropdown-item">Calorie Surplus Calculator</a>
+            <a href="/tdee-for-weight-gain/" class="dropdown-item">Weight Gain Calculator</a>
+            <a href="/macro-calculator/" class="dropdown-item">Macro Calculator</a>
+            <a href="/calories-burned-calculator/" class="dropdown-item">Calories Burned Calculator</a>
+            <a href="/tdee-calculator-rest-training-day-macros/" class="dropdown-item">Rest &amp; Training Day Macros</a>
+            <a href="/calibrate-tdee-weight-trends/" class="dropdown-item">Adaptive Calibration Lab</a>
+            <a href="/accurate-activity-factor-questionnaire/" class="dropdown-item">Activity Factor Questionnaire</a>
+          </div>
+        </li>
+        <li class="nav-dropdown">
+          <span class="nav-link">TDEE Guides ▼</span>
+          <div class="dropdown-menu">
+            <a href="/blog/what-is-tdee/" class="dropdown-item">What Is TDEE?</a>
+            <a href="/blog/how-to-calculate-tdee/" class="dropdown-item">How to Calculate TDEE</a>
+            <a href="/tdee-for-weight-gain/" class="dropdown-item">TDEE for Weight Gain</a>
+            <a href="/tdee-for-muscle-building/" class="dropdown-item">TDEE for Muscle Building</a>
+            <a href="/healthy-food-and-healthy-life/" class="dropdown-item">Healthy Food & Healthy Life</a>
+            <a href="/blog/tdee-vs-bmr/" class="dropdown-item">TDEE vs BMR</a>
+            <a href="/blog/tdee-for-weight-loss/" class="dropdown-item">TDEE for Weight Loss</a>
+            <a href="/blog/mifflin-st-jeor-equation/" class="dropdown-item">Mifflin-St Jeor Equation</a>
+          </div>
+        </li>
+        <li><a href="/how-we-calculate/" class="nav-link">Methodology</a></li>
+        <li><a href="/about/" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark theme" title="Toggle Light / Dark Mode">
+          <span class="theme-icon moon">🌙</span>
+          <span class="theme-icon sun">☀️</span>
+        </button>
+        <a href="/calibrate-tdee-weight-trends/" class="header-cta">Calibrate TDEE</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Main Homepage Workspace -->
+  
+  <!-- Dynamic Container for SPA Silo Pages -->
+  <div id="silo-container" class="container content-section">
+    <div class="article-body">
+      <span id="silo-category" class="hero-badge">TDEE Guides</span>
+      <h1 id="silo-title" style="margin: 1rem 0 0.5rem;">TDEE Guides & Blog</h1>
+      <div class="article-byline" style="margin: 0.5rem 0 1.25rem; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+        By <a href="/about/" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">Khalid Rauf Khan</a>, founder of TDEE Calculator &mdash; formulas based on Mifflin-St Jeor (1990, PubMed) and peer-reviewed sources. Last reviewed <time datetime="2026-12-02">December 2, 2026</time>.
+      </div>
+      
+      <div class="editorial-review-card trust-meta">
+        <div class="review-badges-strip">
+          <span class="review-badge-verified">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Evidence-Based Methodology
+          </span>
+          <span class="review-badge-board">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Peer-Reviewed Literature Cited
+          </span>
+        </div>
+        <div class="reviewer-profile-body">
+          <div class="reviewer-avatar-slot" aria-hidden="true">🔬</div>
+          <div class="reviewer-info-slot">
+            <div class="reviewer-role-title">Clinical &amp; Evidence-Based Methodology</div>
+            <div class="reviewer-board-name">TDEE Calculator Scientific &amp; Editorial Methodology</div>
+            <p class="reviewer-bio">
+              Formulas, metabolic equations, and macronutrient algorithms are developed strictly from peer-reviewed clinical energy expenditure literature (Mifflin-St Jeor 1990, Katch-McArdle, Levine NEAT research) and indirect calorimetry human trials indexed in PubMed and NCBI Bookshelf.
+            </p>
+          </div>
+        </div>
+        <div class="review-meta-grid">
+          <div class="review-meta-item">
+            <strong>✍️ Editorial Attribution:</strong> <span>By Khalid Rauf Khan, founder &amp; TDEE Calculator Team</span>
+          </div>
+          <div class="review-meta-item">
+            <strong>🔬 Methodology:</strong> <a href="/how-we-calculate/">Peer-Reviewed Equations (Mifflin &amp; Katch)</a>
+          </div>
+          <div class="review-meta-item">
+            <strong>📅 Last Clinically Reviewed:</strong> <time datetime="2026-12-02">December 2, 2026</time>
+          </div>
+          <div class="review-meta-item">
+            <strong>📋 Standards &amp; Safety:</strong> <a href="/editorial-policy/">Editorial Standards</a> &bull; <a href="/disclaimer/">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+  
+      <div id="silo-calculator-mount"></div>
+      <div id="silo-body" class="article-body">
+<div class="quick-answer-card direct-answer-box" style="margin: 1.25rem 0 1.75rem; padding: 1.25rem 1.5rem; background: var(--bg-secondary); border-left: 4px solid var(--accent-cyan); border-radius: 8px;">
+  <p style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); margin-bottom: 0.4rem;">⚡ Start Here: TDEE Guides &amp; Blog</p>
+  <p style="font-size: 1.02rem; line-height: 1.6; color: var(--text-primary); margin: 0;">
+    This blog collects our evidence-based guides on Total Daily Energy Expenditure (TDEE), Basal Metabolic Rate (BMR), calorie targets, and metabolism. Start with the core guides below, then use the free calculators to estimate your own daily calorie needs and check the estimate against your real weight trend.
+  </p>
+</div>
+<p class="lead-paragraph">A TDEE calculator gives you a starting estimate, not an exact measurement. These guides explain where the number comes from, how accurate it is, and how to adjust it using real-world results instead of guesswork.</p>
+
+<h2>Core TDEE Guides</h2>
+<div class="about-calculator-card">
+  <ul>
+    <li><a href="/blog/what-is-tdee/">What Is TDEE?</a> &ndash; Total Daily Energy Expenditure explained, including its four components: BMR, NEAT, TEF, and exercise activity.</li>
+    <li><a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a> &ndash; Step-by-step formula, activity multipliers, unit conversions, and worked examples for men and women.</li>
+    <li><a href="/blog/tdee-vs-bmr/">TDEE vs BMR</a> &ndash; The key differences between resting burn and total daily burn, and which number to use for calorie planning.</li>
+    <li><a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a> &ndash; How to turn your TDEE into a safe, sustainable calorie deficit with tiered deficit speeds.</li>
+    <li><a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor Equation</a> &ndash; The clinical formula behind our calculators, its accuracy, and how to calculate it by hand.</li>
+  </ul>
+</div>
+
+<h2>Latest Guide</h2>
+<div class="about-calculator-card">
+  <ul>
+    <li><a href="/blog/apple-watch-calories-vs-tdee/">Apple Watch Calories vs TDEE</a> &ndash; Why your watch burn number differs from your TDEE, how large wearable calorie errors are in studies, and how to use your watch correctly.</li>
+  </ul>
+</div>
+
+<h2>Free Calculators</h2>
+<p>Read a guide, then run your own numbers. Every calculator below uses the same peer-reviewed equations explained in the guides:</p>
+<div class="about-calculator-card">
+  <ul>
+    <li><a href="/">TDEE Calculator</a> &ndash; Estimate your total daily calorie burn from age, sex, height, weight, and activity level.</li>
+    <li><a href="/bmr-calculator/">BMR Calculator</a> &ndash; Calculate your resting metabolic rate with the Mifflin-St Jeor equation.</li>
+    <li><a href="/maintenance-calorie-calculator/">Maintenance Calorie Calculator</a> &ndash; Find the daily intake that keeps your body weight stable.</li>
+    <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a> &ndash; Set a safe fat-loss calorie target below your TDEE.</li>
+    <li><a href="/macro-calculator/">Macro Calculator</a> &ndash; Split your calorie target into protein, carbohydrate, and fat grams.</li>
+    <li><a href="/calibrate-tdee-weight-trends/">Adaptive TDEE Calibration Lab</a> &ndash; Compare your formula estimate with 14&ndash;28 days of real intake and weight data.</li>
+  </ul>
+</div>
+
+<div class="takeaway-callout-box">
+  <p><strong>How to use this blog:</strong></p>
+  <p>Calculate your TDEE, pick a calorie target for your goal, then track your intake and morning weight for 14 to 28 days. If your weight trend does not match your goal, adjust the target &mdash; your observed trend is more reliable than any single formula or wearable estimate.</p>
+</div>
+
+<p><strong>Important:</strong> These guides are for general educational purposes only and do not constitute medical advice. Calorie estimates cannot account for individual medical conditions, medications, or metabolic differences.</p>
+      </div>
+      <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
+        <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>
+      </div>
+    </div>
+  </div>
+  
+<!-- Footer with Full 13-Silo Navigation Link Tree -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-tree">
+        <div class="footer-col">
+          <h4>1. Core Calculators</h4>
+          <ul>
+            <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+            <li><a href="/maintenance-calorie-calculator/">Maintenance Calorie Calculator</a></li>
+            <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+            <li><a href="/calorie-surplus-calculator/">Calorie Surplus Calculator</a></li>
+            <li><a href="/tdee-for-weight-gain/">Weight Gain Calculator</a></li>
+            <li><a href="/macro-calculator/">Macro Calculator</a></li>
+            <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+            <li><a href="/tdee-calculator-rest-training-day-macros/">Rest &amp; Training Day Macros</a></li>
+            <li><a href="/calibrate-tdee-weight-trends/">Adaptive Calibration Lab</a></li>
+            <li><a href="/accurate-activity-factor-questionnaire/">Activity Factor Questionnaire</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>2. TDEE Guides</h4>
+          <ul>
+            <li><a href="/blog/what-is-tdee/">What Is TDEE?</a></li>
+            <li><a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a></li>
+            <li><a href="/tdee-for-weight-gain/">TDEE for Weight Gain</a></li>
+            <li><a href="/tdee-for-muscle-building/">TDEE for Muscle Building</a></li>
+            <li><a href="/healthy-food-and-healthy-life/">Healthy Food & Healthy Life</a></li>
+            <li><a href="/blog/tdee-vs-bmr/">TDEE vs BMR</a></li>
+            <li><a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a></li>
+            <li><a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor Equation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>3. Methodology & Science</h4>
+          <ul>
+            <li><a href="/how-we-calculate/">Calculation Methodology</a></li>
+            <li><a href="/sources/">Sources & References</a></li>
+            <li><a href="/editorial-policy/">Editorial Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>4. Trust & Authority</h4>
+          <ul>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+            <li><a href="/how-we-calculate/">How We Calculate</a></li>
+            <li><a href="/sources/">Scientific Sources</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>5. Legal Pages</h4>
+          <ul>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+            <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; max-width: 800px; margin-left: auto; margin-right: auto; text-align: center;"><strong>Disclaimer:</strong> This calculator provides estimates for general informational purposes. Individual calorie needs can vary. If you have a medical condition, are pregnant, have specific dietary needs, or are unsure about your calorie requirements, consider speaking with a qualified healthcare professional.</p>
+        <p>© 2026 TDEECalculator. All rights reserved. Evidence-based energy expenditure tools.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Created and developed by <a href="https://www.sntechweb.com/software-house-b17-islamabad" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none; font-weight: bold;">SN Tech</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Fitness & TDEE Assistant Chatbot Widget -->
+  <button id="chat-trigger" class="chat-trigger-btn" aria-label="Open AI Fitness Assistant">
+    <span class="chat-trigger-icon">🤖</span>
+    <span class="chat-trigger-text">AI Assistant</span>
+    <span class="chat-online-dot"></span>
+  </button>
+
+  <div id="chat-window" class="chat-window-card">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <div class="chat-title">Metabolic AI Assistant</div>
+          <div class="chat-status"><span class="status-dot"></span> Online · Evidence-based</div>
+        </div>
+      </div>
+      <button id="chat-close-btn" class="chat-close-btn" aria-label="Close Chat">&times;</button>
+    </div>
+
+    <div id="chat-messages" class="chat-messages-container">
+      <div class="chat-msg bot-msg">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble">
+          👋 Hello! I am your <strong>Metabolic AI Assistant</strong>. Ask me anything about TDEE, BMR, fat loss deficits, macros, or share your age, height, and weight for an instant estimate!
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-chips-row">
+      <button class="chat-chip" data-prompt="What is TDEE?">What is TDEE?</button>
+      <button class="chat-chip" data-prompt="TDEE vs BMR">TDEE vs BMR</button>
+      <button class="chat-chip" data-prompt="How to lose fat?">Fat Loss Deficit</button>
+      <button class="chat-chip" data-prompt="How much protein?">Protein & Macros</button>
+    </div>
+
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask a question or enter age/weight/height..." autocomplete="off">
+      <button id="chat-send-btn" class="chat-send-btn" aria-label="Send message">➔</button>
+    </div>
+  </div>
+
+  <!-- AI Referral Traffic Analytics Helper -->
+  <script>
+    (function() {
+      var ref = document.referrer || '';
+      if (ref) {
+        var aiPlatforms = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'gemini.google.com', 'claude.ai', 'copilot.microsoft.com'];
+        for (var i = 0; i < aiPlatforms.length; i++) {
+          if (ref.indexOf(aiPlatforms[i]) !== -1) {
+            if (window.gtag) {
+              window.gtag('event', 'ai_referral', { 'ai_source': aiPlatforms[i], 'referrer_url': ref });
+            }
+            try { sessionStorage.setItem('tdee_ai_referrer', aiPlatforms[i]); } catch(e) {}
+            break;
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Application Logic Modules -->
+  <script src="/js/calculator.js"></script>
+  <script src="/js/extras.js"></script>
+  <script src="/js/calibration.js"></script>
+  <script src="/js/diagnostic.js"></script>
+  <script src="/js/healthy-life.js"></script>
+  <script src="/js/content.js"></script>
+  <script src="/js/chatbot.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
