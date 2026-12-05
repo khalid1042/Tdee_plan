@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEAT and Daily Steps: The Hidden Half of Your TDEE</title>
+  <meta name="description" content="NEAT is the calories you burn outside workouts — walking, standing, fidgeting. See how daily steps change your TDEE and how many steps actually matter.">
+  <link rel="canonical" href="https://tdeecalculater.com/blog/neat-and-daily-steps/">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="NEAT and Daily Steps: The Hidden Half of Your TDEE">
+  <meta property="og:description" content="NEAT is the calories you burn outside workouts — walking, standing, fidgeting. See how daily steps change your TDEE and how many steps actually matter.">
+  <meta property="og:url" content="https://tdeecalculater.com/blog/neat-and-daily-steps/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tdeecalculater.com/images/og-blog-what-is-tdee.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tdeecalculator">
+  <meta name="twitter:title" content="NEAT and Daily Steps: The Hidden Half of Your TDEE">
+  <meta name="twitter:description" content="NEAT is the calories you burn outside workouts — walking, standing, fidgeting. See how daily steps change your TDEE and how many steps actually matter.">
+  <meta name="twitter:image" content="https://tdeecalculater.com/images/og-blog-what-is-tdee.png">
+  
+  <!-- Sitemap Link for Crawlers -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+  <!-- Favicon and Brand Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Google Analytics 4 — Replace G-ESZDYY7BEF with your Measurement ID from https://analytics.google.com/ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESZDYY7BEF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ESZDYY7BEF', {
+      'anonymize_ip': true
+    });
+  </script>
+
+  <!-- Google AdSense Verification & Auto Ads -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2638057267027795"
+    crossorigin="anonymous"></script>
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Theme Initialization (Prevents flash of unstyled theme) -->
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('tdee_theme');
+      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- JSON-LD Structured Data Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": "https://tdeecalculater.com/#website",
+            "url": "https://tdeecalculater.com/",
+            "name": "TDEE Calculator",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Organization",
+            "@id": "https://tdeecalculater.com/#organization",
+            "name": "TDEE Calculator",
+            "url": "https://tdeecalculater.com/"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://tdeecalculater.com/blog/neat-and-daily-steps/#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://tdeecalculater.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Blog",
+                    "item": "https://tdeecalculater.com/blog/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "NEAT and Daily Steps Explained: The Hidden Half of Your TDEE",
+                    "item": "https://tdeecalculater.com/blog/neat-and-daily-steps/"
+                }
+            ]
+        },
+        {
+            "@type": "Article",
+            "@id": "https://tdeecalculater.com/blog/neat-and-daily-steps/#article",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "headline": "NEAT and Daily Steps Explained: The Hidden Half of Your TDEE",
+            "description": "NEAT is the calories you burn outside workouts — walking, standing, fidgeting. See how daily steps change your TDEE and how many steps actually matter.",
+            "mainEntityOfPage": "https://tdeecalculater.com/blog/neat-and-daily-steps/",
+            "datePublished": "2026-12-05",
+            "dateModified": "2026-12-05",
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [
+                    ".quick-answer-card",
+                    ".takeaway-callout-box",
+                    ".equation-box"
+                ]
+            },
+            "about": [
+                {
+                    "@type": "Thing",
+                    "name": "Total Daily Energy Expenditure",
+                    "sameAs": "https://en.wikipedia.org/wiki/Energy_expenditure"
+                },
+                {
+                    "@type": "Thing",
+                    "name": "Basal Metabolic Rate",
+                    "sameAs": "https://en.wikipedia.org/wiki/Basal_metabolic_rate"
+                }
+            ],
+            "mentions": [
+                {
+                    "@type": "Thing",
+                    "name": "Mifflin-St Jeor Equation",
+                    "sameAs": "https://www.wikidata.org/wiki/Q809748"
+                },
+                {
+                    "@type": "Thing",
+                    "name": "Physical Activity Level",
+                    "sameAs": "https://en.wikipedia.org/wiki/Physical_activity_level"
+                },
+                {
+                    "@type": "Thing",
+                    "name": "Calorie",
+                    "sameAs": "https://en.wikipedia.org/wiki/Calorie"
+                }
+            ],
+            "author": [
+                {
+                    "@type": "Person",
+                    "name": "Khalid Rauf Khan",
+                    "jobTitle": "Founder",
+                    "url": "https://tdeecalculater.com/about/"
+                },
+                {
+                    "@type": "Organization",
+                    "name": "TDEE Calculator Team",
+                    "url": "https://tdeecalculater.com/about/"
+                }
+            ],
+            "publisher": {
+                "@id": "https://tdeecalculater.com/#organization"
+            },
+            "image": "https://tdeecalculater.com/images/og-blog-what-is-tdee.png"
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/blog/neat-and-daily-steps/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What does NEAT stand for?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "NEAT stands for non-exercise activity thermogenesis: all the calories you burn from movement that is not deliberate exercise, including walking, standing, housework, and fidgeting (PubMed [1])."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How many calories does 10,000 steps burn?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Roughly 200 net calories at 60 kg, 233 at 70 kg, 267 at 80 kg, and 300 at 90 kg (ACSM equation, 70 cm step). Watches report higher gross figures including resting burn."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is 10,000 steps a day necessary?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. A meta-analysis of 47,471 adults found mortality risk levelled off around 6,000&ndash;8,000 steps for people 60 and over and 8,000&ndash;10,000 for younger adults (PubMed [3]). Extra steps still burn extra calories, but the health gains flatten."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does a standing desk burn many calories?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Standing burns only about 0.15 kcal per minute more than sitting, so six hours of standing adds roughly 54 kcal a day for a 65 kg person (PubMed [4]). Walking breaks add far more than standing still."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why did my weight loss stall even though I still work out?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "NEAT often falls during dieting &mdash; you sit more and step less without noticing, shrinking your deficit. Recheck daily steps and recalculate TDEE at your new weight before cutting food further."
+                    }
+                }
+            ]
+        }
+    ]
+}
+  </script>
+</head>
+
+<body>
+
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="/" class="logo">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">TDEE<span>Calculator</span></div>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link active">Homepage</a></li>
+        <li class="nav-dropdown">
+          <span class="nav-link">Calculators ▼</span>
+          <div class="dropdown-menu">
+            <a href="/bmr-calculator/" class="dropdown-item">BMR Calculator</a>
+            <a href="/maintenance-calorie-calculator/" class="dropdown-item">Maintenance Calorie Calculator</a>
+            <a href="/calorie-deficit-calculator/" class="dropdown-item">Calorie Deficit Calculator</a>
+            <a href="/calorie-surplus-calculator/" class="dropdown-item">Calorie Surplus Calculator</a>
+            <a href="/tdee-for-weight-gain/" class="dropdown-item">Weight Gain Calculator</a>
+            <a href="/macro-calculator/" class="dropdown-item">Macro Calculator</a>
+            <a href="/calories-burned-calculator/" class="dropdown-item">Calories Burned Calculator</a>
+            <a href="/tdee-calculator-rest-training-day-macros/" class="dropdown-item">Rest &amp; Training Day Macros</a>
+            <a href="/calibrate-tdee-weight-trends/" class="dropdown-item">Adaptive Calibration Lab</a>
+            <a href="/accurate-activity-factor-questionnaire/" class="dropdown-item">Activity Factor Questionnaire</a>
+          </div>
+        </li>
+        <li class="nav-dropdown">
+          <span class="nav-link">TDEE Guides ▼</span>
+          <div class="dropdown-menu">
+            <a href="/blog/what-is-tdee/" class="dropdown-item">What Is TDEE?</a>
+            <a href="/blog/how-to-calculate-tdee/" class="dropdown-item">How to Calculate TDEE</a>
+            <a href="/tdee-for-weight-gain/" class="dropdown-item">TDEE for Weight Gain</a>
+            <a href="/tdee-for-muscle-building/" class="dropdown-item">TDEE for Muscle Building</a>
+            <a href="/healthy-food-and-healthy-life/" class="dropdown-item">Healthy Food & Healthy Life</a>
+            <a href="/blog/tdee-vs-bmr/" class="dropdown-item">TDEE vs BMR</a>
+            <a href="/blog/tdee-for-weight-loss/" class="dropdown-item">TDEE for Weight Loss</a>
+            <a href="/blog/mifflin-st-jeor-equation/" class="dropdown-item">Mifflin-St Jeor Equation</a>
+          </div>
+        </li>
+        <li><a href="/how-we-calculate/" class="nav-link">Methodology</a></li>
+        <li><a href="/about/" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark theme" title="Toggle Light / Dark Mode">
+          <span class="theme-icon moon">🌙</span>
+          <span class="theme-icon sun">☀️</span>
+        </button>
+        <a href="/calibrate-tdee-weight-trends/" class="header-cta">Calibrate TDEE</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Main Homepage Workspace -->
+  
+  <!-- Dynamic Container for SPA Silo Pages -->
+  <div id="silo-container" class="container content-section">
+    <div class="article-body">
+      <span id="silo-category" class="hero-badge">TDEE Guides</span>
+      <h1 id="silo-title" style="margin: 1rem 0 0.5rem;">NEAT and Daily Steps Explained: The Hidden Half of Your TDEE</h1>
+      <div class="article-byline" style="margin: 0.5rem 0 1.25rem; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+        By <a href="/about/" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">Khalid Rauf Khan</a>, founder of TDEE Calculator &mdash; formulas based on Mifflin-St Jeor (1990, PubMed) and peer-reviewed sources. Last reviewed <time datetime="2026-12-05">December 5, 2026</time>.
+      </div>
+      
+      <div class="editorial-review-card trust-meta">
+        <div class="review-badges-strip">
+          <span class="review-badge-verified">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Evidence-Based Methodology
+          </span>
+          <span class="review-badge-board">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Peer-Reviewed Literature Cited
+          </span>
+        </div>
+        <div class="reviewer-profile-body">
+          <div class="reviewer-avatar-slot" aria-hidden="true">🔬</div>
+          <div class="reviewer-info-slot">
+            <div class="reviewer-role-title">Clinical &amp; Evidence-Based Methodology</div>
+            <div class="reviewer-board-name">TDEE Calculator Scientific &amp; Editorial Methodology</div>
+            <p class="reviewer-bio">
+              Formulas, metabolic equations, and macronutrient algorithms are developed strictly from peer-reviewed clinical energy expenditure literature (Mifflin-St Jeor 1990, Katch-McArdle, Levine NEAT research) and indirect calorimetry human trials indexed in PubMed and NCBI Bookshelf.
+            </p>
+          </div>
+        </div>
+        <div class="review-meta-grid">
+          <div class="review-meta-item">
+            <strong>✍️ Editorial Attribution:</strong> <span>By Khalid Rauf Khan, founder &amp; TDEE Calculator Team</span>
+          </div>
+          <div class="review-meta-item">
+            <strong>🔬 Methodology:</strong> <a href="/how-we-calculate/">Peer-Reviewed Equations (Mifflin &amp; Katch)</a>
+          </div>
+          <div class="review-meta-item">
+            <strong>📅 Last Clinically Reviewed:</strong> <time datetime="2026-12-05">December 5, 2026</time>
+          </div>
+          <div class="review-meta-item">
+            <strong>📋 Standards &amp; Safety:</strong> <a href="/editorial-policy/">Editorial Standards</a> &bull; <a href="/disclaimer/">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+  
+      <div id="silo-calculator-mount"></div>
+      <div id="silo-body" class="article-body">
+<div class="quick-answer-card direct-answer-box" style="margin: 1.25rem 0 1.75rem; padding: 1.25rem 1.5rem; background: var(--bg-secondary); border-left: 4px solid var(--accent-cyan); border-radius: 8px;">
+  <p style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); margin-bottom: 0.4rem;">⚡ Quick Answer: NEAT and Daily Steps</p>
+  <p style="font-size: 1.02rem; line-height: 1.6; color: var(--text-primary); margin: 0;">
+    NEAT is every calorie burned outside workouts: walking, standing, chores, fidgeting. It ranges from about 15% of daily burn in sedentary people to over 50% in active workers, and can differ by up to 2,000 calories a day between similar-sized people. At 70 kg, 10,000 steps burn roughly 230 extra calories.
+  </p>
+</div>
+<p class="lead-paragraph">Two people with the same weight, height, and gym routine can have very different calorie needs. The usual reason is not a &ldquo;fast metabolism&rdquo; &mdash; it is how much they move in the other 23 hours.</p>
+
+<div class="takeaway-callout-box">
+  <p><strong>Core Concept:</strong></p>
+  <p>Workouts are a small slice of daily burn. NEAT &mdash; movement you never log &mdash; is the biggest, most variable slice, so daily steps change your real TDEE more than most people expect.</p>
+</div>
+
+<h2>What Is NEAT, and Where Does It Sit in Your TDEE?</h2>
+<p>NEAT stands for non-exercise activity thermogenesis: energy spent on everything that is not sleeping, eating, or deliberate exercise &mdash; walking to the bus, standing at work, carrying shopping, cleaning, and fidgeting. Mayo Clinic researcher James Levine, who coined the term, defines it as the expenditure of all physical activities other than volitional sporting-like exercise (PubMed [1]).</p>
+<p>Your <a href="/blog/what-is-tdee/">total daily energy expenditure</a> has four parts: basal metabolic rate (BMR) at rest, the thermic effect of food, planned exercise, and NEAT. For most people NEAT beats workout burn, because it runs all day instead of one hour.</p>
+
+<h2>How Big Is NEAT Compared With Exercise?</h2>
+<p>Levine&rsquo;s reviews put NEAT at roughly 15% of daily expenditure in sedentary people and over 50% in highly active workers (PubMed [2]). Between two similar-sized people it can vary by up to 2,000 kcal per day with occupation and leisure activity (PubMed [1]) &mdash; no realistic resting-metabolism difference comes close.</p>
+<p>NEAT also explains why people respond so differently to overeating: in Levine&rsquo;s supervised overfeeding work, volunteers who gained the least fat were those whose everyday movement rose the most (PubMed [1]). It works in reverse while dieting &mdash; spontaneous movement often falls unnoticed, quietly shrinking your deficit. That is one reason to <a href="/blog/when-to-recalculate-tdee/">recalculate your TDEE</a> as weight and habits change.</p>
+<p>Posture alone separates people. Adults with obesity sat about 2.5 hours per day more than sedentary lean counterparts, and adopting the leaner movement pattern was estimated to expend an additional 350 kcal per day (PubMed [5]) &mdash; accumulated from hundreds of small movements, not one workout.</p>
+
+<h2>How Many Calories Do Daily Steps Burn?</h2>
+<p>On level ground, the standard ACSM walking equation puts the extra cost of walking at about 0.48 kcal per kilogram of body weight per kilometre, whatever your walking speed. With a typical 70 cm step, 1,000 steps cover about 0.7 km. The table below shows the extra (net) calories &mdash; the burn above what you would spend resting for the same time &mdash; calculated from that equation and checked with our <a href="/">TDEE Calculator</a> inputs.</p>
+<table>
+  <thead>
+    <tr><th>Body weight</th><th>2,000 steps</th><th>5,000 steps</th><th>8,000 steps</th><th>10,000 steps</th><th>12,000 steps</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>60 kg</td><td>40 kcal</td><td>100 kcal</td><td>160 kcal</td><td>200 kcal</td><td>240 kcal</td></tr>
+    <tr><td>70 kg</td><td>47 kcal</td><td>117 kcal</td><td>187 kcal</td><td>233 kcal</td><td>280 kcal</td></tr>
+    <tr><td>80 kg</td><td>53 kcal</td><td>133 kcal</td><td>213 kcal</td><td>267 kcal</td><td>320 kcal</td></tr>
+    <tr><td>90 kg</td><td>60 kcal</td><td>150 kcal</td><td>240 kcal</td><td>300 kcal</td><td>360 kcal</td></tr>
+  </tbody>
+</table>
+<p>Two cautions. These are net figures: watches usually report gross calories including resting burn, so watch totals look higher &mdash; our <a href="/blog/apple-watch-calories-vs-tdee/">Apple Watch calories guide</a> explains that gap. And step length varies with height, while hills, stairs, and loads cost more than the flat-ground equation. Treat the table as a planning estimate and verify with your weight trend.</p>
+<p>Practically: adding 3,000 steps a day at 70 kg adds about 70 net calories a day (roughly 490 a week) &mdash; about a third of a typical 500-calorie deficit, earned without a workout.</p>
+
+<h2>How Many Steps a Day Actually Matter for Health?</h2>
+<p>The 10,000-step target began as marketing, not research. A 2022 meta-analysis in <em>The Lancet Public Health</em> pooled 15 cohorts with 47,471 adults: mortality risk fell as steps rose, levelling off at about 6,000&ndash;8,000 steps per day for adults 60 and over and 8,000&ndash;10,000 for younger adults (PubMed [3]). Versus the lowest-step group (median 3,553 steps), higher groups had hazard ratios of 0.60, 0.55, and 0.47 (PubMed [3]).</p>
+<p>For calories, more steps keep burning more even past those plateaus &mdash; the plateau is about mortality risk, not energy cost. But you do not need 10,000 steps for most of the health benefit: moving from 3,500 to 7,000 captures much of it.</p>
+
+<h2>Does Standing Instead of Sitting Burn Many Calories?</h2>
+<p>Less than standing-desk marketing suggests. A meta-analysis of 46 studies (1,184 participants) found standing burns only 0.15 kcal per minute more than sitting &mdash; 0.19 in men, 0.10 in women (PubMed [4]). Six hours of standing instead of sitting adds about 54 kcal a day at 65 kg (PubMed [4]).</p>
+<p>Standing helps mainly because people who stand also shift, walk, and fidget more &mdash; total time upright and moving is the real prize, worth up to roughly 350 kcal a day between movement patterns (PubMed [5]). A standing desk is a nudge, not a workout; short walks beat standing still.</p>
+
+<h2>How Do Steps Change Your TDEE Estimate?</h2>
+<p>Activity multipliers are where NEAT enters most calculators. Take a 35-year-old woman, 165 cm, 70 kg. The <a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor equation</a> gives a BMR of 1,395 kcal (PubMed [6]). At a sedentary multiplier of 1.2 her TDEE is 1,674 kcal; at light activity (1.375) it is 1,918; at moderate (1.55) it is 2,163. The 489-calorie gap between sedentary and moderate is mostly NEAT &mdash; steps, job movement, and chores &mdash; not formal exercise.</p>
+<p>Picking the right multiplier therefore matters more than small formula differences. A desk worker averaging 4,000 steps fits the sedentary or light factor even with three weekly workouts; if your job keeps you walking, read our <a href="/blog/tdee-for-physical-jobs/">TDEE for physical jobs guide</a> first. When in doubt, pick the lower factor, eat to it for two weeks, and let your 7-day average weight correct the estimate &mdash; the method in our <a href="/blog/how-to-calculate-tdee/">how to calculate TDEE guide</a>.</p>
+
+<h2>How Can You Raise NEAT Without More Workouts?</h2>
+<ul>
+  <li><strong>Anchor steps to habits:</strong> a 10-minute walk after meals adds roughly 1,000 steps each time.</li>
+  <li><strong>Make sitting the exception:</strong> walk during calls, take stairs for a floor or two, park farther away.</li>
+  <li><strong>Raise your floor:</strong> going from 3,500 to 7,000 steps captures most of the health benefit (PubMed [3]) and adds about 80&ndash;115 net calories a day at 70&ndash;80 kg.</li>
+  <li><strong>Track the trend:</strong> weekly average steps predict your real activity level better than any single day.</li>
+</ul>
+<p>None of this replaces structured exercise for fitness or muscle. It closes the gap between the TDEE you calculated and the one you actually live.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What does NEAT stand for?</h3>
+<p>NEAT stands for non-exercise activity thermogenesis: all the calories you burn from movement that is not deliberate exercise, including walking, standing, housework, and fidgeting (PubMed [1]).</p>
+<h3>How many calories does 10,000 steps burn?</h3>
+<p>Roughly 200 net calories at 60 kg, 233 at 70 kg, 267 at 80 kg, and 300 at 90 kg (ACSM equation, 70 cm step). Watches report higher gross figures including resting burn.</p>
+<h3>Is 10,000 steps a day necessary?</h3>
+<p>No. A meta-analysis of 47,471 adults found mortality risk levelled off around 6,000&ndash;8,000 steps for people 60 and over and 8,000&ndash;10,000 for younger adults (PubMed [3]). Extra steps still burn extra calories, but the health gains flatten.</p>
+<h3>Does a standing desk burn many calories?</h3>
+<p>Standing burns only about 0.15 kcal per minute more than sitting, so six hours of standing adds roughly 54 kcal a day for a 65 kg person (PubMed [4]). Walking breaks add far more than standing still.</p>
+<h3>Why did my weight loss stall even though I still work out?</h3>
+<p>NEAT often falls during dieting &mdash; you sit more and step less without noticing, shrinking your deficit. Recheck daily steps and recalculate TDEE at your new weight before cutting food further.</p>
+
+<h2>Methodology &amp; Sources</h2>
+<p>Step figures use the ACSM level-walking equation (net &asymp; 0.48 kcal/kg/km) with a 70 cm step; BMR figures use Mifflin-St Jeor (PubMed [6]). All arithmetic was re-run with the site calculator before publication.</p>
+<ul>
+  <li>Levine JA. Nonexercise activity thermogenesis&mdash;liberating the life-force. <em>J Intern Med</em>. 2007;262(3):273-287. (<a href="https://pubmed.ncbi.nlm.nih.gov/17697152/" target="_blank" rel="noopener noreferrer">PubMed [1]</a>)</li>
+  <li>Levine JA. Non-exercise activity thermogenesis (NEAT). <em>Best Pract Res Clin Endocrinol Metab</em>. 2002;16(4):679-702. (<a href="https://pubmed.ncbi.nlm.nih.gov/12468415/" target="_blank" rel="noopener noreferrer">PubMed [2]</a>)</li>
+  <li>Paluch AE, Bajpai S, Bassett DR, et al. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. <em>Lancet Public Health</em>. 2022;7(3):e219-e228. (<a href="https://pubmed.ncbi.nlm.nih.gov/35247352/" target="_blank" rel="noopener noreferrer">PubMed [3]</a>)</li>
+  <li>Saeidifard F, Medina-Inojosa JR, Supervia M, et al. Differences of energy expenditure while sitting versus standing: a systematic review and meta-analysis. <em>Eur J Prev Cardiol</em>. 2018;25(5):522-538. (<a href="https://pubmed.ncbi.nlm.nih.gov/29385357/" target="_blank" rel="noopener noreferrer">PubMed [4]</a>)</li>
+  <li>Levine JA, Vander Weg MW, Hill JO, Klesges RC. Non-exercise activity thermogenesis: the crouching tiger hidden dragon of societal weight gain. <em>Arterioscler Thromb Vasc Biol</em>. 2006;26(4):729-736. (<a href="https://pubmed.ncbi.nlm.nih.gov/16439708/" target="_blank" rel="noopener noreferrer">PubMed [5]</a>)</li>
+  <li>Mifflin MD, St Jeor ST, Hill LA, et al. A new predictive equation for resting energy expenditure in healthy individuals. <em>Am J Clin Nutr</em>. 1990;51(2):241-247. (<a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">PubMed [6]</a>)</li>
+</ul>
+
+<p><strong>Important:</strong> This guide is for general educational purposes only and does not constitute medical advice. Estimates cannot account for medical conditions, medications, or pregnancy. Consult a qualified healthcare professional for personal advice.</p>
+
+<h2>Related Guides and Calculators</h2>
+<div class="about-calculator-card">
+  <ul>
+    <li><a href="/blog/what-is-tdee/">What Is TDEE?</a> &ndash; The four components of daily burn explained.</li>
+    <li><a href="/blog/tdee-for-physical-jobs/">TDEE for Physical Jobs</a> &ndash; Picking the right multiplier when work keeps you moving.</li>
+    <li><a href="/blog/when-to-recalculate-tdee/">When to Recalculate TDEE</a> &ndash; Update your target as weight and steps change.</li>
+    <li><a href="/calibrate-tdee-weight-trends/">Adaptive TDEE Calibration Lab</a> &ndash; Verify with 14&ndash;28 days of real data.</li>
+  </ul>
+</div>
+
+      </div>
+      <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
+        <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>
+      </div>
+    </div>
+  </div>
+  
+<!-- Footer with Full 13-Silo Navigation Link Tree -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-tree">
+        <div class="footer-col">
+          <h4>1. Core Calculators</h4>
+          <ul>
+            <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+            <li><a href="/maintenance-calorie-calculator/">Maintenance Calorie Calculator</a></li>
+            <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+            <li><a href="/calorie-surplus-calculator/">Calorie Surplus Calculator</a></li>
+            <li><a href="/tdee-for-weight-gain/">Weight Gain Calculator</a></li>
+            <li><a href="/macro-calculator/">Macro Calculator</a></li>
+            <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+            <li><a href="/tdee-calculator-rest-training-day-macros/">Rest &amp; Training Day Macros</a></li>
+            <li><a href="/calibrate-tdee-weight-trends/">Adaptive Calibration Lab</a></li>
+            <li><a href="/accurate-activity-factor-questionnaire/">Activity Factor Questionnaire</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>2. TDEE Guides</h4>
+          <ul>
+            <li><a href="/blog/what-is-tdee/">What Is TDEE?</a></li>
+            <li><a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a></li>
+            <li><a href="/tdee-for-weight-gain/">TDEE for Weight Gain</a></li>
+            <li><a href="/tdee-for-muscle-building/">TDEE for Muscle Building</a></li>
+            <li><a href="/healthy-food-and-healthy-life/">Healthy Food & Healthy Life</a></li>
+            <li><a href="/blog/tdee-vs-bmr/">TDEE vs BMR</a></li>
+            <li><a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a></li>
+            <li><a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor Equation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>3. Methodology & Science</h4>
+          <ul>
+            <li><a href="/how-we-calculate/">Calculation Methodology</a></li>
+            <li><a href="/sources/">Sources & References</a></li>
+            <li><a href="/editorial-policy/">Editorial Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>4. Trust & Authority</h4>
+          <ul>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+            <li><a href="/how-we-calculate/">How We Calculate</a></li>
+            <li><a href="/sources/">Scientific Sources</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>5. Legal Pages</h4>
+          <ul>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+            <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; max-width: 800px; margin-left: auto; margin-right: auto; text-align: center;"><strong>Disclaimer:</strong> This calculator provides estimates for general informational purposes. Individual calorie needs can vary. If you have a medical condition, are pregnant, have specific dietary needs, or are unsure about your calorie requirements, consider speaking with a qualified healthcare professional.</p>
+        <p>© 2026 TDEECalculator. All rights reserved. Evidence-based energy expenditure tools.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Created and developed by <a href="https://www.sntechweb.com/software-house-b17-islamabad" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none; font-weight: bold;">SN Tech</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Fitness & TDEE Assistant Chatbot Widget -->
+  <button id="chat-trigger" class="chat-trigger-btn" aria-label="Open AI Fitness Assistant">
+    <span class="chat-trigger-icon">🤖</span>
+    <span class="chat-trigger-text">AI Assistant</span>
+    <span class="chat-online-dot"></span>
+  </button>
+
+  <div id="chat-window" class="chat-window-card">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <div class="chat-title">Metabolic AI Assistant</div>
+          <div class="chat-status"><span class="status-dot"></span> Online · Evidence-based</div>
+        </div>
+      </div>
+      <button id="chat-close-btn" class="chat-close-btn" aria-label="Close Chat">&times;</button>
+    </div>
+
+    <div id="chat-messages" class="chat-messages-container">
+      <div class="chat-msg bot-msg">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble">
+          👋 Hello! I am your <strong>Metabolic AI Assistant</strong>. Ask me anything about TDEE, BMR, fat loss deficits, macros, or share your age, height, and weight for an instant estimate!
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-chips-row">
+      <button class="chat-chip" data-prompt="What is TDEE?">What is TDEE?</button>
+      <button class="chat-chip" data-prompt="TDEE vs BMR">TDEE vs BMR</button>
+      <button class="chat-chip" data-prompt="How to lose fat?">Fat Loss Deficit</button>
+      <button class="chat-chip" data-prompt="How much protein?">Protein & Macros</button>
+    </div>
+
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask a question or enter age/weight/height..." autocomplete="off">
+      <button id="chat-send-btn" class="chat-send-btn" aria-label="Send message">➔</button>
+    </div>
+  </div>
+
+  <!-- AI Referral Traffic Analytics Helper -->
+  <script>
+    (function() {
+      var ref = document.referrer || '';
+      if (ref) {
+        var aiPlatforms = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'gemini.google.com', 'claude.ai', 'copilot.microsoft.com'];
+        for (var i = 0; i < aiPlatforms.length; i++) {
+          if (ref.indexOf(aiPlatforms[i]) !== -1) {
+            if (window.gtag) {
+              window.gtag('event', 'ai_referral', { 'ai_source': aiPlatforms[i], 'referrer_url': ref });
+            }
+            try { sessionStorage.setItem('tdee_ai_referrer', aiPlatforms[i]); } catch(e) {}
+            break;
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Application Logic Modules -->
+  <script src="/js/calculator.js"></script>
+  <script src="/js/extras.js"></script>
+  <script src="/js/calibration.js"></script>
+  <script src="/js/diagnostic.js"></script>
+  <script src="/js/healthy-life.js"></script>
+  <script src="/js/content.js"></script>
+  <script src="/js/chatbot.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When to Recalculate TDEE After Weight Change</title>
+  <meta name="description" content="Your TDEE drops as you lose weight, so old calorie targets stop working. See how much it falls per kilogram and when to recalculate your TDEE.">
+  <link rel="canonical" href="https://tdeecalculater.com/blog/when-to-recalculate-tdee/">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="When to Recalculate TDEE After Weight Change">
+  <meta property="og:description" content="Your TDEE drops as you lose weight, so old calorie targets stop working. See how much it falls per kilogram and when to recalculate your TDEE.">
+  <meta property="og:url" content="https://tdeecalculater.com/blog/when-to-recalculate-tdee/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tdeecalculater.com/images/og-blog-what-is-tdee.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tdeecalculator">
+  <meta name="twitter:title" content="When to Recalculate TDEE After Weight Change">
+  <meta name="twitter:description" content="Your TDEE drops as you lose weight, so old calorie targets stop working. See how much it falls per kilogram and when to recalculate your TDEE.">
+  <meta name="twitter:image" content="https://tdeecalculater.com/images/og-blog-what-is-tdee.png">
+  
+  <!-- Sitemap Link for Crawlers -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+  <!-- Favicon and Brand Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Google Analytics 4 — Replace G-ESZDYY7BEF with your Measurement ID from https://analytics.google.com/ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESZDYY7BEF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ESZDYY7BEF', {
+      'anonymize_ip': true
+    });
+  </script>
+
+  <!-- Google AdSense Verification & Auto Ads -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2638057267027795"
+    crossorigin="anonymous"></script>
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Theme Initialization (Prevents flash of unstyled theme) -->
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('tdee_theme');
+      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- JSON-LD Structured Data Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": "https://tdeecalculater.com/#website",
+            "url": "https://tdeecalculater.com/",
+            "name": "TDEE Calculator",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Organization",
+            "@id": "https://tdeecalculater.com/#organization",
+            "name": "TDEE Calculator",
+            "url": "https://tdeecalculater.com/"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://tdeecalculater.com/blog/when-to-recalculate-tdee/#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://tdeecalculater.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Blog",
+                    "item": "https://tdeecalculater.com/blog/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "When to Recalculate TDEE After Weight Change: The 3–5 kg Rule",
+                    "item": "https://tdeecalculater.com/blog/when-to-recalculate-tdee/"
+                }
+            ]
+        },
+        {
+            "@type": "Article",
+            "@id": "https://tdeecalculater.com/blog/when-to-recalculate-tdee/#article",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "headline": "When to Recalculate TDEE After Weight Change: The 3–5 kg Rule",
+            "description": "Your TDEE drops as you lose weight, so old calorie targets stop working. See how much it falls per kilogram and when to recalculate your TDEE.",
+            "mainEntityOfPage": "https://tdeecalculater.com/blog/when-to-recalculate-tdee/",
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-04",
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [
+                    ".quick-answer-card",
+                    ".takeaway-callout-box",
+                    ".equation-box"
+                ]
+            },
+            "about": [
+                {
+                    "@type": "Thing",
+                    "name": "Total Daily Energy Expenditure",
+                    "sameAs": "https://en.wikipedia.org/wiki/Energy_expenditure"
+                },
+                {
+                    "@type": "Thing",
+                    "name": "Basal Metabolic Rate",
+                    "sameAs": "https://en.wikipedia.org/wiki/Basal_metabolic_rate"
+                }
+            ],
+            "mentions": [
+                {
+                    "@type": "Thing",
+                    "name": "Mifflin-St Jeor Equation",
+                    "sameAs": "https://www.wikidata.org/wiki/Q809748"
+                },
+                {
+                    "@type": "Thing",
+                    "name": "Physical Activity Level",
+                    "sameAs": "https://en.wikipedia.org/wiki/Physical_activity_level"
+                },
+                {
+                    "@type": "Thing",
+                    "name": "Calorie",
+                    "sameAs": "https://en.wikipedia.org/wiki/Calorie"
+                }
+            ],
+            "author": [
+                {
+                    "@type": "Person",
+                    "name": "Khalid Rauf Khan",
+                    "jobTitle": "Founder",
+                    "url": "https://tdeecalculater.com/about/"
+                },
+                {
+                    "@type": "Organization",
+                    "name": "TDEE Calculator Team",
+                    "url": "https://tdeecalculater.com/about/"
+                }
+            ],
+            "publisher": {
+                "@id": "https://tdeecalculater.com/#organization"
+            },
+            "image": "https://tdeecalculater.com/images/og-blog-what-is-tdee.png"
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/blog/when-to-recalculate-tdee/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How often should I recalculate my TDEE?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Every 3 to 5 kg of trend-weight change, every 4 to 6 weeks in steady change, and at once if activity changes."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "I lost 10 pounds and my calories stopped working. Why?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Your deficit shrank. Ten pounds (~4.5 kg) lowers TDEE by roughly 54 to 86 calories a day, plus any movement drop. Recalculate, check intake, adjust by 100 to 200 if still flat."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Should I recalculate after a 2-pound fluctuation?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. Under 1 kg, under 20 TDEE calories, usually water. Wait for a 3 to 5 kg move in your 7-day average."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does recalculating work for bulking too?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. Gaining raises TDEE, shrinking a fixed surplus. Recalculate every 3 to 5 kg gained and raise intake."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "My recalculated TDEE still does not match my trend. What now?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Trust the trend: stable weight at steady intake means that intake is near true maintenance. Compare in the Calibration Lab, adjust by 100 to 200, re-check in 14 to 28 days."
+                    }
+                }
+            ]
+        }
+    ]
+}
+  </script>
+</head>
+
+<body>
+
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="/" class="logo">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">TDEE<span>Calculator</span></div>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link active">Homepage</a></li>
+        <li class="nav-dropdown">
+          <span class="nav-link">Calculators ▼</span>
+          <div class="dropdown-menu">
+            <a href="/bmr-calculator/" class="dropdown-item">BMR Calculator</a>
+            <a href="/maintenance-calorie-calculator/" class="dropdown-item">Maintenance Calorie Calculator</a>
+            <a href="/calorie-deficit-calculator/" class="dropdown-item">Calorie Deficit Calculator</a>
+            <a href="/calorie-surplus-calculator/" class="dropdown-item">Calorie Surplus Calculator</a>
+            <a href="/tdee-for-weight-gain/" class="dropdown-item">Weight Gain Calculator</a>
+            <a href="/macro-calculator/" class="dropdown-item">Macro Calculator</a>
+            <a href="/calories-burned-calculator/" class="dropdown-item">Calories Burned Calculator</a>
+            <a href="/tdee-calculator-rest-training-day-macros/" class="dropdown-item">Rest &amp; Training Day Macros</a>
+            <a href="/calibrate-tdee-weight-trends/" class="dropdown-item">Adaptive Calibration Lab</a>
+            <a href="/accurate-activity-factor-questionnaire/" class="dropdown-item">Activity Factor Questionnaire</a>
+          </div>
+        </li>
+        <li class="nav-dropdown">
+          <span class="nav-link">TDEE Guides ▼</span>
+          <div class="dropdown-menu">
+            <a href="/blog/what-is-tdee/" class="dropdown-item">What Is TDEE?</a>
+            <a href="/blog/how-to-calculate-tdee/" class="dropdown-item">How to Calculate TDEE</a>
+            <a href="/tdee-for-weight-gain/" class="dropdown-item">TDEE for Weight Gain</a>
+            <a href="/tdee-for-muscle-building/" class="dropdown-item">TDEE for Muscle Building</a>
+            <a href="/healthy-food-and-healthy-life/" class="dropdown-item">Healthy Food & Healthy Life</a>
+            <a href="/blog/tdee-vs-bmr/" class="dropdown-item">TDEE vs BMR</a>
+            <a href="/blog/tdee-for-weight-loss/" class="dropdown-item">TDEE for Weight Loss</a>
+            <a href="/blog/mifflin-st-jeor-equation/" class="dropdown-item">Mifflin-St Jeor Equation</a>
+          </div>
+        </li>
+        <li><a href="/how-we-calculate/" class="nav-link">Methodology</a></li>
+        <li><a href="/about/" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark theme" title="Toggle Light / Dark Mode">
+          <span class="theme-icon moon">🌙</span>
+          <span class="theme-icon sun">☀️</span>
+        </button>
+        <a href="/calibrate-tdee-weight-trends/" class="header-cta">Calibrate TDEE</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Main Homepage Workspace -->
+  
+  <!-- Dynamic Container for SPA Silo Pages -->
+  <div id="silo-container" class="container content-section">
+    <div class="article-body">
+      <span id="silo-category" class="hero-badge">TDEE Guides</span>
+      <h1 id="silo-title" style="margin: 1rem 0 0.5rem;">When to Recalculate TDEE After Weight Change: The 3–5 kg Rule</h1>
+      <div class="article-byline" style="margin: 0.5rem 0 1.25rem; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+        By <a href="/about/" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">Khalid Rauf Khan</a>, founder of TDEE Calculator &mdash; formulas based on Mifflin-St Jeor (1990, PubMed) and peer-reviewed sources. Last reviewed <time datetime="2026-12-04">December 4, 2026</time>.
+      </div>
+      
+      <div class="editorial-review-card trust-meta">
+        <div class="review-badges-strip">
+          <span class="review-badge-verified">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Evidence-Based Methodology
+          </span>
+          <span class="review-badge-board">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Peer-Reviewed Literature Cited
+          </span>
+        </div>
+        <div class="reviewer-profile-body">
+          <div class="reviewer-avatar-slot" aria-hidden="true">🔬</div>
+          <div class="reviewer-info-slot">
+            <div class="reviewer-role-title">Clinical &amp; Evidence-Based Methodology</div>
+            <div class="reviewer-board-name">TDEE Calculator Scientific &amp; Editorial Methodology</div>
+            <p class="reviewer-bio">
+              Formulas, metabolic equations, and macronutrient algorithms are developed strictly from peer-reviewed clinical energy expenditure literature (Mifflin-St Jeor 1990, Katch-McArdle, Levine NEAT research) and indirect calorimetry human trials indexed in PubMed and NCBI Bookshelf.
+            </p>
+          </div>
+        </div>
+        <div class="review-meta-grid">
+          <div class="review-meta-item">
+            <strong>✍️ Editorial Attribution:</strong> <span>By Khalid Rauf Khan, founder &amp; TDEE Calculator Team</span>
+          </div>
+          <div class="review-meta-item">
+            <strong>🔬 Methodology:</strong> <a href="/how-we-calculate/">Peer-Reviewed Equations (Mifflin &amp; Katch)</a>
+          </div>
+          <div class="review-meta-item">
+            <strong>📅 Last Clinically Reviewed:</strong> <time datetime="2026-12-04">December 4, 2026</time>
+          </div>
+          <div class="review-meta-item">
+            <strong>📋 Standards &amp; Safety:</strong> <a href="/editorial-policy/">Editorial Standards</a> &bull; <a href="/disclaimer/">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+  
+      <div id="silo-calculator-mount"></div>
+      <div id="silo-body" class="article-body">
+<div class="quick-answer-card direct-answer-box" style="margin: 1.25rem 0 1.75rem; padding: 1.25rem 1.5rem; background: var(--bg-secondary); border-left: 4px solid var(--accent-cyan); border-radius: 8px;">
+  <p style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); margin-bottom: 0.4rem;">⚡ Quick Answer: When to Recalculate TDEE</p>
+  <p style="font-size: 1.02rem; line-height: 1.6; color: var(--text-primary); margin: 0;">
+    Recalculate after every 3 to 5 kg (about 7 to 11 lb) of trend-weight change, every 4 to 6 weeks in steady loss or gain, and at once if job, steps, or training change. Use your 7-day average weight. Each kilogram lost lowers TDEE by roughly 12 to 19 calories a day.
+  </p>
+</div>
+<p class="lead-paragraph">A target that worked at 80 kg will not create the same deficit at 70 kg: your body is smaller and moving it costs less. Recalculate on time to keep your deficit or surplus as intended.</p>
+
+<div class="takeaway-callout-box">
+  <p><strong>Core Concept:</strong></p>
+  <p>TDEE belongs to your current body. Re-run the formula once trend weight moves the answer by about 50 to 100 calories a day &mdash; then verify with 14 to 28 days of data.</p>
+</div>
+
+<h2>Why Does Your TDEE Change When Your Weight Changes?</h2>
+<p>Resting burn falls: the <a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor equation</a> adds 10 calories a day per kilogram (PubMed [1]). Movement costs less, because carrying a lighter body takes less energy. Digestion costs less when you eat less: diet-induced thermogenesis is about 5 to 15% of daily expenditure on a mixed diet (PubMed [7]).</p>
+<p>That is why loss curves instead of falling in a straight line. In the NIH dynamic model, the response to a lasting intake change has a half-time of about 1 year, and the &ldquo;3,500 calories equals one pound&rdquo; rule overpredicts loss because it assumes your deficit never shrinks (PubMed [2]). Every lasting change of about 24 calories a day (100 kJ) eventually changes weight by about 1 kg, so your deficit shrinks as you lighten. Expenditure can also dip beyond size alone: volunteers held 10% or more below usual weight expended 6 to 8 kcal per kilogram of fat-free mass per day less (PubMed [3]).</p>
+
+<h2>How Much Does TDEE Fall Per Kilogram Lost?</h2>
+<p>Resting burn falls 10 calories a day per kilogram (PubMed [1]); multiply by your activity factor. Figures below use our <a href="/">TDEE Calculator</a> factors and were checked with that calculator.</p>
+
+<div class="table-responsive" style="margin: 1.25rem 0; overflow-x: auto;">
+  <table class="content-table" style="width:100%; border-collapse:collapse; font-size: 0.92rem; background: var(--bg-secondary); border-radius: 8px; overflow: hidden;">
+    <thead>
+      <tr style="background:var(--bg-tertiary); text-align:left; border-bottom: 2px solid var(--border-color);">
+        <th style="padding:0.75rem 1rem;">Activity Factor</th>
+        <th style="padding:0.75rem 1rem;">Per 1 kg</th>
+        <th style="padding:0.75rem 1rem;">After 3 kg</th>
+        <th style="padding:0.75rem 1rem;">After 5 kg</th>
+        <th style="padding:0.75rem 1rem;">After 10 kg</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Sedentary (1.2)</td>
+        <td style="padding:0.75rem 1rem;">&minus;12 kcal/day</td>
+        <td style="padding:0.75rem 1rem;">&minus;36</td>
+        <td style="padding:0.75rem 1rem;">&minus;60</td>
+        <td style="padding:0.75rem 1rem;">&minus;120</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Lightly Active (1.375)</td>
+        <td style="padding:0.75rem 1rem;">&minus;14 kcal/day</td>
+        <td style="padding:0.75rem 1rem;">&minus;41</td>
+        <td style="padding:0.75rem 1rem;">&minus;69</td>
+        <td style="padding:0.75rem 1rem;">&minus;138</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Moderately Active (1.55)</td>
+        <td style="padding:0.75rem 1rem;">&minus;16 kcal/day</td>
+        <td style="padding:0.75rem 1rem;">&minus;47</td>
+        <td style="padding:0.75rem 1rem;">&minus;78</td>
+        <td style="padding:0.75rem 1rem;">&minus;155</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Very Active (1.725)</td>
+        <td style="padding:0.75rem 1rem;">&minus;17 kcal/day</td>
+        <td style="padding:0.75rem 1rem;">&minus;52</td>
+        <td style="padding:0.75rem 1rem;">&minus;86</td>
+        <td style="padding:0.75rem 1rem;">&minus;173</td>
+      </tr>
+      <tr>
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Extra Active (1.9)</td>
+        <td style="padding:0.75rem 1rem;">&minus;19 kcal/day</td>
+        <td style="padding:0.75rem 1rem;">&minus;57</td>
+        <td style="padding:0.75rem 1rem;">&minus;95</td>
+        <td style="padding:0.75rem 1rem;">&minus;190</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>One kilogram is under 20 calories &mdash; inside tracking error. By 5 kg: 60 to 95 a day; by 10 kg: 120 to 190, before adaptation. Recalculate once the shift nears a small adjustment (100 to 200 calories).</p>
+
+<h2>Worked Example: What Happens to a 500-Calorie Deficit?</h2>
+<p><strong>Woman, 35, 165 cm, Moderately Active (1.55), starting at 80 kg</strong> (PubMed [1]):</p>
+<div class="formula-callout-box">
+  <p><strong>Start (80 kg) &mdash; Resting burn:</strong> (10 &times; 80) + (6.25 &times; 165) &minus; (5 &times; 35) &minus; 161 = 800 + 1,031 &minus; 175 &minus; 161 = <strong>1,495 kcal/day</strong></p>
+  <p><strong>Start TDEE:</strong> 1,495 &times; 1.55 = <strong>2,317 kcal/day</strong>. A 500-calorie deficit target is <strong>1,817 kcal/day</strong>.</p>
+  <p><strong>At 75 kg:</strong> TDEE 2,240; same intake leaves <strong>423 kcal/day</strong> deficit.</p>
+  <p><strong>At 70 kg:</strong> TDEE 2,162; deficit <strong>345 kcal/day</strong>.</p>
+  <p><strong>At 65 kg:</strong> TDEE 2,085; deficit <strong>268 kcal/day</strong> &mdash; barely half its starting size.</p>
+</div>
+<p>Nothing broke; her target aged. Recalculating at 75 kg resets intake to about 1,740 kcal/day to restore a 500-calorie deficit (2,240 &minus; 500); at 70 kg, about 1,662. Restore it fully only if hunger, training, and loss rate allow &mdash; see <a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a>. Men match: a 40-year-old, 180 cm, Lightly Active man falls from TDEE 2,654 at 100 kg to 2,516 at 90 kg (deficit 500 to 362). Re-run yours via <a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a>.</p>
+
+<h2>When Should You Recalculate Your TDEE?</h2>
+<p>When any one trigger is met:</p>
+
+<div class="table-responsive" style="margin: 1.25rem 0; overflow-x: auto;">
+  <table class="content-table" style="width:100%; border-collapse:collapse; font-size: 0.92rem; background: var(--bg-secondary); border-radius: 8px; overflow: hidden;">
+    <thead>
+      <tr style="background:var(--bg-tertiary); text-align:left; border-bottom: 2px solid var(--border-color);">
+        <th style="padding:0.75rem 1rem;">Trigger</th>
+        <th style="padding:0.75rem 1rem;">Rule</th>
+        <th style="padding:0.75rem 1rem;">Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Weight change</td>
+        <td style="padding:0.75rem 1rem;">Every 3&ndash;5 kg trend weight (~5%)</td>
+        <td style="padding:0.75rem 1rem;">TDEE shifted ~40&ndash;95 kcal/day</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Steady change</td>
+        <td style="padding:0.75rem 1rem;">Every 4&ndash;6 weeks</td>
+        <td style="padding:0.75rem 1rem;">Catches drift early</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Activity change</td>
+        <td style="padding:0.75rem 1rem;">Immediately: job, steps, training</td>
+        <td style="padding:0.75rem 1rem;">One step can exceed 200 kcal/day</td>
+      </tr>
+      <tr style="border-bottom: 1px solid var(--border-color);">
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Stalled trend</td>
+        <td style="padding:0.75rem 1rem;">Flat 3&ndash;4 weeks, verified intake</td>
+        <td style="padding:0.75rem 1rem;">Deficit may now be maintenance</td>
+      </tr>
+      <tr>
+        <td style="padding:0.75rem 1rem; font-weight:700; color:var(--accent-cyan);">Goal switch</td>
+        <td style="padding:0.75rem 1rem;">Cut, maintenance, bulk, break ends</td>
+        <td style="padding:0.75rem 1rem;">Start from current TDEE</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Activity matters most: Lightly Active (1.375) to Moderately Active (1.55) at resting burn 1,495 adds about 262 calories a day &mdash; more than losing 10 kg. Fix the factor first (<a href="/accurate-activity-factor-questionnaire/">Questionnaire</a>, <a href="/blog/tdee-for-physical-jobs/">Physical Jobs</a>). Age is minor: minus 5 calories a day per year (PubMed [1]), about 78 per decade at 1.55. Enter current age each time; never recalculate for birthdays alone.</p>
+
+<h2>When Should You Not Recalculate Yet?</h2>
+<p>Not for daily swings. Weight includes glycogen and its water &mdash; each gram carries about 2.7 grams of water (PubMed [2]) &mdash; plus food and salt. A 1 to 2 kg weekend jump is mostly water; 1 kg is under 20 TDEE calories. Average 7 morning weights and compare averages. The first diet week is heavily glycogen and water: wait 2 to 3 weeks for the trend, and do the same after a diet break.</p>
+
+<h2>Does Metabolic Adaptation Mean the Formula Is Useless?</h2>
+<p>No &mdash; a starting point, not a verdict. A review of 33 studies (2,528 participants) found adaptation in 27, yet better-designed studies found smaller or non-significant values, fading after stabilization (PubMed [4]). After about 12 kg loss, resting adaptation was only about 54 calories a day, none significant at 1 or 2 years once stable, and it did not predict regain (PubMed [5]).</p>
+<p>The headline case is extreme: 14 <em>Biggest Loser</em> contestants lost about 58 kg in 30 weeks and still showed about 499 calories a day of resting adaptation 6 years later (PubMed [6]) &mdash; not typical of a 5 to 10 kg loss. Recalculate, then let data correct you: if your 14 to 28 day trend says maintenance is lower, believe it (<a href="/calibrate-tdee-weight-trends/">Calibration Lab</a>). Recalculation updates the estimate; calibration measures reality.</p>
+
+<h2>How to Recalculate Correctly in 4 Steps</h2>
+<ol>
+  <li><strong>Trend weight first.</strong> Average 7 morning weights; proceed if it differs by 3 to 5 kg from last time, or another trigger applies.</li>
+  <li><strong>Re-run the formula.</strong> Current age, height, sex, trend weight in the <a href="/">TDEE Calculator</a>. Keep the factor unless activity changed.</li>
+  <li><strong>Reset the target.</strong> Apply deficit, surplus, or maintenance to the new TDEE (<a href="/calorie-deficit-calculator/">Deficit</a>, <a href="/calorie-surplus-calculator/">Surplus</a>, <a href="/maintenance-calorie-calculator/">Maintenance</a>). Never subtract adaptation or digestion again &mdash; the factor bundles averages.</li>
+  <li><strong>Verify 14 to 28 days.</strong> Trend on goal? Keep it. Not? Adjust by 100 to 200 calories a day. Your trend outranks any formula.</li>
+</ol>
+
+<h2>What About Weight Gain and Muscle Building?</h2>
+<p>Gaining raises burn, so a fixed surplus shrinks; volunteers held 10% above usual weight also expended more per kilogram of fat-free mass (PubMed [3]). A 30-year-old man, 175 cm, Moderately Active, at 70 kg (TDEE 2,556) eats 2,856 for a 300-calorie surplus. At 75 kg (TDEE 2,633) only 223 remains. Recalculate every 3 to 5 kg gained &mdash; see <a href="/tdee-for-weight-gain/">Weight Gain</a> and <a href="/tdee-for-muscle-building/">Muscle Building</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+<div class="faq-container">
+  <h3>How often should I recalculate my TDEE?</h3>
+  <p>Every 3 to 5 kg of trend-weight change, every 4 to 6 weeks in steady change, and at once if activity changes.</p>
+
+  <h3>I lost 10 pounds and my calories stopped working. Why?</h3>
+  <p>Your deficit shrank. Ten pounds (~4.5 kg) lowers TDEE by roughly 54 to 86 calories a day, plus any movement drop. Recalculate, check intake, adjust by 100 to 200 if still flat.</p>
+
+  <h3>Should I recalculate after a 2-pound fluctuation?</h3>
+  <p>No. Under 1 kg, under 20 TDEE calories, usually water. Wait for a 3 to 5 kg move in your 7-day average.</p>
+
+  <h3>Does recalculating work for bulking too?</h3>
+  <p>Yes. Gaining raises TDEE, shrinking a fixed surplus. Recalculate every 3 to 5 kg gained and raise intake.</p>
+
+  <h3>My recalculated TDEE still does not match my trend. What now?</h3>
+  <p>Trust the trend: stable weight at steady intake means that intake is near true maintenance. Compare in the Calibration Lab, adjust by 100 to 200, re-check in 14 to 28 days.</p>
+</div>
+
+<h2>Conclusion &amp; Key Takeaways</h2>
+<p>TDEE falls about 12 to 19 calories a day per kilogram lost, so a 500-calorie deficit can halve after 15 kg if never updated. Recalculate every 3 to 5 kg, every 4 to 6 weeks in steady change, and at once when activity changes &mdash; then prove it with 14 to 28 days of data.</p>
+
+<h2>Sources &amp; Scientific References</h2>
+<ul>
+  <li>Mifflin MD, St Jeor ST, et al. A new predictive equation for resting energy expenditure in healthy individuals. <em>Am J Clin Nutr</em>. 1990;51(2):241-247. (<a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">PubMed [1]</a>)</li>
+  <li>Hall KD, Sacks G, Chandramohan D, et al. Quantification of the effect of energy imbalance on bodyweight. <em>Lancet</em>. 2011;378(9793):826-837. (<a href="https://pubmed.ncbi.nlm.nih.gov/21872751/" target="_blank" rel="noopener noreferrer">PubMed [2]</a>)</li>
+  <li>Leibel RL, Rosenbaum M, Hirsch J. Changes in energy expenditure resulting from altered body weight. <em>N Engl J Med</em>. 1995;332(10):621-628. (<a href="https://pubmed.ncbi.nlm.nih.gov/7632212/" target="_blank" rel="noopener noreferrer">PubMed [3]</a>)</li>
+  <li>Nunes CL, Casanova N, Francisco R, et al. Does adaptive thermogenesis occur after weight loss in adults? A systematic review. <em>Br J Nutr</em>. 2022;127(3):451-469. (<a href="https://pubmed.ncbi.nlm.nih.gov/33762040/" target="_blank" rel="noopener noreferrer">PubMed [4]</a>)</li>
+  <li>Martins C, Gower BA, Hill JO, Hunter GR. Metabolic adaptation is not a major barrier to weight-loss maintenance. <em>Am J Clin Nutr</em>. 2020;112(3):558-565. (<a href="https://pubmed.ncbi.nlm.nih.gov/32386226/" target="_blank" rel="noopener noreferrer">PubMed [5]</a>)</li>
+  <li>Fothergill E, Guo J, Howard L, et al. Persistent metabolic adaptation 6 years after &ldquo;The Biggest Loser&rdquo; competition. <em>Obesity</em>. 2016;24(8):1612-1619. (<a href="https://pubmed.ncbi.nlm.nih.gov/27136388/" target="_blank" rel="noopener noreferrer">PubMed [6]</a>)</li>
+  <li>Westerterp KR. Diet induced thermogenesis. <em>Nutr Metab</em>. 2004;1:5. (<a href="https://pubmed.ncbi.nlm.nih.gov/15507147/" target="_blank" rel="noopener noreferrer">PubMed [7]</a>)</li>
+</ul>
+
+<p><strong>Important:</strong> This guide is for general educational purposes only and does not constitute medical advice. Estimates cannot account for medical conditions, medications, or pregnancy. Consult a qualified healthcare professional for personal advice.</p>
+
+<h2>Related Guides and Calculators</h2>
+<div class="about-calculator-card">
+  <ul>
+    <li><a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a> &ndash; Formula, multipliers, and worked examples.</li>
+    <li><a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a> &ndash; Turn TDEE into a safe calorie deficit.</li>
+    <li><a href="/calibrate-tdee-weight-trends/">Adaptive TDEE Calibration Lab</a> &ndash; Verify with 14&ndash;28 days of real data.</li>
+    <li><a href="/maintenance-calorie-calculator/">Maintenance Calorie Calculator</a> &ndash; Hold your new weight steady.</li>
+  </ul>
+</div>
+
+      </div>
+      <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
+        <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>
+      </div>
+    </div>
+  </div>
+  
+<!-- Footer with Full 13-Silo Navigation Link Tree -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-tree">
+        <div class="footer-col">
+          <h4>1. Core Calculators</h4>
+          <ul>
+            <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+            <li><a href="/maintenance-calorie-calculator/">Maintenance Calorie Calculator</a></li>
+            <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+            <li><a href="/calorie-surplus-calculator/">Calorie Surplus Calculator</a></li>
+            <li><a href="/tdee-for-weight-gain/">Weight Gain Calculator</a></li>
+            <li><a href="/macro-calculator/">Macro Calculator</a></li>
+            <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+            <li><a href="/tdee-calculator-rest-training-day-macros/">Rest &amp; Training Day Macros</a></li>
+            <li><a href="/calibrate-tdee-weight-trends/">Adaptive Calibration Lab</a></li>
+            <li><a href="/accurate-activity-factor-questionnaire/">Activity Factor Questionnaire</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>2. TDEE Guides</h4>
+          <ul>
+            <li><a href="/blog/what-is-tdee/">What Is TDEE?</a></li>
+            <li><a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a></li>
+            <li><a href="/tdee-for-weight-gain/">TDEE for Weight Gain</a></li>
+            <li><a href="/tdee-for-muscle-building/">TDEE for Muscle Building</a></li>
+            <li><a href="/healthy-food-and-healthy-life/">Healthy Food & Healthy Life</a></li>
+            <li><a href="/blog/tdee-vs-bmr/">TDEE vs BMR</a></li>
+            <li><a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a></li>
+            <li><a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor Equation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>3. Methodology & Science</h4>
+          <ul>
+            <li><a href="/how-we-calculate/">Calculation Methodology</a></li>
+            <li><a href="/sources/">Sources & References</a></li>
+            <li><a href="/editorial-policy/">Editorial Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>4. Trust & Authority</h4>
+          <ul>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+            <li><a href="/how-we-calculate/">How We Calculate</a></li>
+            <li><a href="/sources/">Scientific Sources</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>5. Legal Pages</h4>
+          <ul>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+            <li><a href="/cookie-policy/">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; max-width: 800px; margin-left: auto; margin-right: auto; text-align: center;"><strong>Disclaimer:</strong> This calculator provides estimates for general informational purposes. Individual calorie needs can vary. If you have a medical condition, are pregnant, have specific dietary needs, or are unsure about your calorie requirements, consider speaking with a qualified healthcare professional.</p>
+        <p>© 2026 TDEECalculator. All rights reserved. Evidence-based energy expenditure tools.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Created and developed by <a href="https://www.sntechweb.com/software-house-b17-islamabad" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none; font-weight: bold;">SN Tech</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Fitness & TDEE Assistant Chatbot Widget -->
+  <button id="chat-trigger" class="chat-trigger-btn" aria-label="Open AI Fitness Assistant">
+    <span class="chat-trigger-icon">🤖</span>
+    <span class="chat-trigger-text">AI Assistant</span>
+    <span class="chat-online-dot"></span>
+  </button>
+
+  <div id="chat-window" class="chat-window-card">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <div class="chat-title">Metabolic AI Assistant</div>
+          <div class="chat-status"><span class="status-dot"></span> Online · Evidence-based</div>
+        </div>
+      </div>
+      <button id="chat-close-btn" class="chat-close-btn" aria-label="Close Chat">&times;</button>
+    </div>
+
+    <div id="chat-messages" class="chat-messages-container">
+      <div class="chat-msg bot-msg">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble">
+          👋 Hello! I am your <strong>Metabolic AI Assistant</strong>. Ask me anything about TDEE, BMR, fat loss deficits, macros, or share your age, height, and weight for an instant estimate!
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-chips-row">
+      <button class="chat-chip" data-prompt="What is TDEE?">What is TDEE?</button>
+      <button class="chat-chip" data-prompt="TDEE vs BMR">TDEE vs BMR</button>
+      <button class="chat-chip" data-prompt="How to lose fat?">Fat Loss Deficit</button>
+      <button class="chat-chip" data-prompt="How much protein?">Protein & Macros</button>
+    </div>
+
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask a question or enter age/weight/height..." autocomplete="off">
+      <button id="chat-send-btn" class="chat-send-btn" aria-label="Send message">➔</button>
+    </div>
+  </div>
+
+  <!-- AI Referral Traffic Analytics Helper -->
+  <script>
+    (function() {
+      var ref = document.referrer || '';
+      if (ref) {
+        var aiPlatforms = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'gemini.google.com', 'claude.ai', 'copilot.microsoft.com'];
+        for (var i = 0; i < aiPlatforms.length; i++) {
+          if (ref.indexOf(aiPlatforms[i]) !== -1) {
+            if (window.gtag) {
+              window.gtag('event', 'ai_referral', { 'ai_source': aiPlatforms[i], 'referrer_url': ref });
+            }
+            try { sessionStorage.setItem('tdee_ai_referrer', aiPlatforms[i]); } catch(e) {}
+            break;
+          }
+        }
+      }
+    })();
+  </script>
+
+  <!-- Application Logic Modules -->
+  <script src="/js/calculator.js"></script>
+  <script src="/js/extras.js"></script>
+  <script src="/js/calibration.js"></script>
+  <script src="/js/diagnostic.js"></script>
+  <script src="/js/healthy-life.js"></script>
+  <script src="/js/content.js"></script>
+  <script src="/js/chatbot.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>

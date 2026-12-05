@@ -4,7 +4,7 @@
  * 1. Calculation Engine Math & Terminology (Mifflin REE, Katch LBM, splits, wizard)
  * 2. Pre-rendered HTML Metadata (canonical, titles, descriptions, H1 hierarchy)
  * 3. Structured Data JSON-LD Syntax & E-E-A-T Safety (zero fake review boards)
- * 4. Internal Link Integrity (0 broken links across all 29 routes)
+ * 4. Internal Link Integrity (0 broken links across all 32 routes)
  * 5. Sitemap XML Validity & Synchronization
  */
 
@@ -135,6 +135,9 @@ const routes = [
   '/blog/mifflin-st-jeor-equation/',
   '/blog/',
   '/blog/apple-watch-calories-vs-tdee/',
+  '/blog/tdee-for-physical-jobs/',
+  '/blog/when-to-recalculate-tdee/',
+  '/blog/neat-and-daily-steps/',
   '/how-we-calculate/',
   '/about/',
   '/contact/',
@@ -146,7 +149,7 @@ const routes = [
   '/cookie-policy/'
 ];
 
-assert(routes.length === 29, 'Total canonical routes inventory equals exactly 29');
+assert(routes.length === 32, 'Total canonical routes inventory equals exactly 32');
 
 let allPagesExist = true;
 let allCanonicalValid = true;
@@ -198,10 +201,10 @@ routes.forEach(route => {
   }
 });
 
-assert(allPagesExist, 'All 29 canonical HTML files exist on disk');
-assert(allCanonicalValid, 'All 29 pages have exact self-referencing canonical URLs with trailing slashes');
-assert(allTitlesValid, 'All 29 page titles are concise and optimized for mobile/desktop SERPs (<68 chars)');
-assert(allDescriptionsValid, 'All 29 meta descriptions exist with valid search snippet lengths');
+assert(allPagesExist, 'All 32 canonical HTML files exist on disk');
+assert(allCanonicalValid, 'All 32 pages have exact self-referencing canonical URLs with trailing slashes');
+assert(allTitlesValid, 'All 31 page titles are concise and optimized for mobile/desktop SERPs (<68 chars)');
+assert(allDescriptionsValid, 'All 31 meta descriptions exist with valid search snippet lengths');
 assert(allH1Valid, 'Every canonical page has exactly one <h1> heading');
 
 // -----------------------------------------------------------------------------
@@ -238,7 +241,7 @@ routes.forEach(route => {
 });
 
 assert(schemasParsedCleanly, 'All JSON-LD structured data scripts parse with 100% valid JSON syntax');
-assert(zeroFakeReviewBoards, 'Zero unverified RD/CISSN claims or fake review boards exist in HTML or Schema across all 29 pages');
+assert(zeroFakeReviewBoards, 'Zero unverified RD/CISSN claims or fake review boards exist in HTML or Schema across all 32 pages');
 
 const appJsContent = fs.readFileSync(path.join(ROOT_DIR, 'js', 'app.js'), 'utf8');
 const buildJsContent = fs.readFileSync(path.join(ROOT_DIR, 'build.js'), 'utf8');
@@ -291,7 +294,7 @@ routes.forEach(route => {
   });
 });
 
-assert(brokenLinksCount === 0, `Zero broken internal links detected across all 29 pages (Checked: 0 errors)`);
+assert(brokenLinksCount === 0, `Zero broken internal links detected across all 32 pages (Checked: 0 errors)`);
 
 // -----------------------------------------------------------------------------
 // SUITE 5: SITEMAP & ROBOTS VALIDITY
@@ -304,7 +307,7 @@ assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in root directory');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 const sitemapUrls = [...sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 
-assert(sitemapUrls.length === 29, `sitemap.xml contains exactly 29 canonical URLs (Found: ${sitemapUrls.length})`);
+assert(sitemapUrls.length === 32, `sitemap.xml contains exactly 32 canonical URLs (Found: ${sitemapUrls.length})`);
 
 const expectedSitemapUrls = routes.map(r => `https://tdeecalculater.com${r}`);
 const missingSitemapUrls = expectedSitemapUrls.filter(u => !sitemapUrls.includes(u));
@@ -463,13 +466,13 @@ assert(
 
 // 7.5 Honest Date Synchronization (Only modified pages get bumped)
 assert(
-  sitemapContent.includes('<loc>https://tdeecalculater.com/blog/how-to-calculate-tdee/</loc>\n    <lastmod>2026-11-23</lastmod>'),
-  'Modified page /blog/how-to-calculate-tdee/ has lastmod 2026-11-23 in sitemap.xml'
+  sitemapContent.includes('<loc>https://tdeecalculater.com/blog/how-to-calculate-tdee/</loc>\n    <lastmod>2026-12-03</lastmod>'),
+  'Ported page /blog/how-to-calculate-tdee/ has lastmod 2026-12-03 in sitemap.xml (Dec 1 edits ported 2026-12-03)'
 );
 assert(
-  sitemapContent.includes('<loc>https://tdeecalculater.com/blog/mifflin-st-jeor-equation/</loc>\n    <lastmod>2026-11-19</lastmod>') &&
+  sitemapContent.includes('<loc>https://tdeecalculater.com/blog/mifflin-st-jeor-equation/</loc>\n    <lastmod>2026-12-03</lastmod>') &&
   sitemapContent.includes('<loc>https://tdeecalculater.com/</loc>\n    <lastmod>2026-11-19</lastmod>'),
-  'Untouched pages (/ and /blog/mifflin-st-jeor-equation/) retain 2026-11-19 in sitemap.xml'
+  'Homepage retains 2026-11-19; ported Mifflin guide has lastmod 2026-12-03 in sitemap.xml'
 );
 
 // -----------------------------------------------------------------------------
