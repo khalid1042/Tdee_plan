@@ -138,6 +138,8 @@ const routes = [
   '/blog/tdee-for-physical-jobs/',
   '/blog/when-to-recalculate-tdee/',
   '/blog/neat-and-daily-steps/',
+  '/blog/calorie-deficit-by-body-fat/',
+  '/blog/protein-intake-fat-loss-vs-muscle-building/',
   '/how-we-calculate/',
   '/about/',
   '/contact/',
@@ -149,7 +151,7 @@ const routes = [
   '/cookie-policy/'
 ];
 
-assert(routes.length === 32, 'Total canonical routes inventory equals exactly 32');
+assert(routes.length === 34, 'Total canonical routes inventory equals exactly 33');
 
 let allPagesExist = true;
 let allCanonicalValid = true;
@@ -307,7 +309,7 @@ assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in root directory');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 const sitemapUrls = [...sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 
-assert(sitemapUrls.length === 32, `sitemap.xml contains exactly 32 canonical URLs (Found: ${sitemapUrls.length})`);
+assert(sitemapUrls.length === 34, `sitemap.xml contains exactly 33 canonical URLs (Found: ${sitemapUrls.length})`);
 
 const expectedSitemapUrls = routes.map(r => `https://tdeecalculater.com${r}`);
 const missingSitemapUrls = expectedSitemapUrls.filter(u => !sitemapUrls.includes(u));

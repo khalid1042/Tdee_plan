@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://tdeecalculater.com/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -189,6 +189,18 @@
   <url>
     <loc>https://tdeecalculater.com/blog/neat-and-daily-steps/</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tdeecalculater.com/blog/calorie-deficit-by-body-fat/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tdeecalculater.com/blog/protein-intake-fat-loss-vs-muscle-building/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
