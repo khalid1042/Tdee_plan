@@ -528,7 +528,7 @@ ${routeData.content || ''}
   }
 
   // Inject Route-Specific Structured Data (JSON-LD)
-  const isCalcPage = route.includes('calculator') || route.includes('questionnaire') || route.includes('calibrate') || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/';
+  const isCalcPage = route !== '/calculators/' && route !== '/how-to-use-tdee-calculator/' && route.includes('calculator') || route.includes('questionnaire') || route.includes('calibrate') || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/';
   const fullUrl = `https://tdeecalculater.com${route}`;
   const pageTitle = (routeData.h1 || routeData.title);
   const pageDesc = routeData.metaDescription || '';
@@ -726,6 +726,8 @@ function generateSitemapXml() {
     '/terms/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
     '/disclaimer/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
     '/cookie-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
+    '/calculators/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/how-to-use-tdee-calculator/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' },
     '/blog/': { priority: '0.7', changefreq: 'weekly', lastmod: '2026-12-12' },
     '/blog/what-is-tdee-and-how-it-works/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' }
   };
@@ -763,7 +765,7 @@ fs.writeFileSync(path.join(__dirname, '404.html'), `<!DOCTYPE html>
   <title>Page Not Found | TDEE Calculator</title>
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=20261212b">
 </head>
 <body>
   <main class="container" style="padding:4rem 1rem;text-align:center;">

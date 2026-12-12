@@ -47,8 +47,8 @@ ExpiresByType image/jpg "access plus 1 year"
 ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType image/gif "access plus 1 year"
 ExpiresByType image/png "access plus 1 year"
-ExpiresByType text/css "access plus 1 month"
-ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
 </IfModule>
 
 # Security Headers
@@ -56,6 +56,9 @@ ExpiresByType application/javascript "access plus 1 month"
 Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "public, max-age=604800, must-revalidate"
+</FilesMatch>
 </IfModule>
 
 # Custom 404 page

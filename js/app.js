@@ -325,6 +325,9 @@ document.addEventListener('DOMContentLoaded', function() {
     var isStaticAsset = href.startsWith('/images/') || href.startsWith('/css/') || href.startsWith('/js/') || href.match(/\.(png|jpg|jpeg|webp|gif|svg|xml|txt|pdf)$/i);
     var isBlankTarget = target.getAttribute('target') === '_blank';
 
+    // Hub, guide and blog pages open as real pages (no SPA interception)
+    if (href === '/calculators/' || href === '/how-to-use-tdee-calculator/' || href.indexOf('/blog/') === 0) return;
+
     // Hash links to homepage sections (e.g. /#calculators, /#how-to-use):
     // scroll to the section instead of treating them as SPA routes.
     var hashIndex = href.indexOf('#');

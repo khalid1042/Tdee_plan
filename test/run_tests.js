@@ -131,11 +131,13 @@ const routes = [
   '/terms/',
   '/disclaimer/',
   '/cookie-policy/',
+  '/calculators/',
+  '/how-to-use-tdee-calculator/',
   '/blog/',
   '/blog/what-is-tdee-and-how-it-works/'
 ];
 
-assert(routes.length === 18, 'Total canonical calculator, legal & blog routes inventory equals 18');
+assert(routes.length === 20, 'Total canonical calculator, legal & blog routes inventory equals 20');
 
 let allPagesExist = true;
 let allCanonicalValid = true;
@@ -187,10 +189,10 @@ routes.forEach(route => {
   }
 });
 
-assert(allPagesExist, 'All 18 canonical HTML files exist on disk');
-assert(allCanonicalValid, 'All 18 pages have exact self-referencing canonical URLs with trailing slashes');
-assert(allTitlesValid, 'All 18 page titles are concise (<68 chars)');
-assert(allDescriptionsValid, 'All 18 meta descriptions exist with valid search snippet lengths');
+assert(allPagesExist, 'All 20 canonical HTML files exist on disk');
+assert(allCanonicalValid, 'All 20 pages have exact self-referencing canonical URLs with trailing slashes');
+assert(allTitlesValid, 'All 20 page titles are concise (<68 chars)');
+assert(allDescriptionsValid, 'All 20 meta descriptions exist with valid search snippet lengths');
 assert(allH1Valid, 'Every canonical page has exactly one <h1> heading');
 
 // -----------------------------------------------------------------------------
@@ -291,7 +293,7 @@ assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in root directory');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 const sitemapUrls = [...sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 
-assert(sitemapUrls.length === 18, `sitemap.xml contains exactly 18 canonical URLs (Found: ${sitemapUrls.length})`);
+assert(sitemapUrls.length === 20, `sitemap.xml contains exactly 20 canonical URLs (Found: ${sitemapUrls.length})`);
 
 const expectedSitemapUrls = routes.map(r => `https://tdeecalculater.com${r}`);
 const missingSitemapUrls = expectedSitemapUrls.filter(u => !sitemapUrls.includes(u));
