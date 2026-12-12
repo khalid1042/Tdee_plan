@@ -125,26 +125,15 @@ const routes = [
   '/calibrate-tdee-weight-trends/',
   '/accurate-activity-factor-questionnaire/',
   '/tdee-calculator-rest-training-day-macros/',
-  '/blog/what-is-tdee/',
-  '/blog/how-to-calculate-tdee/',
-  '/blog/tdee-vs-bmr/',
-  '/blog/tdee-for-weight-loss/',
-  '/tdee-for-weight-gain/',
-  '/tdee-for-muscle-building/',
-  '/healthy-food-and-healthy-life/',
-  '/blog/mifflin-st-jeor-equation/',
-  '/how-we-calculate/',
   '/about/',
   '/contact/',
-  '/editorial-policy/',
-  '/sources/',
   '/privacy-policy/',
   '/terms/',
   '/disclaimer/',
   '/cookie-policy/'
 ];
 
-assert(routes.length === 27, 'Total canonical routes inventory equals exactly 27');
+assert(routes.length === 16, 'Total canonical calculator & legal routes inventory equals 16');
 
 let allPagesExist = true;
 let allCanonicalValid = true;
@@ -196,10 +185,10 @@ routes.forEach(route => {
   }
 });
 
-assert(allPagesExist, 'All 27 canonical HTML files exist on disk');
-assert(allCanonicalValid, 'All 27 pages have exact self-referencing canonical URLs with trailing slashes');
-assert(allTitlesValid, 'All 27 page titles are concise and optimized for mobile/desktop SERPs (<68 chars)');
-assert(allDescriptionsValid, 'All 27 meta descriptions exist with valid search snippet lengths');
+assert(allPagesExist, 'All 16 canonical HTML files exist on disk');
+assert(allCanonicalValid, 'All 16 pages have exact self-referencing canonical URLs with trailing slashes');
+assert(allTitlesValid, 'All 16 page titles are concise (<68 chars)');
+assert(allDescriptionsValid, 'All 16 meta descriptions exist with valid search snippet lengths');
 assert(allH1Valid, 'Every canonical page has exactly one <h1> heading');
 
 // -----------------------------------------------------------------------------
@@ -251,8 +240,6 @@ console.log('\n--- Suite 4: Internal Link Integrity & 404 Prevention ---');
 
 const knownValidRoutes = new Set([
   ...routes,
-  '/what-is-tdee/',
-  '/how-to-calculate-tdee/',
   '/how-to-calibrate-tdee-with-weight-trends/',
   '/activity-factor-questionnaire-for-lifting/',
   '/tdee-calculator-with-rest-and-training-day-macros/'
@@ -289,7 +276,7 @@ routes.forEach(route => {
   });
 });
 
-assert(brokenLinksCount === 0, `Zero broken internal links detected across all 27 pages (Checked: 0 errors)`);
+assert(brokenLinksCount === 0, `Zero broken internal links detected across all 16 pages (Checked: 0 errors)`);
 
 // -----------------------------------------------------------------------------
 // SUITE 5: SITEMAP & ROBOTS VALIDITY
@@ -302,7 +289,7 @@ assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in root directory');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 const sitemapUrls = [...sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 
-assert(sitemapUrls.length === 27, `sitemap.xml contains exactly 27 canonical URLs (Found: ${sitemapUrls.length})`);
+assert(sitemapUrls.length === 16, `sitemap.xml contains exactly 16 canonical URLs (Found: ${sitemapUrls.length})`);
 
 const expectedSitemapUrls = routes.map(r => `https://tdeecalculater.com${r}`);
 const missingSitemapUrls = expectedSitemapUrls.filter(u => !sitemapUrls.includes(u));
@@ -390,85 +377,72 @@ assert(
 );
 
 // -----------------------------------------------------------------------------
-// SUITE 7: 2026-11-23 AUDIT SPECIFICS (AEO, HOWTO, REDIRECTS, MIFFLIN PROTECTION)
+// SUITE 7: CALCULATOR-ONLY STREAMLINING, SSR & REDIRECTS
 // -----------------------------------------------------------------------------
-console.log('\n--- Suite 7: 2026-11-23 Audit Specifics (AEO, HowTo, Redirects, Mifflin) ---');
+console.log('\n--- Suite 7: Calculator-Only Streamlining, SSR & Redirects ---');
 
-// 7.1 HowTo Schema on /blog/how-to-calculate-tdee/ ONLY
-const howToHtml = fs.readFileSync(path.join(ROOT_DIR, 'blog', 'how-to-calculate-tdee', 'index.html'), 'utf8');
-const howToScript = howToHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-const howToJson = JSON.parse(howToScript[1]);
-const howToNode = howToJson['@graph'].find(n => n['@type'] === 'HowTo');
-
-assert(
-  howToNode && howToNode.step && howToNode.step.length === 3,
-  'HowTo structured data schema present on /blog/how-to-calculate-tdee/ with exactly 3 steps'
-);
-assert(
-  howToNode && howToNode.step[0].name.includes('Step 1') && howToNode.step[1].name.includes('Step 2') && howToNode.step[2].name.includes('Step 3'),
-  'HowTo steps match visible 3-step process (Step 1 BMR, Step 2 PAL, Step 3 Multiply)'
-);
-
-// 7.2 Zero HowTo schema on all other 26 pages
-let otherPagesHaveHowTo = false;
-routes.forEach(r => {
-  if (r === '/blog/how-to-calculate-tdee/') return;
-  const p = r === '/' ? path.join(ROOT_DIR, 'index.html') : path.join(ROOT_DIR, r, 'index.html');
-  const h = fs.readFileSync(p, 'utf8');
-  if (h.includes('"@type":"HowTo"') || h.includes('"@type": "HowTo"')) {
-    otherPagesHaveHowTo = true;
+const ssrCalculatorRoutes = [
+  '/bmr-calculator/',
+  '/maintenance-calorie-calculator/',
+  '/calorie-deficit-calculator/',
+  '/calorie-surplus-calculator/',
+  '/macro-calculator/',
+  '/calories-burned-calculator/',
+  '/calibrate-tdee-weight-trends/',
+  '/accurate-activity-factor-questionnaire/',
+  '/tdee-calculator-rest-training-day-macros/'
+];
+let allCalcSsrMounted = true;
+ssrCalculatorRoutes.forEach(r => {
+  const h = fs.readFileSync(path.join(ROOT_DIR, r, 'index.html'), 'utf8');
+  if (!h.includes('<div id="silo-calculator-mount">\n      <div class="glass-card extras-calc')) {
+    allCalcSsrMounted = false;
+    console.error(`Missing SSR calculator pre-render in ${r}`);
   }
 });
-assert(!otherPagesHaveHowTo, 'Zero HowTo schema present on any page other than /blog/how-to-calculate-tdee/');
+assert(allCalcSsrMounted, 'All 9 dedicated calculator/tool routes ship with static SSR calculator HTML');
 
-// 7.3 .htaccess has all 9 redirects matching vercel.json and legacyRedirects
+// Verify blog/article directories removed from disk
+const removedPaths = ['blog', 'tdee-for-weight-gain', 'tdee-for-muscle-building', 'healthy-food-and-healthy-life', 'how-we-calculate', 'sources', 'editorial-policy'];
+const allRemoved = removedPaths.every(p => !fs.existsSync(path.join(ROOT_DIR, p)));
+assert(allRemoved, 'All blog guide and article directories removed cleanly from disk');
+
+// Verify redirects in .htaccess cover removed guides and legacy calculators
 const htaccessContent = fs.readFileSync(path.join(ROOT_DIR, '.htaccess'), 'utf8');
 const expectedRedirects = [
-  { from: '/what-is-tdee/', to: '/blog/what-is-tdee/' },
-  { from: '/how-to-calculate-tdee/', to: '/blog/how-to-calculate-tdee/' },
-  { from: '/blog/tdee-for-muscle-building/', to: '/tdee-for-muscle-building/' },
-  { from: '/blog/tdee-for-weight-gain/', to: '/tdee-for-weight-gain/' },
-  { from: '/weight-gain/', to: '/tdee-for-weight-gain/' },
-  { from: '/tdee-calculator-for-women-to-gain-weight/', to: '/tdee-for-weight-gain/' },
-  { from: '/how-to-calibrate-tdee-with-weight-trends/', to: '/calibrate-tdee-weight-trends/' },
-  { from: '/activity-factor-questionnaire-for-lifting/', to: '/accurate-activity-factor-questionnaire/' },
-  { from: '/tdee-calculator-with-rest-and-training-day-macros/', to: '/tdee-calculator-rest-training-day-macros/' }
+  'Redirect 301 /blog/what-is-tdee/ /',
+  'Redirect 301 /blog/how-to-calculate-tdee/ /',
+  'Redirect 301 /blog/tdee-for-weight-loss/ /calorie-deficit-calculator/',
+  'Redirect 301 /tdee-for-weight-gain/ /calorie-surplus-calculator/',
+  'Redirect 301 /how-to-calibrate-tdee-with-weight-trends/ /calibrate-tdee-weight-trends/',
+  'Redirect 301 /activity-factor-questionnaire-for-lifting/ /accurate-activity-factor-questionnaire/',
+  'Redirect 301 /tdee-calculator-with-rest-and-training-day-macros/ /tdee-calculator-rest-training-day-macros/'
 ];
-let allHtaccessRedirectsPresent = true;
-expectedRedirects.forEach(r => {
-  const linePattern = `Redirect 301 ${r.from} ${r.to}`;
-  if (!htaccessContent.includes(linePattern)) {
-    allHtaccessRedirectsPresent = false;
-    console.error(`Missing .htaccess redirect: ${linePattern}`);
+assert(expectedRedirects.every(line => htaccessContent.includes(line)), 'All 301 redirects for removed guides & legacy calculators exist in .htaccess');
+
+// Verify zero FAQ/Article bloat on homepage and zero utm_source leaks
+assert(!indexHtmlForGA4.includes('Topical SEO Content Hub') && !indexHtmlForGA4.includes('"@type": "FAQPage"'), 'Homepage contains calculators only with article/FAQ sections removed');
+
+let utmLeakFound = false;
+let domainTypoFound = false;
+let breadcrumbDupFound = false;
+routes.forEach(r => {
+  const p = r === '/' ? path.join(ROOT_DIR, 'index.html') : path.join(ROOT_DIR, r, 'index.html');
+  const h = fs.readFileSync(p, 'utf8');
+  if (/utm_source=chatgpt/i.test(h)) utmLeakFound = true;
+  if (/TDEECalculator\.com/i.test(h)) domainTypoFound = true;
+  const sc = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const json = JSON.parse(sc[1]);
+  const bcNode = json['@graph'].find(n => n['@type'] === 'BreadcrumbList');
+  if (bcNode && bcNode.itemListElement) {
+    const items = bcNode.itemListElement.map(i => i.item);
+    if (new Set(items).size !== items.length) breadcrumbDupFound = true;
   }
 });
-assert(allHtaccessRedirectsPresent, 'All 9 permanent 301 redirects present in Hostinger .htaccess (resolves GSC redirect errors)');
 
-// 7.4 Mifflin Page Protection (71% impression asset)
-const mifflinHtml = fs.readFileSync(path.join(ROOT_DIR, 'blog', 'mifflin-st-jeor-equation', 'index.html'), 'utf8');
-assert(
-  mifflinHtml.includes('⚡ Quick Answer: What Is the Mifflin-St Jeor Formula?'),
-  'Mifflin page retains prominent AEO direct answer box'
-);
-assert(
-  mifflinHtml.includes('href="/blog/how-to-calculate-tdee/"') && mifflinHtml.includes('href="/bmr-calculator/"') && mifflinHtml.includes('href="/"'),
-  'Mifflin page retains internal link triangulation to /, /blog/how-to-calculate-tdee/, and /bmr-calculator/'
-);
-assert(
-  mifflinHtml.includes('1,780') && mifflinHtml.includes('2,759'),
-  'Mifflin page retains mathematically invariant worked example (1,780 BMR × 1.55 = 2,759 TDEE)'
-);
-
-// 7.5 Honest Date Synchronization (Only modified pages get bumped)
-assert(
-  sitemapContent.includes('<loc>https://tdeecalculater.com/blog/how-to-calculate-tdee/</loc>\n    <lastmod>2026-11-23</lastmod>'),
-  'Modified page /blog/how-to-calculate-tdee/ has lastmod 2026-11-23 in sitemap.xml'
-);
-assert(
-  sitemapContent.includes('<loc>https://tdeecalculater.com/blog/mifflin-st-jeor-equation/</loc>\n    <lastmod>2026-11-19</lastmod>') &&
-  sitemapContent.includes('<loc>https://tdeecalculater.com/</loc>\n    <lastmod>2026-11-19</lastmod>'),
-  'Untouched pages (/ and /blog/mifflin-st-jeor-equation/) retain 2026-11-19 in sitemap.xml'
-);
+assert(!utmLeakFound, 'Zero ?utm_source=chatgpt.com tracking parameters remain');
+assert(!domainTypoFound, 'Zero misspelled "TDEECalculator.com" references remain');
+assert(!breadcrumbDupFound, 'All BreadcrumbList JSON-LD items point to distinct URLs');
 
 // -----------------------------------------------------------------------------
 // SUMMARY

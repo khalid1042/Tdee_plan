@@ -5,13 +5,24 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# 301 Redirects for Consolidated Pages
-Redirect 301 /blog/tdee-for-weight-gain/ /tdee-for-weight-gain/
-Redirect 301 /weight-gain/ /tdee-for-weight-gain/
-Redirect 301 /tdee-calculator-for-women-to-gain-weight/ /tdee-for-weight-gain/
-Redirect 301 /blog/tdee-for-muscle-building/ /tdee-for-muscle-building/
-Redirect 301 /what-is-tdee/ /blog/what-is-tdee/
-Redirect 301 /how-to-calculate-tdee/ /blog/how-to-calculate-tdee/
+# 301 Redirects for Removed Guide/Legacy Pages
+Redirect 301 /blog/tdee-for-weight-gain/ /calorie-surplus-calculator/
+Redirect 301 /tdee-for-weight-gain/ /calorie-surplus-calculator/
+Redirect 301 /weight-gain/ /calorie-surplus-calculator/
+Redirect 301 /tdee-calculator-for-women-to-gain-weight/ /calorie-surplus-calculator/
+Redirect 301 /blog/tdee-for-muscle-building/ /calorie-surplus-calculator/
+Redirect 301 /tdee-for-muscle-building/ /calorie-surplus-calculator/
+Redirect 301 /blog/tdee-for-weight-loss/ /calorie-deficit-calculator/
+Redirect 301 /blog/tdee-vs-bmr/ /bmr-calculator/
+Redirect 301 /blog/mifflin-st-jeor-equation/ /bmr-calculator/
+Redirect 301 /what-is-tdee/ /
+Redirect 301 /blog/what-is-tdee/ /
+Redirect 301 /how-to-calculate-tdee/ /
+Redirect 301 /blog/how-to-calculate-tdee/ /
+Redirect 301 /healthy-food-and-healthy-life/ /
+Redirect 301 /how-we-calculate/ /disclaimer/
+Redirect 301 /sources/ /about/
+Redirect 301 /editorial-policy/ /about/
 Redirect 301 /how-to-calibrate-tdee-with-weight-trends/ /calibrate-tdee-weight-trends/
 Redirect 301 /activity-factor-questionnaire-for-lifting/ /accurate-activity-factor-questionnaire/
 Redirect 301 /tdee-calculator-with-rest-and-training-day-macros/ /tdee-calculator-rest-training-day-macros/

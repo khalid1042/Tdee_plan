@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
       siloContainer = document.createElement('div');
       siloContainer.id = 'silo-container';
       siloContainer.className = 'container content-section hidden';
-      siloContainer.innerHTML = '<div class="article-body"><span id="silo-category" class="hero-badge">Category</span><h1 id="silo-title" style="margin: 1rem 0 1.5rem;">Article Title</h1><div id="silo-trust-meta"></div><div id="silo-calculator-mount"></div><div id="silo-body"></div><div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);"><a href="/" class="btn-secondary" data-link>← Back to Main TDEE Calculator</a></div></div>';
+      siloContainer.innerHTML = '<div class="article-body"><span id="silo-category" class="hero-badge">Calculator</span><h1 id="silo-title" style="margin: 1rem 0 0.5rem;">Calculator</h1><div id="silo-calculator-mount"></div><div id="silo-body"></div><div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);"><a href="/" class="btn-secondary" data-link>← Back to Main TDEE Calculator</a></div></div>';
       heroWorkspace.parentNode.insertBefore(siloContainer, heroWorkspace);
     }
     siloCategory = document.getElementById('silo-category');
@@ -124,18 +124,29 @@ document.addEventListener('DOMContentLoaded', function() {
     var heroTitle = document.querySelector('.hero-title');
     var normPath = normalizeRoutePath(path);
 
-    // Client-side 301 SPA redirects for consolidated duplicate pages
+    // Client-side 301 SPA redirects for consolidated/removed article routes
     var spaRedirects = {
-      '/blog/tdee-for-weight-gain/': '/tdee-for-weight-gain/',
-      '/weight-gain/': '/tdee-for-weight-gain/',
-      '/tdee-calculator-for-women-to-gain-weight/': '/tdee-for-weight-gain/',
-      '/blog/tdee-for-muscle-building/': '/tdee-for-muscle-building/',
-      '/blog/healthy-food-and-healthy-life/': '/healthy-food-and-healthy-life/',
-      '/healthy-food/': '/healthy-food-and-healthy-life/',
-      '/healthy-life/': '/healthy-food-and-healthy-life/',
-      '/healthy-food-healthy-life/': '/healthy-food-and-healthy-life/',
-      '/what-is-tdee/': '/blog/what-is-tdee/',
-      '/how-to-calculate-tdee/': '/blog/how-to-calculate-tdee/'
+      '/blog/tdee-for-weight-gain/': '/calorie-surplus-calculator/',
+      '/tdee-for-weight-gain/': '/calorie-surplus-calculator/',
+      '/weight-gain/': '/calorie-surplus-calculator/',
+      '/tdee-calculator-for-women-to-gain-weight/': '/calorie-surplus-calculator/',
+      '/blog/tdee-for-muscle-building/': '/calorie-surplus-calculator/',
+      '/tdee-for-muscle-building/': '/calorie-surplus-calculator/',
+      '/blog/tdee-for-weight-loss/': '/calorie-deficit-calculator/',
+      '/blog/tdee-vs-bmr/': '/bmr-calculator/',
+      '/blog/mifflin-st-jeor-equation/': '/bmr-calculator/',
+      '/blog/healthy-food-and-healthy-life/': '/',
+      '/healthy-food-and-healthy-life/': '/',
+      '/healthy-food/': '/',
+      '/healthy-life/': '/',
+      '/healthy-food-healthy-life/': '/',
+      '/what-is-tdee/': '/',
+      '/blog/what-is-tdee/': '/',
+      '/how-to-calculate-tdee/': '/',
+      '/blog/how-to-calculate-tdee/': '/',
+      '/how-we-calculate/': '/disclaimer/',
+      '/sources/': '/about/',
+      '/editorial-policy/': '/about/'
     };
     if (spaRedirects[normPath]) {
       navigateTo(spaRedirects[normPath]);
@@ -252,54 +263,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (heroWorkspace) heroWorkspace.classList.add('hidden');
     if (siloContainer) siloContainer.classList.remove('hidden');
 
-    if (siloCategory) siloCategory.textContent = routeData.category || 'Guide';
+    if (siloCategory) siloCategory.textContent = routeData.category || 'Calculator';
     if (siloTitle) siloTitle.textContent = routeData.h1 || routeData.title;
-    
-    var trustMeta = document.getElementById('silo-trust-meta');
-    if (trustMeta) {
-      var author = window.TDEEContent.author || 'TDEE Calculator Clinical Editorial Staff';
-      var lastUpdated = window.TDEEContent.lastUpdated || 'October 2026';
-      trustMeta.innerHTML = `
-        <div class="editorial-review-card trust-meta">
-          <div class="review-badges-strip">
-            <span class="review-badge-verified">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Evidence-Based Methodology
-            </span>
-            <span class="review-badge-board">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              Peer-Reviewed Literature Cited
-            </span>
-          </div>
-          <div class="reviewer-profile-body">
-            <div class="reviewer-avatar-slot" aria-hidden="true">🔬</div>
-            <div class="reviewer-info-slot">
-              <div class="reviewer-role-title">Clinical &amp; Evidence-Based Methodology</div>
-              <div class="reviewer-board-name">TDEE Calculator Scientific &amp; Editorial Methodology</div>
-              <p class="reviewer-bio">
-                Formulas, metabolic equations, and macronutrient algorithms are developed strictly from peer-reviewed clinical energy expenditure literature (Mifflin-St Jeor 1990, Katch-McArdle, Levine NEAT research) and indirect calorimetry human trials indexed in PubMed and NCBI Bookshelf.
-              </p>
-            </div>
-          </div>
-          <div class="review-meta-grid">
-            <div class="review-meta-item">
-              <strong>✍️ Editorial Attribution:</strong> <span>${author}</span>
-            </div>
-            <div class="review-meta-item">
-              <strong>🔬 Methodology:</strong> <a href="/how-we-calculate/">Peer-Reviewed Equations (Mifflin &amp; Katch)</a>
-            </div>
-            <div class="review-meta-item">
-              <strong>📅 Last Clinically Reviewed:</strong> <time datetime="2026-11">${lastUpdated}</time>
-            </div>
-            <div class="review-meta-item">
-              <strong>📋 Standards &amp; Safety:</strong> <a href="/editorial-policy/">Editorial Standards</a> &bull; <a href="/disclaimer/">Disclaimer</a>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    if (siloBody) siloBody.innerHTML = routeData.content;
+    if (siloBody) siloBody.innerHTML = routeData.content || '';
     document.title = routeData.title;
 
     // Update meta description

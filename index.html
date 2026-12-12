@@ -81,6 +81,7 @@
         "@id": "https://tdeecalculater.com/#website",
         "url": "https://tdeecalculater.com/",
         "name": "TDEE Calculator",
+        "alternateName": "tdeecalculater.com",
         "description": "Calculate Total Daily Energy Expenditure with Mifflin-St Jeor, Katch-McArdle, and real-world expenditure calibration.",
         "inLanguage": "en-US"
       },
@@ -88,6 +89,7 @@
         "@type": "Organization",
         "@id": "https://tdeecalculater.com/#organization",
         "name": "TDEE Calculator",
+        "alternateName": "tdeecalculater.com",
         "url": "https://tdeecalculater.com/",
         "logo": "https://tdeecalculater.com/mobile-final.png"
       },
@@ -113,205 +115,6 @@
           "price": "0",
           "priceCurrency": "USD"
         }
-      },
-      {
-        "@type": "Article",
-        "@id": "https://tdeecalculater.com/#article",
-        "isPartOf": {
-          "@id": "https://tdeecalculater.com/#website"
-        },
-        "headline": "TDEE Calculator: Estimate Your Daily Calorie Needs",
-        "about": [
-          {
-            "@type": "Thing",
-            "name": "Total Daily Energy Expenditure",
-            "sameAs": "https://en.wikipedia.org/wiki/Energy_expenditure"
-          },
-          {
-            "@type": "Thing",
-            "name": "Basal Metabolic Rate",
-            "sameAs": "https://en.wikipedia.org/wiki/Basal_metabolic_rate"
-          }
-        ],
-        "mentions": [
-          {
-            "@type": "Thing",
-            "name": "Mifflin-St Jeor Equation",
-            "sameAs": "https://www.wikidata.org/wiki/Q809748"
-          },
-          {
-            "@type": "Thing",
-            "name": "Physical Activity Level",
-            "sameAs": "https://en.wikipedia.org/wiki/Physical_activity_level"
-          },
-          {
-            "@type": "Thing",
-            "name": "Calorie",
-            "sameAs": "https://en.wikipedia.org/wiki/Calorie"
-          }
-        ],
-        "description": "Estimate your total daily energy expenditure (TDEE), find maintenance calories, and explore calorie targets based on your activity level and goals.",
-        "mainEntityOfPage": "https://tdeecalculater.com/",
-        "datePublished": "2026-09-01",
-        "dateModified": "2026-11-19",
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": [
-            ".quick-answer-card",
-            ".takeaway-callout-box",
-            ".equation-box"
-          ]
-        },
-        "author": [
-          {
-            "@type": "Person",
-            "name": "Khalid Rauf Khan",
-            "jobTitle": "Founder",
-            "url": "https://tdeecalculater.com/about/"
-          },
-          {
-            "@type": "Organization",
-            "name": "TDEE Calculator Team",
-            "url": "https://tdeecalculater.com/about/"
-          }
-        ],
-        "publisher": {
-          "@id": "https://tdeecalculater.com/#organization"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://tdeecalculater.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What does TDEE stand for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "TDEE stands for Total Daily Energy Expenditure. It is an estimate of the total energy (in calories) your body burns in a 24-hour day."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is a TDEE calculator?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A TDEE calculator estimates your daily calorie burn based on age, sex, height, weight, body fat %, and activity level using evidence-based metabolic equations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is TDEE calculated?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "TDEE is calculated by estimating resting energy expenditure (REE or BMR) using formulas like Mifflin-St Jeor and multiplying it by an activity factor (1.2 to 1.9)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What formula does this TDEE calculator use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The calculator uses the Mifflin-St Jeor equation by default and automatically activates the Katch-McArdle formula when body fat percentage is provided."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Mifflin-St Jeor accurate?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Mifflin-St Jeor is one of the most clinically validated predictive equations for resting metabolic rate. However, all equations produce baseline estimates rather than exact laboratory measurements."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is TDEE the same as maintenance calories?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "TDEE estimates total energy burn, while maintenance calories represent the daily intake needed to maintain stable body weight. TDEE serves as the starting estimate for maintenance."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How accurate is a TDEE calculator?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A calculator provides an initial baseline estimate. Real-world differences in NEAT and metabolic adaptation mean individual results vary, which is why tracking weight trends for 14-28 days provides higher precision."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why do two TDEE calculators give different results?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Different calculators use different BMR formulas (e.g. Harris-Benedict vs Mifflin-St Jeor), different activity multipliers, or different rounding rules."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which activity level should I choose?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Select the activity level matching your complete 24-hour routine, including desk work, daily steps, and workout sessions, or use our interactive Activity Level Wizard."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use TDEE for weight loss?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Subtracting 15% to 25% from your estimated TDEE establishes a sustainable calorie deficit for fat loss."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use TDEE for weight gain?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Adding 10% to 15% to your estimated TDEE creates a controlled calorie surplus for lean muscle hypertrophy."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does TDEE change when I lose weight?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. As body weight decreases, the energy required for cellular maintenance and movement decreases, lowering your TDEE."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should I recalculate TDEE every day?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Recalculate TDEE only when your body weight changes by 3 to 5 kg or when your daily activity routine changes meaningfully."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can TDEE be measured?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Scientific research measures energy expenditure using indirect calorimetry and doubly labeled water. Online calculators provide estimates."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should men and women calculate TDEE differently?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The Mifflin-St Jeor formula includes biological sex-specific constants due to average differences in muscle mass and metabolic rate."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if my calculated TDEE seems too high or too low?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Verify your input values and activity factor first, then use our Adaptive TDEE Calibration Lab to track actual intake vs weight change over 14 to 28 days."
-            }
-          }
-        ]
       }
     ]
   }
@@ -339,7 +142,6 @@
             <a href="/maintenance-calorie-calculator/" class="dropdown-item">Maintenance Calorie Calculator</a>
             <a href="/calorie-deficit-calculator/" class="dropdown-item">Calorie Deficit Calculator</a>
             <a href="/calorie-surplus-calculator/" class="dropdown-item">Calorie Surplus Calculator</a>
-            <a href="/tdee-for-weight-gain/" class="dropdown-item">Weight Gain Calculator</a>
             <a href="/macro-calculator/" class="dropdown-item">Macro Calculator</a>
             <a href="/calories-burned-calculator/" class="dropdown-item">Calories Burned Calculator</a>
             <a href="/tdee-calculator-rest-training-day-macros/" class="dropdown-item">Rest &amp; Training Day Macros</a>
@@ -347,20 +149,8 @@
             <a href="/accurate-activity-factor-questionnaire/" class="dropdown-item">Activity Factor Questionnaire</a>
           </div>
         </li>
-        <li class="nav-dropdown">
-          <span class="nav-link">TDEE Guides ▼</span>
-          <div class="dropdown-menu">
-            <a href="/blog/what-is-tdee/" class="dropdown-item">What Is TDEE?</a>
-            <a href="/blog/how-to-calculate-tdee/" class="dropdown-item">How to Calculate TDEE</a>
-            <a href="/tdee-for-weight-gain/" class="dropdown-item">TDEE for Weight Gain</a>
-            <a href="/tdee-for-muscle-building/" class="dropdown-item">TDEE for Muscle Building</a>
-            <a href="/healthy-food-and-healthy-life/" class="dropdown-item">Healthy Food & Healthy Life</a>
-            <a href="/blog/tdee-vs-bmr/" class="dropdown-item">TDEE vs BMR</a>
-            <a href="/blog/tdee-for-weight-loss/" class="dropdown-item">TDEE for Weight Loss</a>
-            <a href="/blog/mifflin-st-jeor-equation/" class="dropdown-item">Mifflin-St Jeor Equation</a>
-          </div>
-        </li>
-        <li><a href="/how-we-calculate/" class="nav-link">Methodology</a></li>
+        <li><a href="/macro-calculator/" class="nav-link">Macro Calculator</a></li>
+        <li><a href="/bmr-calculator/" class="nav-link">BMR Calculator</a></li>
         <li><a href="/about/" class="nav-link">About</a></li>
       </ul>
       <div class="nav-actions">
@@ -498,7 +288,7 @@
             <p style="margin: 0 0 0.5rem; color: var(--text-muted); line-height: 1.55;">
               <strong>Informational Estimation:</strong> Output calculations are estimates derived from clinical resting metabolic rate equations (Mifflin-St Jeor and Katch-McArdle) and do not constitute individualized medical, dietary, or healthcare advice. Static formulas cannot account for individual endocrine variations, metabolic adaptation, or NEAT variance.
             </p>
-            <a href="/how-we-calculate/" style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline; font-size: 0.86rem;" data-link>Explore our complete evidence-based calculation methodology &rarr;</a>
+            <a href="/disclaimer/" style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline; font-size: 0.86rem;" data-link>Read full medical disclaimer &rarr;</a>
           </div>
 
           <!-- Goal Simulator Card -->
@@ -811,459 +601,27 @@
         <div id="diagnostic-result" class="hidden" style="margin-top:1.5rem;"></div>
       </div>
     </section>
-
-    <!-- Topical SEO Content Hub -->
-    <section class="container content-section">
-      <article class="article-body">
-        
-        <!-- Main Article Header -->
-        <header style="margin-bottom: 2.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;">
-          <div style="font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; margin-bottom: 0.5rem; color: var(--text-main); font-weight: bold;">TDEE Calculator: Calculate Your Total Daily Energy Expenditure</div>
-          
-          <div class="article-byline" style="margin: 0.75rem 0 1.25rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.5;">
-            By <a href="/about/" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">Khalid Rauf Khan</a>, founder of TDEE Calculator &mdash; formulas based on Mifflin-St Jeor (1990, PubMed) and peer-reviewed sources listed below. Last reviewed <time datetime="2026-11-19">November 19, 2026</time>.
-          </div>
-
-          <!-- AEO & GEO Direct Answer Card for AI Overviews & Search Snippets -->
-          <div class="quick-answer-card direct-answer-box" style="margin: 1.25rem 0 1.75rem; padding: 1.25rem 1.5rem; background: var(--bg-secondary); border-left: 4px solid var(--accent-cyan); border-radius: 8px;">
-            <p style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan); margin-bottom: 0.4rem;">⚡ Quick Answer: What Is TDEE?</p>
-            <p style="font-size: 1.02rem; line-height: 1.6; color: var(--text-primary); margin: 0;">
-              TDEE is the total calories you burn in 24 hours. It is estimated as BMR &times; activity factor (1.2–1.9). This calculator uses Mifflin-St Jeor — e.g. a 30-year-old man, 80 kg, 180 cm, moderately active: BMR 1,780 &times; 1.55 = 2,759 kcal/day. It is an estimate, not a measurement — compare it with your weight trend over 14–28 days.
-            </p>
-          </div>
-          
-          <div class="editorial-review-card trust-meta">
-            <div class="review-badges-strip">
-              <span class="review-badge-verified">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Evidence-Based Methodology
-              </span>
-              <span class="review-badge-board">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                Peer-Reviewed Literature Cited
-              </span>
-            </div>
-            <div class="reviewer-profile-body">
-              <div class="reviewer-avatar-slot" aria-hidden="true">🔬</div>
-              <div class="reviewer-info-slot">
-                <div class="reviewer-role-title">Clinical &amp; Evidence-Based Methodology</div>
-                <div class="reviewer-board-name">TDEE Calculator Scientific &amp; Editorial Methodology</div>
-                <p class="reviewer-bio">
-                  Formulas, metabolic equations, and macronutrient algorithms are developed strictly from peer-reviewed clinical energy expenditure literature (Mifflin-St Jeor 1990, Katch-McArdle, Levine NEAT research) and indirect calorimetry human trials indexed in PubMed and NCBI Bookshelf.
-                </p>
-              </div>
-            </div>
-            <div class="review-meta-grid">
-              <div class="review-meta-item">
-                <strong>✍️ Editorial Attribution:</strong> <span>By Khalid Rauf Khan, founder &amp; TDEE Calculator Team</span>
-              </div>
-              <div class="review-meta-item">
-                <strong>🔬 Methodology:</strong> <a href="/how-we-calculate/">Peer-Reviewed Equations (Mifflin &amp; Katch)</a>
-              </div>
-              <div class="review-meta-item">
-                <strong>📅 Last Clinically Reviewed:</strong> <time datetime="2026-11-19">November 19, 2026</time>
-              </div>
-              <div class="review-meta-item">
-                <strong>📋 Standards &amp; Safety:</strong> <a href="/editorial-policy/">Editorial Standards</a> &bull; <a href="/disclaimer/">Disclaimer</a>
-              </div>
-            </div>
-          </div>
-            
-
-          <p style="font-size: 1.1rem; color: var(--text-muted);">You enter your age, weight, height, and activity level into a TDEE calculator and get a calorie number. But what does that number actually mean? If another calculator gives you a different result, it can be hard to know which number to trust. The problem is that a TDEE estimate is not a direct measurement of how many calories your body burns each day.</p>
-          <p style="font-size: 1.05rem; color: var(--text-muted);">This calculator is designed to make the number easier to understand. It uses the <a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor equation</a> to estimate resting energy expenditure and an activity factor to estimate total daily energy expenditure. It also explains how the result is calculated, how to choose your activity level, why estimates can differ, and how to compare the estimate with your real-world results. The Mifflin-St Jeor equation was developed from measured resting energy expenditure in 498 healthy adults. (<a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer" title="A new predictive equation for resting energy expenditure in healthy individuals - PubMed">PubMed [1]</a>)</p>
-        </header>
-
-        <!-- How to Use the TDEE Calculator: Step-by-Step Visual Guide -->
-        <section class="visual-guide-section" style="margin-bottom: 3rem;">
-          <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem;">How to Use the TDEE Calculator: Step-by-Step Visual Guide</h2>
-          <p style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 2rem;">Follow this quick 3-step visual guide to calculate your daily energy expenditure, select your fitness target, and calibrate your observed real-world metabolic rate.</p>
-
-          <div class="visual-guide-container" style="display: flex; flex-direction: column; gap: 2.5rem; margin: 2rem 0;">
-
-            <!-- Step 1 Image Card -->
-            <figure class="guide-image-card" style="margin: 0; background: var(--bg-secondary, #1e293b); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-              <a href="/images/tdee-calculator-step-1-input-details.png" target="_blank" rel="noopener">
-                <img src="/images/tdee-calculator-step-1-input-details.png" alt="TDEE Calculator Step 1: Input sex, age, height, weight, and daily activity level to estimate calories" width="1100" height="740" loading="lazy" style="width: 100%; height: auto; display: block;">
-              </a>
-              <figcaption style="padding: 1.25rem 1.5rem; background: var(--bg-tertiary, #0f172a); border-top: 1px solid var(--border-color, rgba(255,255,255,0.08)); font-size: 0.95rem; color: var(--text-muted, #94a3b8); line-height: 1.6;">
-                <strong style="color: var(--text-main, #ffffff); font-size: 1.05rem;">Step 1: Input Your Personal Metrics &amp; Daily Activity</strong> — Select your biological sex, enter age, height, weight, and optional body fat percentage (activating Katch-McArdle formula). Choose the activity level that best matches your typical week or use our 60-second activity questionnaire.
-              </figcaption>
-            </figure>
-
-            <!-- Step 2 Image Card -->
-            <figure class="guide-image-card" style="margin: 0; background: var(--bg-secondary, #1e293b); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-              <a href="/images/tdee-calculator-step-2-results-and-macros.png" target="_blank" rel="noopener">
-                <img src="/images/tdee-calculator-step-2-results-and-macros.png" alt="TDEE Calculator Step 2: Instant Total Daily Energy Expenditure result and customized macronutrient breakdown" width="1100" height="740" loading="lazy" style="width: 100%; height: auto; display: block;">
-              </a>
-              <figcaption style="padding: 1.25rem 1.5rem; background: var(--bg-tertiary, #0f172a); border-top: 1px solid var(--border-color, rgba(255,255,255,0.08)); font-size: 0.95rem; color: var(--text-muted, #94a3b8); line-height: 1.6;">
-                <strong style="color: var(--text-main, #ffffff); font-size: 1.05rem;">Step 2: Review TDEE Calculation, Target Goals &amp; Macro Split</strong> — Receive your estimated daily expenditure (kcal/day) with confidence range. Use the interactive Goal Target Simulator for weight maintenance, slow deficit, optimal deficit, aggressive deficit, or lean bulk, complete with customized protein, carbohydrate, and fat gram breakdowns.
-              </figcaption>
-            </figure>
-
-            <!-- Step 3 Image Card -->
-            <figure class="guide-image-card" style="margin: 0; background: var(--bg-secondary, #1e293b); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-              <a href="/images/tdee-calculator-step-3-adaptive-calibration.png" target="_blank" rel="noopener">
-                <img src="/images/tdee-calculator-step-3-adaptive-calibration.png" alt="TDEE Calculator Step 3: Adaptive metabolic calibration lab tracking daily calories and body weight trends" width="1100" height="740" loading="lazy" style="width: 100%; height: auto; display: block;">
-              </a>
-              <figcaption style="padding: 1.25rem 1.5rem; background: var(--bg-tertiary, #0f172a); border-top: 1px solid var(--border-color, rgba(255,255,255,0.08)); font-size: 0.95rem; color: var(--text-muted, #94a3b8); line-height: 1.6;">
-                <strong style="color: var(--text-main, #ffffff); font-size: 1.05rem;">Step 3: Calibrate Expenditure With Real-World Data</strong> — Formula calculators provide initial baseline estimates. Use our Adaptive TDEE Calibration Lab to log actual daily calorie intake and morning weight for 14 to 28 days to calculate your true observed metabolic rate.
-              </figcaption>
-            </figure>
-
-          </div>
-        </section>
-
-        <h2>What Is TDEE?</h2>
-
-        <!-- GEO Direct Answer Block for Gemini / AI Overviews -->
-        <div class="takeaway-callout-box quick-answer-card">
-          <p><strong>⚡ Quick Definition:</strong> <strong>TDEE</strong> (Total Daily Energy Expenditure) is the total number of kilocalories your body burns in 24 hours. It is calculated by multiplying your <strong>Basal Metabolic Rate (BMR)</strong> by your <strong>Physical Activity Level (PAL)</strong> factor:</p>
-          <div class="calc-step-line" style="margin-top:0.75rem;"><strong>TDEE = BMR &times; Activity Factor</strong></div>
-        </div>
-
-        <p><strong>TDEE stands for <a href="/blog/what-is-tdee/">Total Daily Energy Expenditure</a>.</strong> It is an estimate of the total energy, expressed in kilocalories (kcal), that your body burns over a 24-hour period &mdash; including energy used at rest, during physical activity, and to digest food.</p>
-
-        <p>Your daily energy expenditure is made up of four components:</p>
-        <ul>
-          <li><strong>BMR (Basal Metabolic Rate):</strong> Energy used at rest to keep essential body functions running &mdash; breathing, circulation, brain activity. This accounts for 60%&ndash;70% of total daily burn. (<a href="https://www.ncbi.nlm.nih.gov/books/NBK591031/" target="_blank" rel="noopener noreferrer" title="Factors Affecting Energy Expenditure and Requirements - NCBI Bookshelf">NCBI [2]</a>)</li>
-          <li><strong>NEAT (Non-Exercise Activity Thermogenesis):</strong> Energy used for everyday movement &mdash; walking, standing, household chores, commuting. NEAT can vary by 800+ kcal/day between individuals.</li>
-          <li><strong>TEF (Thermic Effect of Food):</strong> Energy required to digest and process food (roughly 10% of daily intake). Protein has the highest thermic cost (20%&ndash;30%).</li>
-          <li><strong>EAT (Exercise Activity Thermogenesis):</strong> Energy burned during planned workouts &mdash; running, strength training, cycling, and sports.</li>
-        </ul>
-
-        <h2>Standard TDEE Activity Level Multipliers</h2>
-        <p>Physical Activity Level (PAL) multipliers adjust your resting metabolic floor to account for non-exercise movement (NEAT) and structured exercise (EAT):</p>
-
-        <div class="table-responsive">
-          <table class="styled-table">
-            <thead>
-              <tr>
-                <th>Activity Level</th>
-                <th style="text-align:right;">Multiplier</th>
-                <th>Weekly Exercise Routine</th>
-                <th>Daily Step Equivalent</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Sedentary</strong></td>
-                <td style="text-align:right;"><strong>1.200</strong></td>
-                <td>Little to no structured exercise, desk job</td>
-                <td>Under 5,000 steps/day</td>
-              </tr>
-              <tr>
-                <td><strong>Lightly Active</strong></td>
-                <td style="text-align:right;"><strong>1.375</strong></td>
-                <td>Light exercise or sports 1&ndash;3 days/week</td>
-                <td>5,000 &ndash; 8,000 steps/day</td>
-              </tr>
-              <tr>
-                <td><strong>Moderately Active</strong></td>
-                <td style="text-align:right;"><strong>1.550</strong></td>
-                <td>Moderate exercise or gym sessions 3&ndash;5 days/week</td>
-                <td>8,000 &ndash; 12,000 steps/day</td>
-              </tr>
-              <tr>
-                <td><strong>Very Active</strong></td>
-                <td style="text-align:right;"><strong>1.725</strong></td>
-                <td>Hard training or heavy lifting 6&ndash;7 days/week</td>
-                <td>12,000 &ndash; 15,000 steps/day</td>
-              </tr>
-              <tr>
-                <td><strong>Extra Active</strong></td>
-                <td style="text-align:right;"><strong>1.900</strong></td>
-                <td>Physical job (construction, nurse) + daily intense workouts</td>
-                <td>15,000+ steps/day</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Calorie Goals: Maintenance, Deficit &amp; Surplus Targets</h2>
-        <p>Once you calculate your TDEE, apply evidence-based calorie targets tailored to your specific fitness objective:</p>
-
-        <div class="table-responsive">
-          <table class="styled-table">
-            <thead>
-              <tr>
-                <th>Goal Strategy</th>
-                <th style="text-align:right;">Calorie Adjustment</th>
-                <th>Expected Rate of Change</th>
-                <th>Recommended For</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Maintenance</strong></td>
-                <td style="text-align:right;"><strong>100% of TDEE (&plusmn;0 kcal)</strong></td>
-                <td>Weight stable</td>
-                <td>Weight retention, athletic performance, diet breaks</td>
-              </tr>
-              <tr>
-                <td><strong>Mild Deficit</strong></td>
-                <td style="text-align:right;"><strong>85% of TDEE (&minus;15%)</strong></td>
-                <td>&minus;0.25 kg (~0.5 lb) / week</td>
-                <td>Lean individuals, maximum muscle &amp; strength retention</td>
-              </tr>
-              <tr>
-                <td><strong>Optimal Deficit</strong></td>
-                <td style="text-align:right;"><strong>78% of TDEE (&minus;22%)</strong></td>
-                <td>&minus;0.50 kg (~1.1 lb) / week</td>
-                <td>Standard sustainable fat loss for most healthy adults</td>
-              </tr>
-              <tr>
-                <td><strong>Aggressive Deficit</strong></td>
-                <td style="text-align:right;"><strong>70% of TDEE (&minus;30%)</strong></td>
-                <td>&minus;0.80 kg (~1.75 lb) / week</td>
-                <td>Higher body fat levels or short-term rapid fat loss</td>
-              </tr>
-              <tr>
-                <td><strong>Lean Muscle Surplus</strong></td>
-                <td style="text-align:right;"><strong>110% of TDEE (+10%)</strong></td>
-                <td>+0.20 kg (~0.4 lb) / week</td>
-                <td>Resistance trained lifters maximizing hypertrophy with minimal fat</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>Worked Clinical Math Example</h2>
-        <div class="worked-example-card">
-          <p><strong>Example Profile:</strong> 30-year-old male, 80 kg (176 lbs), 180 cm (5 ft 11 in), moderately active (lifts weights 4 days/week).</p>
-          <div class="calc-step-line"><strong>Step 1: Calculate BMR (Mifflin-St Jeor)</strong><br>BMR = (10 &times; 80) + (6.25 &times; 180) &minus; (5 &times; 30) + 5 = 800 + 1,125 &minus; 150 + 5 = 1,780 kcal/day</div>
-          <div class="calc-step-line"><strong>Step 2: Apply Activity Multiplier</strong><br>TDEE = 1,780 &times; 1.55 (Moderately Active) = 2,759 kcal/day</div>
-          <div class="calc-step-line"><strong>Step 3: Calculate Fat Loss Calorie Target (-22% Optimal Deficit)</strong><br>Target Calories = 2,759 &times; 0.78 = 2,152 kcal/day (~0.5 kg loss/week)</div>
-          <p style="margin-top:0.75rem; margin-bottom:0; font-size:0.9rem; color:var(--text-muted);">Use the interactive calculator above to instantly compute custom targets with full macronutrient gram breakdowns.</p>
-        </div>
-
-        <p>This calculator estimates your TDEE using the <a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor equation</a> to predict resting energy expenditure, then multiplies it by an activity factor. The result is a <strong>starting estimate</strong>, not an exact measurement of your personal metabolism. Two people with the same height and weight can have meaningfully different energy needs based on muscle mass, daily movement, and lifestyle.</p>
-
-        <p>The most important step is comparing your calculator estimate against your real-world weight trend over several weeks, then adjusting if needed. Use our <a href="#calibration-lab">Adaptive Calibration Lab</a> above to track actual intake vs. body weight.</p>
-
-        <p style="margin-top: 1.5rem;"><a href="/blog/what-is-tdee/" style="color: var(--accent-cyan); font-weight: 700; text-decoration: none;">Read the complete guide: What Is TDEE? &mdash; Meaning, 4 Components &amp; Full Explanation &rarr;</a></p>
-
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-grid">
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>What does TDEE stand for?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>TDEE stands for Total Daily Energy Expenditure. It is an estimate of the total energy (in calories) your body burns in a 24-hour day.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>What is a TDEE calculator?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>A TDEE calculator estimates your daily calorie burn based on age, sex, height, weight, body fat %, and activity level using evidence-based metabolic equations.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>How is TDEE calculated?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>TDEE is calculated by estimating resting energy expenditure (REE or BMR) using formulas like Mifflin-St Jeor and multiplying it by an activity factor (1.2 to 1.9).</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>What formula does this TDEE calculator use?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>The calculator uses the Mifflin-St Jeor equation by default and automatically activates the Katch-McArdle formula when body fat percentage is provided.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Is Mifflin-St Jeor accurate?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Mifflin-St Jeor is one of the most clinically validated predictive equations for resting metabolic rate. However, all equations produce baseline estimates rather than exact laboratory measurements.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Is TDEE the same as maintenance calories?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>TDEE estimates total energy burn, while maintenance calories represent the daily intake needed to maintain stable body weight. TDEE serves as the starting estimate for maintenance.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>How accurate is a TDEE calculator?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>A calculator provides an initial baseline estimate. Real-world differences in NEAT and metabolic adaptation mean individual results vary, which is why tracking weight trends for 14-28 days provides higher precision.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Why do two TDEE calculators give different results?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Different calculators use different BMR formulas (e.g. Harris-Benedict vs Mifflin-St Jeor), different activity multipliers, or different rounding rules.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Which activity level should I choose?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Select the activity level matching your complete 24-hour routine, including desk work, daily steps, and workout sessions, or use our interactive Activity Level Wizard.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Can I use TDEE for weight loss?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Yes. Subtracting 15% to 25% from your estimated TDEE establishes a sustainable calorie deficit for fat loss.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Can I use TDEE for weight gain?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Yes. Adding 10% to 15% to your estimated TDEE creates a controlled calorie surplus for lean muscle hypertrophy.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Does TDEE change when I lose weight?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Yes. As body weight decreases, the energy required for cellular maintenance and movement decreases, lowering your TDEE.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Should I recalculate TDEE every day?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>No. Recalculate TDEE only when your body weight changes by 3 to 5 kg or when your daily activity routine changes meaningfully.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Can TDEE be measured?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Yes. Scientific research measures energy expenditure using indirect calorimetry and doubly labeled water. Online calculators provide estimates.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>Should men and women calculate TDEE differently?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>The Mifflin-St Jeor formula includes biological sex-specific constants due to average differences in muscle mass and metabolic rate.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question">
-              <span>What if my calculated TDEE seems too high or too low?</span>
-              <span class="faq-icon">▼</span>
-            </div>
-            <div class="faq-answer">
-              <p>Verify your input values and activity factor first, then use our Adaptive TDEE Calibration Lab to track actual intake vs weight change over 14 to 28 days.</p>
-            </div>
-          </div>
-        </div>
-
-        <h2>Trusted Sources &amp; Further Reading</h2>
-        <p>Our calculator is based on peer-reviewed research and guidance from leading health authorities. Learn more from these trusted sources:</p>
-        <ol>
-          <li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor Equation — The Original Study (PubMed)</a> — The 1990 peer-reviewed study that introduced the Mifflin-St Jeor equation used by this calculator.</li>
-          <li><a href="https://www.mayoclinic.org/healthy-lifestyle/weight-loss/in-depth/calorie-calculator/itt-20402304" target="_blank" rel="noopener noreferrer">Mayo Clinic Calorie Calculator</a> — Mayo Clinic's guide to estimating daily calorie needs.</li>
-          <li><a href="https://www.nhs.uk/better-health/lose-weight/calorie-counting/" target="_blank" rel="noopener noreferrer">NHS — Calories and Weight Loss</a> — The UK National Health Service on counting calories and healthy weight loss.</li>
-          <li><a href="https://www.cdc.gov/healthyweight/losing_weight/" target="_blank" rel="noopener noreferrer">CDC — Steps for Losing Weight</a> — The US Centers for Disease Control and Prevention's five steps for healthy weight loss.</li>
-          <li><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/eating-physical-activity" target="_blank" rel="noopener noreferrer">NIDDK — Eating &amp; Physical Activity</a> — The US National Institute of Diabetes and Digestive and Kidney Diseases on diet and activity for weight management.</li>
-          <li><a href="https://medlineplus.gov/weightcontrol.html" target="_blank" rel="noopener noreferrer">MedlinePlus — Weight Control</a> — The US National Library of Medicine's weight-control resource hub.</li>
-          <li><a href="https://nutritionsource.hsph.harvard.edu/what-should-you-eat/" target="_blank" rel="noopener noreferrer">Harvard Nutrition Source — What Should I Eat?</a> — Harvard T.H. Chan School of Public Health on healthy eating.</li>
-          <li><a href="https://www.nasm.org/resources/calorie-calculator" target="_blank" rel="noopener noreferrer">NASM Calorie Calculator</a> — The National Academy of Sports Medicine's calorie calculator and step-by-step BMR/TDEE guide.</li>
-          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9964988/" target="_blank" rel="noopener noreferrer">Predictive Equations for Resting Energy Expenditure (PMC)</a> — A peer-reviewed review comparing energy-expenditure prediction equations.</li>
-          <li><a href="https://en.wikipedia.org/wiki/Energy_expenditure" target="_blank" rel="noopener noreferrer">Wikipedia — Energy Expenditure</a> — Background reading on total daily energy expenditure and its components.</li>
-        </ol>
-
-        <h2>Related Calculators and Guides</h2>
-        <p>Explore our evidence-based metabolic calculators and expert guides to tailor your nutrition, calorie balance, and fitness strategy:</p>
-
-        <h3>Calculators</h3>
-        <ul>
-          <li><a href="/bmr-calculator/">BMR Calculator</a> &ndash; Estimate your Basal Metabolic Rate, the baseline calories your body expends at complete rest.</li>
-          <li><a href="/maintenance-calorie-calculator/">Maintenance Calorie Calculator</a> &ndash; Determine the exact daily energy intake required to keep your body weight constant.</li>
-          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a> &ndash; Calculate customized calorie targets for healthy, steady fat loss without losing muscle.</li>
-          <li><a href="/calorie-surplus-calculator/">Calorie Surplus Calculator</a> &ndash; Find your ideal calorie buffer for lean muscle growth and weight restoration.</li>
-          <li><a href="/tdee-for-weight-gain/">Weight Gain Calculator</a> &ndash; Estimate the daily calories needed for healthy weight gain and bulking phases.</li>
-          <li><a href="/macro-calculator/">Macro Calculator</a> &ndash; Split your daily calories into optimal protein, carbohydrate, and fat targets for your goals.</li>
-          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a> &ndash; Estimate energy burned across different physical workouts, exercise routines, and daily activities.</li>
-        </ul>
-
-        <h3>TDEE Guides</h3>
-        <ul>
-          <li><a href="/blog/what-is-tdee/">What Is TDEE?</a> &ndash; Learn about the 4 primary components of Total Daily Energy Expenditure (BMR, NEAT, TEF, EAT).</li>
-          <li><a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a> &ndash; Step-by-step formula breakdown and worked math examples to calculate your daily calorie burn.</li>
-          <li><a href="/tdee-for-weight-gain/">TDEE for Weight Gain</a> &ndash; Learn how to use a controlled calorie surplus to gain weight and build lean mass effectively.</li>
-          <li><a href="/tdee-for-muscle-building/">TDEE for Muscle Building</a> &ndash; Optimal calorie surplus, protein intake, and training guidance for muscle hypertrophy.</li>
-          <li><a href="/blog/tdee-vs-bmr/">TDEE vs BMR Guide</a> &ndash; Understand key differences between resting metabolic rate and total daily expenditure.</li>
-          <li><a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a> &ndash; Discover how to calculate a sustainable calorie deficit to burn fat while preserving energy.</li>
-          <li><a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor Equation Guide</a> &ndash; In-depth look at the clinical formula used to estimate resting energy expenditure.</li>
-          <li><a href="/how-we-calculate/">Calculation Methodology</a> &ndash; Detailed explanation of our formulas, scientific citations, and activity multipliers.</li>
-        </ul>
-
-        <h2>Disclaimer</h2>
-        <div class="disclaimer-callout-card">
-          <p>This TDEE calculator provides an estimate for general informational and educational purposes.</p>
-          <p>It does not directly measure your metabolism or total daily energy expenditure.</p>
-          <p>Individual calorie and energy needs vary.</p>
-          <p>This calculator is intended for general adult use. It is not a substitute for individualized medical or nutrition advice.</p>
-          <p>If you are pregnant or breastfeeding, have a medical condition, have a history of an eating disorder, take medication that affects appetite or body weight, or have specific nutrition concerns, speak with an appropriate healthcare professional before making major changes to your diet or calorie intake.</p>
-        </div>
-
-        <h2>About This Calculator</h2>
-        <div class="about-calculator-card">
-          <p>This calculator uses a transparent calculation method so you can understand where your estimate comes from.</p>
-          <p>The calculation uses the Mifflin-St Jeor equation to estimate resting energy expenditure and an activity factor to estimate total daily energy expenditure. The original Mifflin-St Jeor research measured resting energy expenditure using indirect calorimetry in 498 healthy adults. (<a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer" title="A new predictive equation for resting energy expenditure in healthy individuals - PubMed">PubMed [1]</a>)</p>
-          <p>The result is an estimate, not a laboratory measurement. The goal is to give you a useful starting point while making the calculation, assumptions, and limitations clear.</p>
-        </div>
-
-      </article>
-    </section>
   </div>
 
-  <!-- Footer with Full 13-Silo Navigation Link Tree -->
+
+
+  <!-- Footer Navigation -->
   <footer class="footer">
     <div class="container">
       <div class="footer-tree">
         <div class="footer-col">
           <h4>1. Core Calculators</h4>
           <ul>
+            <li><a href="/">Main TDEE Calculator</a></li>
             <li><a href="/bmr-calculator/">BMR Calculator</a></li>
             <li><a href="/maintenance-calorie-calculator/">Maintenance Calorie Calculator</a></li>
             <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
             <li><a href="/calorie-surplus-calculator/">Calorie Surplus Calculator</a></li>
-            <li><a href="/tdee-for-weight-gain/">Weight Gain Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>2. Macro &amp; Activity Tools</h4>
+          <ul>
             <li><a href="/macro-calculator/">Macro Calculator</a></li>
             <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
             <li><a href="/tdee-calculator-rest-training-day-macros/">Rest &amp; Training Day Macros</a></li>
@@ -1272,37 +630,14 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>2. TDEE Guides</h4>
+          <h4>3. Information</h4>
           <ul>
-            <li><a href="/blog/what-is-tdee/">What Is TDEE?</a></li>
-            <li><a href="/blog/how-to-calculate-tdee/">How to Calculate TDEE</a></li>
-            <li><a href="/tdee-for-weight-gain/">TDEE for Weight Gain</a></li>
-            <li><a href="/tdee-for-muscle-building/">TDEE for Muscle Building</a></li>
-            <li><a href="/healthy-food-and-healthy-life/">Healthy Food & Healthy Life</a></li>
-            <li><a href="/blog/tdee-vs-bmr/">TDEE vs BMR</a></li>
-            <li><a href="/blog/tdee-for-weight-loss/">TDEE for Weight Loss</a></li>
-            <li><a href="/blog/mifflin-st-jeor-equation/">Mifflin-St Jeor Equation</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>3. Methodology & Science</h4>
-          <ul>
-            <li><a href="/how-we-calculate/">Calculation Methodology</a></li>
-            <li><a href="/sources/">Sources & References</a></li>
-            <li><a href="/editorial-policy/">Editorial Policy</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>4. Trust & Authority</h4>
-          <ul>
-            <li><a href="/about/">About Us</a></li>
-            <li><a href="/contact/">Contact Us</a></li>
-            <li><a href="/how-we-calculate/">How We Calculate</a></li>
-            <li><a href="/sources/">Scientific Sources</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>5. Legal Pages</h4>
+          <h4>4. Legal</h4>
           <ul>
             <li><a href="/privacy-policy/">Privacy Policy</a></li>
             <li><a href="/terms/">Terms of Service</a></li>
@@ -1313,7 +648,7 @@
       </div>
       <div class="footer-bottom">
         <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; max-width: 800px; margin-left: auto; margin-right: auto; text-align: center;"><strong>Disclaimer:</strong> This calculator provides estimates for general informational purposes. Individual calorie needs can vary. If you have a medical condition, are pregnant, have specific dietary needs, or are unsure about your calorie requirements, consider speaking with a qualified healthcare professional.</p>
-        <p>© 2026 TDEECalculator. All rights reserved. Evidence-based energy expenditure tools.</p>
+        <p>© 2026 TDEE Calculator (tdeecalculater.com). All rights reserved. Evidence-based energy expenditure tools.</p>
         <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">Created and developed by <a href="https://www.sntechweb.com/software-house-b17-islamabad" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none; font-weight: bold;">SN Tech</a></p>
       </div>
     </div>
@@ -1384,7 +719,6 @@
   <script src="/js/extras.js"></script>
   <script src="/js/calibration.js"></script>
   <script src="/js/diagnostic.js"></script>
-  <script src="/js/healthy-life.js"></script>
   <script src="/js/content.js"></script>
   <script src="/js/chatbot.js"></script>
   <script src="/js/app.js"></script>

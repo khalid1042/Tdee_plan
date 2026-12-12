@@ -11,8 +11,10 @@ let indexHtml = fs.readFileSync(indexPath, 'utf-8');
 const contentJsPath = path.join(__dirname, 'js', 'content.js');
 const contentJs = fs.readFileSync(contentJsPath, 'utf-8');
 
-// Mock window to execute content.js in node
+// Mock window to execute calculator.js, extras.js, and content.js in node
 const window = {};
+eval(fs.readFileSync(path.join(__dirname, 'js', 'calculator.js'), 'utf-8'));
+eval(fs.readFileSync(path.join(__dirname, 'js', 'extras.js'), 'utf-8'));
 eval(contentJs);
 
 if (!window.TDEEContent || !window.TDEEContent.routes) {
@@ -84,49 +86,6 @@ function updateHtmlForRoute(html, route, routeData) {
   // Update Canonical URL and OG URL
   updatedHtml = updatedHtml.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="https://tdeecalculater.com${route}">`);
   updatedHtml = updatedHtml.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://tdeecalculater.com${route}">`);
-
-  const author = window.TDEEContent.author || 'By Khalid Rauf Khan, founder &amp; TDEE Calculator Team';
-  const pageDate = route === '/blog/how-to-calculate-tdee/' ? '2026-11-23' : '2026-11-19';
-  const pageDateFormatted = route === '/blog/how-to-calculate-tdee/' ? 'November 23, 2026' : (window.TDEEContent.lastUpdated || 'November 19, 2026');
-
-  const trustMetaHTML = `
-      <div class="editorial-review-card trust-meta">
-        <div class="review-badges-strip">
-          <span class="review-badge-verified">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Evidence-Based Methodology
-          </span>
-          <span class="review-badge-board">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            Peer-Reviewed Literature Cited
-          </span>
-        </div>
-        <div class="reviewer-profile-body">
-          <div class="reviewer-avatar-slot" aria-hidden="true">🔬</div>
-          <div class="reviewer-info-slot">
-            <div class="reviewer-role-title">Clinical &amp; Evidence-Based Methodology</div>
-            <div class="reviewer-board-name">TDEE Calculator Scientific &amp; Editorial Methodology</div>
-            <p class="reviewer-bio">
-              Formulas, metabolic equations, and macronutrient algorithms are developed strictly from peer-reviewed clinical energy expenditure literature (Mifflin-St Jeor 1990, Katch-McArdle, Levine NEAT research) and indirect calorimetry human trials indexed in PubMed and NCBI Bookshelf.
-            </p>
-          </div>
-        </div>
-        <div class="review-meta-grid">
-          <div class="review-meta-item">
-            <strong>✍️ Editorial Attribution:</strong> <span>${author}</span>
-          </div>
-          <div class="review-meta-item">
-            <strong>🔬 Methodology:</strong> <a href="/how-we-calculate/">Peer-Reviewed Equations (Mifflin &amp; Katch)</a>
-          </div>
-          <div class="review-meta-item">
-            <strong>📅 Last Clinically Reviewed:</strong> <time datetime="${pageDate}">${pageDateFormatted}</time>
-          </div>
-          <div class="review-meta-item">
-            <strong>📋 Standards &amp; Safety:</strong> <a href="/editorial-policy/">Editorial Standards</a> &bull; <a href="/disclaimer/">Disclaimer</a>
-          </div>
-        </div>
-      </div>
-  `;
 
   // Static HTML generators for pre-rendering functional tools
   function getCalibrationLabStaticHtml() {
@@ -368,13 +327,175 @@ function updateHtmlForRoute(html, route, routeData) {
     `;
   }
 
+  function getExtrasCalcStaticHtml(calcKey) {
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    const isBmr = calcKey === 'bmr';
+    const isMacro = calcKey === 'macro';
+    const isBurned = calcKey === 'burned';
+    const isMuscle = calcKey === 'muscle';
+
+    const defaultInputs = {
+      gender: 'male',
+      age: 28,
+      height: 175,
+      weight: 75,
+      activity: 'moderately_active',
+      bodyFat: '',
+      goalPct: calcKey === 'surplus' ? '1.10' : (calcKey === 'deficit' ? '0.78' : '1'),
+      macroPreset: 'balanced',
+      steps: 8000,
+      workoutMin: 45,
+      experience: 'intermediate'
+    };
+
+    const result = window.TDEEExtras.engines[calcKey](defaultInputs, 'metric');
+    const primaryDisplay = (typeof result.primary === 'number' ? result.primary.toLocaleString() : result.primary) +
+      (result.unitLabel ? ' ' + result.unitLabel.split(' ')[0] : '');
+
+    let breakdownHtml = '';
+    if (result.macroCards) {
+      breakdownHtml += '<div class="macro-grid extras-macro-grid" style="margin-bottom:1.5rem;">' + result.macroCards.map(function(mc) {
+        return '<div class="macro-card ' + mc.cls + '">' +
+          '<div class="macro-grams">' + mc.grams + 'g</div>' +
+          '<div class="macro-cals">' + esc(mc.name) + ' · ' + mc.cals.toLocaleString() + ' kcal (' + mc.pct + '%)</div>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+    if (result.rows && result.rows.length > 0) {
+      breakdownHtml += result.rows.filter(function(r) { return r.show && r.value !== null && r.value !== undefined; })
+        .map(function(r) {
+          return '<div class="ex-row"><span class="ex-row-label">' + esc(r.label) + '</span>' +
+                 '<span class="ex-row-value">' + esc(r.value) + '</span></div>';
+        }).join('');
+    }
+
+    const btnLabel = calcKey === 'surplus' ? 'Calculate My Weight Gain Calories' :
+      calcKey === 'muscle' ? 'Calculate My Muscle Bulking Calories' :
+      calcKey === 'deficit' ? 'Calculate My Calorie Deficit' :
+      calcKey === 'bmr' ? 'Calculate My BMR' :
+      calcKey === 'maintenance' ? 'Calculate My Maintenance Calories' :
+      calcKey === 'macro' ? 'Calculate My Macros' :
+      calcKey === 'burned' ? 'Calculate Calories Burned' : 'Calculate My Daily Calories';
+
+    return `
+      <div class="glass-card extras-calc">
+        <div class="card-header">
+          <h3 class="card-title"><span class="card-title-icon">🏋️‍♂️</span> ${isMuscle ? 'Muscle Building & Hypertrophy Calculator' : 'Calculator'}</h3>
+          <div class="segmented-control" style="width:140px;">
+            <button type="button" class="segmented-btn active" data-unit="metric">Metric</button>
+            <button type="button" class="segmented-btn" data-unit="imperial">Imperial</button>
+          </div>
+        </div>
+        <div class="extras-form-grid">
+          <div class="form-group">
+            <label class="form-label" id="lbl-sex">Sex</label>
+            <div class="segmented-control" role="group" aria-labelledby="lbl-sex">
+              <button type="button" class="segmented-btn active" data-gender="male" aria-label="Male">Male</button>
+              <button type="button" class="segmented-btn" data-gender="female" aria-label="Female">Female</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ex-input-age">Age <span class="label-hint">years</span></label>
+            <input type="number" id="ex-input-age" class="input-field ex-age" value="28" min="15" max="90" inputmode="decimal" aria-label="Age in years">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ex-input-height">Height <span class="label-hint ex-hunit">cm</span></label>
+            <input type="number" id="ex-input-height" class="input-field ex-height" value="175" min="50" max="260" inputmode="decimal" aria-label="Height">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ex-input-weight">Weight <span class="label-hint ex-wunit">kg</span></label>
+            <input type="number" id="ex-input-weight" class="input-field ex-weight" value="75" min="30" max="300" inputmode="decimal" aria-label="Weight">
+          </div>
+          ${isMuscle ? `<div class="form-group">
+            <label class="form-label" for="ex-select-experience">Lifting Experience</label>
+            <select id="ex-select-experience" class="select-field ex-experience" aria-label="Lifting Experience Level">
+              <option value="beginner">Beginner (1st Year Lifting)</option>
+              <option value="intermediate" selected>Intermediate (2-3 Years Lifting)</option>
+              <option value="advanced">Advanced (4+ Years Lifting)</option>
+            </select>
+          </div>` : ''}
+          ${isBmr ? `<div class="form-group">
+            <label class="form-label" for="ex-input-bodyfat">Body Fat % <span class="label-hint">(Optional — Katch-McArdle)</span></label>
+            <input type="number" id="ex-input-bodyfat" class="input-field ex-bodyfat" placeholder="e.g. 18" min="3" max="60" inputmode="decimal" aria-label="Body Fat Percentage">
+          </div>` : ''}
+          ${!isBmr ? `<div class="form-group">
+            <label class="form-label" for="ex-select-activity">Activity Level</label>
+            <select id="ex-select-activity" class="select-field ex-activity" aria-label="Activity Level">
+              <option value="sedentary">Sedentary (desk job, little exercise)</option>
+              <option value="lightly_active">Lightly Active (1-3 workouts/wk)</option>
+              <option value="moderately_active" selected>Moderately Active (3-5 workouts/wk)</option>
+              <option value="very_active">Very Active (6-7 intense workouts)</option>
+              <option value="extra_active">Extra Active (physical job + training)</option>
+            </select>
+          </div>` : ''}
+          ${(isMacro || calcKey === 'maintenance' || calcKey === 'deficit' || calcKey === 'surplus') ? `<div class="form-group">
+            <label class="form-label" for="ex-select-goal">Goal</label>
+            <select id="ex-select-goal" class="select-field ex-goal" aria-label="Fitness Goal">
+              ${calcKey === 'surplus'
+                ? '<option value="1">Maintain weight</option><option value="1.10" selected>Lean Surplus (+10%)</option><option value="1.15">Moderate Surplus (+15%)</option><option value="1.20">Aggressive Surplus (+20%)</option>'
+                : calcKey === 'deficit'
+                ? '<option value="1">Maintain weight</option><option value="0.85">Slow fat loss (−15%)</option><option value="0.78" selected>Optimal fat loss (−22%)</option><option value="0.70">Aggressive fat loss (−30%)</option>'
+                : '<option value="1" selected>Maintain weight</option><option value="0.85">Slow fat loss (−15%)</option><option value="0.78">Optimal fat loss (−22%)</option><option value="0.70">Aggressive fat loss (−30%)</option><option value="1.10">Lean bulk (+10%)</option>'}
+            </select>
+          </div>` : ''}
+          ${isMacro ? `<div class="form-group">
+            <label class="form-label" for="ex-select-preset">Macro Preset</label>
+            <select id="ex-select-preset" class="select-field ex-preset" aria-label="Macronutrient Preset">
+              <option value="balanced" selected>Balanced (30/40/30)</option>
+              <option value="high_protein">High Protein (2.2 g/kg)</option>
+              <option value="low_carb">Low Carb</option>
+              <option value="keto">Keto</option>
+            </select>
+          </div>` : ''}
+          ${isBurned ? `<div class="form-group">
+            <label class="form-label" for="ex-input-steps">Daily Steps</label>
+            <input type="number" id="ex-input-steps" class="input-field ex-steps" value="8000" step="500" min="0" inputmode="decimal" aria-label="Daily Steps">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ex-input-workout">Workout Duration <span class="label-hint">min/day</span></label>
+            <input type="number" id="ex-input-workout" class="input-field ex-workout" value="45" step="5" min="0" inputmode="decimal" aria-label="Workout Duration">
+          </div>` : ''}
+        </div>
+        <div style="margin: 1.25rem 0 1rem;">
+          <button type="button" class="btn-primary ex-calc-btn" style="width:100%; padding: 0.85rem 1.5rem; font-size: 1.05rem; font-weight: 700; border-radius: 8px; cursor: pointer; background: var(--accent-rose); color: #fff; border: none; transition: transform 0.15s ease, background 0.15s ease;">${btnLabel}</button>
+        </div>
+        <div class="extras-result">
+          <div class="ex-result-label">${isMuscle ? 'Your Target Muscle Building Energy Intake' : 'Your Estimated Daily Calorie Needs'}</div>
+          <div class="ex-result-value">${primaryDisplay}</div>
+          <div class="ex-result-formula">${esc(result.formulaName || '')}</div>
+        </div>
+        <div class="extras-breakdown">${breakdownHtml}</div>
+        <div class="calculator-disclaimer" style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-tertiary); border-left: 4px solid var(--accent-cyan); border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+          <strong>Medical Disclaimer:</strong> This output is an estimate based on clinical energy expenditure formulas and does not constitute medical advice. Standard formulas cannot account for unique metabolic adaptation or non-exercise activity thermogenesis (NEAT) variations.
+          <br><br>
+          <a href="/disclaimer/" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none;" data-link>Read full medical disclaimer &rarr;</a>
+        </div>
+      </div>
+    `;
+  }
+
   let preMountedCalcHTML = '';
+  const EXTRAS_SSR_MAP = {
+    '/bmr-calculator/': 'bmr',
+    '/maintenance-calorie-calculator/': 'maintenance',
+    '/calorie-deficit-calculator/': 'deficit',
+    '/calorie-surplus-calculator/': 'surplus',
+    '/macro-calculator/': 'macro',
+    '/calories-burned-calculator/': 'burned'
+  };
+
   if (route === '/calibrate-tdee-weight-trends/' || route === '/how-to-calibrate-tdee-with-weight-trends/') {
     preMountedCalcHTML = getCalibrationLabStaticHtml();
   } else if (route === '/accurate-activity-factor-questionnaire/' || route === '/activity-factor-questionnaire-for-lifting/') {
     preMountedCalcHTML = getQuestionnaireWizardStaticHtml();
   } else if (route === '/tdee-calculator-rest-training-day-macros/' || route === '/tdee-calculator-with-rest-and-training-day-macros/') {
     preMountedCalcHTML = getRestTrainingSplitStaticHtml();
+  } else if (EXTRAS_SSR_MAP[route]) {
+    preMountedCalcHTML = getExtrasCalcStaticHtml(EXTRAS_SSR_MAP[route]);
   }
 
   // Inject the Silo container HTML
@@ -382,15 +503,11 @@ function updateHtmlForRoute(html, route, routeData) {
   <!-- Dynamic Container for SPA Silo Pages -->
   <div id="silo-container" class="container content-section">
     <div class="article-body">
-      <span id="silo-category" class="hero-badge">${routeData.category || 'Guide'}</span>
-      <h1 id="silo-title" style="margin: 1rem 0 0.5rem;">${routeData.h1 || routeData.title}</h1>
-      <div class="article-byline" style="margin: 0.5rem 0 1.25rem; font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
-        By <a href="/about/" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">Khalid Rauf Khan</a>, founder of TDEE Calculator &mdash; formulas based on Mifflin-St Jeor (1990, PubMed) and peer-reviewed sources. Last reviewed <time datetime="${pageDate}">${pageDateFormatted}</time>.
-      </div>
-      ${trustMetaHTML}
+      <span id="silo-category" class="hero-badge">${routeData.category || 'Calculator'}</span>
+      <h1 id="silo-title" style="margin: 1rem 0 0.75rem;">${routeData.h1 || routeData.title}</h1>
       <div id="silo-calculator-mount">${preMountedCalcHTML}</div>
       <div id="silo-body" class="article-body">
-${routeData.content}
+${routeData.content || ''}
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>
@@ -399,7 +516,7 @@ ${routeData.content}
   </div>
   `;
 
-  // ISSUE A FIX: Completely remove #hero-workspace div and all homepage body content between header and footer for subpages!
+  // Remove #hero-workspace div for pre-rendered subpages
   const heroStartIndex = updatedHtml.indexOf('<div id="hero-workspace">');
   const footerStartIndex = updatedHtml.indexOf('<!-- Footer');
   const footerTagIndex = updatedHtml.indexOf('<footer');
@@ -410,12 +527,10 @@ ${routeData.content}
   }
 
   // Inject Route-Specific Structured Data (JSON-LD)
-  const isArticlePage = route.startsWith('/blog/') || route === '/tdee-for-weight-gain/' || route === '/tdee-for-muscle-building/' || route === '/weight-gain/' || route === '/tdee-calculator-for-women-to-gain-weight/' || route === '/how-we-calculate/' || route === '/about/' || route === '/what-is-tdee/' || route === '/how-to-calculate-tdee/' || route === '/healthy-food-and-healthy-life/' || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/' || route === '/how-to-calibrate-tdee-with-weight-trends/' || route === '/activity-factor-questionnaire-for-lifting/' || route === '/tdee-calculator-with-rest-and-training-day-macros/';
-  const isCalcPage = route.includes('calculator') || route.includes('questionnaire') || route.includes('calibrate') || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/' || route === '/how-to-calibrate-tdee-with-weight-trends/' || route === '/activity-factor-questionnaire-for-lifting/';
+  const isCalcPage = route.includes('calculator') || route.includes('questionnaire') || route.includes('calibrate') || route === '/calibrate-tdee-weight-trends/' || route === '/accurate-activity-factor-questionnaire/' || route === '/tdee-calculator-rest-training-day-macros/';
   const fullUrl = `https://tdeecalculater.com${route}`;
   const pageTitle = (routeData.h1 || routeData.title);
   const pageDesc = routeData.metaDescription || '';
-  const categoryName = routeData.category || (route.includes('calculator') ? 'Calculators' : 'TDEE Guides');
 
   const graphNodes = [
     {
@@ -423,12 +538,14 @@ ${routeData.content}
       "@id": "https://tdeecalculater.com/#website",
       "url": "https://tdeecalculater.com/",
       "name": "TDEE Calculator",
+      "alternateName": "tdeecalculater.com",
       "inLanguage": "en-US"
     },
     {
       "@type": "Organization",
       "@id": "https://tdeecalculater.com/#organization",
       "name": "TDEE Calculator",
+      "alternateName": "tdeecalculater.com",
       "url": "https://tdeecalculater.com/"
     },
     {
@@ -444,12 +561,6 @@ ${routeData.content}
         {
           "@type": "ListItem",
           "position": 2,
-          "name": categoryName,
-          "item": fullUrl
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": pageTitle,
           "item": fullUrl
         }
@@ -465,35 +576,6 @@ ${routeData.content}
       "url": fullUrl,
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "Total Daily Energy Expenditure",
-          "sameAs": "https://en.wikipedia.org/wiki/Energy_expenditure"
-        },
-        {
-          "@type": "Thing",
-          "name": "Basal Metabolic Rate",
-          "sameAs": "https://en.wikipedia.org/wiki/Basal_metabolic_rate"
-        }
-      ],
-      "mentions": [
-        {
-          "@type": "Thing",
-          "name": "Mifflin-St Jeor Equation",
-          "sameAs": "https://www.wikidata.org/wiki/Q809748"
-        },
-        {
-          "@type": "Thing",
-          "name": "Physical Activity Level",
-          "sameAs": "https://en.wikipedia.org/wiki/Physical_activity_level"
-        },
-        {
-          "@type": "Thing",
-          "name": "Calorie",
-          "sameAs": "https://en.wikipedia.org/wiki/Calorie"
-        }
-      ],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     });
   } else if (route === '/about/') {
@@ -512,126 +594,13 @@ ${routeData.content}
       "url": fullUrl,
       "description": pageDesc
     });
-  } else if (!isArticlePage) {
+  } else {
     graphNodes.push({
       "@type": "WebPage",
       "@id": `${fullUrl}#webpage`,
       "name": pageTitle,
       "url": fullUrl,
       "description": pageDesc
-    });
-  }
-
-  // ISSUE B FIX: Use truthful neutral Organization attribution without unverified degrees or medical reviewer claims
-  if (isArticlePage) {
-    graphNodes.push({
-      "@type": "Article",
-      "@id": `${fullUrl}#article`,
-      "isPartOf": { "@id": "https://tdeecalculater.com/#website" },
-      "headline": pageTitle,
-      "description": pageDesc,
-      "mainEntityOfPage": fullUrl,
-      "datePublished": "2026-09-01",
-      "dateModified": pageDate,
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": [".quick-answer-card", ".takeaway-callout-box", ".equation-box"]
-      },
-      "about": [
-        {
-          "@type": "Thing",
-          "name": "Total Daily Energy Expenditure",
-          "sameAs": "https://en.wikipedia.org/wiki/Energy_expenditure"
-        },
-        {
-          "@type": "Thing",
-          "name": "Basal Metabolic Rate",
-          "sameAs": "https://en.wikipedia.org/wiki/Basal_metabolic_rate"
-        }
-      ],
-      "mentions": [
-        {
-          "@type": "Thing",
-          "name": "Mifflin-St Jeor Equation",
-          "sameAs": "https://www.wikidata.org/wiki/Q809748"
-        },
-        {
-          "@type": "Thing",
-          "name": "Physical Activity Level",
-          "sameAs": "https://en.wikipedia.org/wiki/Physical_activity_level"
-        },
-        {
-          "@type": "Thing",
-          "name": "Calorie",
-          "sameAs": "https://en.wikipedia.org/wiki/Calorie"
-        }
-      ],
-      "author": [
-        {
-          "@type": "Person",
-          "name": "Khalid Rauf Khan",
-          "jobTitle": "Founder",
-          "url": "https://tdeecalculater.com/about/"
-        },
-        {
-          "@type": "Organization",
-          "name": "TDEE Calculator Team",
-          "url": "https://tdeecalculater.com/about/"
-        }
-      ],
-      "publisher": { "@id": "https://tdeecalculater.com/#organization" },
-      "image": ogImageUrl
-    });
-  }
-
-  // Task 4: Add HowTo schema to /blog/how-to-calculate-tdee/ ONLY (matching visible 3 steps word-for-word)
-  if (route === '/blog/how-to-calculate-tdee/') {
-    graphNodes.push({
-      "@type": "HowTo",
-      "@id": `${fullUrl}#howto`,
-      "name": "How to Calculate Your TDEE (Total Daily Energy Expenditure)",
-      "description": "Calculate your Total Daily Energy Expenditure in three steps using the clinical Mifflin-St Jeor equation and physical activity multipliers.",
-      "totalTime": "PT2M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Step 1: Calculate Your BMR",
-          "text": "Calculate your Basal Metabolic Rate using the Mifflin-St Jeor equation: for men, BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) + 5; for women, BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) − 161.",
-          "url": `${fullUrl}#step-1`
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Step 2: Choose Your Activity Factor",
-          "text": "Select the physical activity multiplier (PAL) matching your routine: Sedentary (1.200), Lightly Active (1.375), Moderately Active (1.550), Very Active (1.725), or Extra Active (1.900).",
-          "url": `${fullUrl}#step-2`
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Step 3: Multiply BMR by Your Activity Factor",
-          "text": "Multiply your resting BMR by your chosen activity multiplier (e.g., 1,780 BMR × 1.55 = 2,759 calories/day) to calculate your estimated daily maintenance calories.",
-          "url": `${fullUrl}#step-3`
-        }
-      ]
-    });
-  }
-
-  // Add FAQPage node for all visible FAQs on page
-  const extractedFaqs = extractFaqsFromContent(routeData.content);
-  if (extractedFaqs.length > 0) {
-    graphNodes.push({
-      "@type": "FAQPage",
-      "@id": `${fullUrl}#faq`,
-      "mainEntity": extractedFaqs.map(f => ({
-        "@type": "Question",
-        "name": f.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": f.answer
-        }
-      }))
     });
   }
 
@@ -659,13 +628,11 @@ for (const [route, routeData] of Object.entries(routes)) {
   console.log(`Generated static file for route: ${route}`);
 }
 
-// 5. Generate 301 static redirect files for legacy URLs to prevent broken links
+// 5. Generate 301 static redirect files for legacy calculator URLs
 const legacyRedirects = {
   '/how-to-calibrate-tdee-with-weight-trends/': '/calibrate-tdee-weight-trends/',
   '/activity-factor-questionnaire-for-lifting/': '/accurate-activity-factor-questionnaire/',
-  '/tdee-calculator-with-rest-and-training-day-macros/': '/tdee-calculator-rest-training-day-macros/',
-  '/what-is-tdee/': '/blog/what-is-tdee/',
-  '/how-to-calculate-tdee/': '/blog/how-to-calculate-tdee/'
+  '/tdee-calculator-with-rest-and-training-day-macros/': '/tdee-calculator-rest-training-day-macros/'
 };
 
 for (const [oldPath, newPath] of Object.entries(legacyRedirects)) {
@@ -696,33 +663,22 @@ for (const [oldPath, newPath] of Object.entries(legacyRedirects)) {
 // Generate dynamic sitemap.xml synchronized with build
 function generateSitemapXml() {
   const sitemapConfig = {
-    '/': { priority: '1.0', changefreq: 'daily', lastmod: '2026-11-19' },
-    '/bmr-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/maintenance-calorie-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/calorie-deficit-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/calorie-surplus-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/macro-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/calories-burned-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/calibrate-tdee-weight-trends/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/accurate-activity-factor-questionnaire/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/tdee-calculator-rest-training-day-macros/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-11-19' },
-    '/blog/what-is-tdee/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/blog/how-to-calculate-tdee/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-23' },
-    '/blog/tdee-vs-bmr/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/blog/tdee-for-weight-loss/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/tdee-for-weight-gain/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/tdee-for-muscle-building/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/healthy-food-and-healthy-life/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/blog/mifflin-st-jeor-equation/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/how-we-calculate/': { priority: '0.5', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/about/': { priority: '0.5', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/contact/': { priority: '0.5', changefreq: 'monthly', lastmod: '2026-11-19' },
-    '/editorial-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-11-19' },
-    '/sources/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-11-19' },
-    '/privacy-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-11-19' },
-    '/terms/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-11-19' },
-    '/disclaimer/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-11-19' },
-    '/cookie-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-11-19' }
+    '/': { priority: '1.0', changefreq: 'daily', lastmod: '2026-12-12' },
+    '/bmr-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/maintenance-calorie-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/calorie-deficit-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/calorie-surplus-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/macro-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/calories-burned-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/calibrate-tdee-weight-trends/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/accurate-activity-factor-questionnaire/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/tdee-calculator-rest-training-day-macros/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/about/': { priority: '0.5', changefreq: 'monthly', lastmod: '2026-12-12' },
+    '/contact/': { priority: '0.5', changefreq: 'monthly', lastmod: '2026-12-12' },
+    '/privacy-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
+    '/terms/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
+    '/disclaimer/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
+    '/cookie-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' }
   };
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';

@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '2. <strong>NEAT (15%):</strong> Daily steps & non-exercise movement.<br>' +
         '3. <strong>EEE (10-15%):</strong> Exercise workouts.<br>' +
         '4. <strong>TEF (10%):</strong> Digestion cost of food.<br>' +
-        '<a href="/blog/what-is-tdee/" class="chat-link">Read full guide →</a>';
+        '<a href="/" class="chat-link">Open TDEE Calculator →</a>';
     }
 
     if (lower.includes('difference') || lower.includes('bmr vs tdee') || lower.includes('tdee vs bmr') || lower.includes('versus')) {
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
         '• <strong>BMR:</strong> Calories burned staying alive at complete 24h rest (no movement).<br>' +
         '• <strong>TDEE:</strong> BMR <em>plus</em> all walking, working, exercising, and food digestion.<br><br>' +
         '⚠️ <em>Never eat below your BMR!</em> Base fat loss deficits on your TDEE.<br>' +
-        '<a href="/blog/tdee-vs-bmr/" class="chat-link">Compare BMR vs TDEE →</a>';
+        '<a href="/bmr-calculator/" class="chat-link">Open BMR Calculator →</a>';
     }
 
     if (lower.includes('lose weight') || lower.includes('fat loss') || lower.includes('deficit') || lower.includes('cut')) {
@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return '🔬 <strong>Scientific BMR Formulas Used:</strong><br>' +
         '• <strong>Mifflin-St Jeor:</strong> BMR = (10×W) + (6.25×H) - (5×A) + s<br>' +
         '• <strong>Katch-McArdle:</strong> BMR = 370 + (21.6 × LBM in kg)<br><br>' +
-        '<a href="/blog/how-to-calculate-tdee/" class="chat-link">See step-by-step formula math →</a>';
+        '<a href="/" class="chat-link">Open Main Calculator →</a>';
     }
 
     if (lower.includes('hi') || lower.includes('hello') || lower.includes('hey') || lower.includes('help')) {

@@ -357,7 +357,7 @@ window.TDEEExtras = (function() {
         '<div class="calculator-disclaimer" style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-tertiary); border-left: 4px solid var(--accent-cyan); border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">' +
           '<strong>Medical Disclaimer:</strong> This output is an estimate based on clinical energy expenditure formulas and does not constitute medical advice. Standard formulas cannot account for unique metabolic adaptation or non-exercise activity thermogenesis (NEAT) variations.' +
           '<br><br>' +
-          '<a href="/how-we-calculate/" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none;" data-link>View our complete mathematical methodology &rarr;</a>' +
+          '<a href="/disclaimer/" style="color: var(--accent-cyan); font-weight: 600; text-decoration: none;" data-link>Read full medical disclaimer &rarr;</a>' +
         '</div>' +
       '</div>';
 
@@ -1099,13 +1099,6 @@ window.TDEEExtras = (function() {
     '/calorie-surplus-calculator/': 'surplus',
     '/macro-calculator/': 'macro',
     '/calories-burned-calculator/': 'burned',
-    '/tdee-for-weight-gain/': 'surplus',
-    '/tdee-for-muscle-building/': 'muscle',
-    '/blog/tdee-for-weight-loss/': 'deficit',
-    '/blog/what-is-tdee/': 'maintenance',
-    '/blog/how-to-calculate-tdee/': 'maintenance',
-    '/blog/tdee-vs-bmr/': 'bmr',
-    '/blog/mifflin-st-jeor-equation/': 'bmr',
     '/calibrate-tdee-weight-trends/': 'calibration_lab',
     '/accurate-activity-factor-questionnaire/': 'questionnaire_wizard',
     '/tdee-calculator-rest-training-day-macros/': 'rest_training_split',
