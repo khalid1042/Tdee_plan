@@ -3233,3 +3233,6 @@ img,iframe,video{max-width:100%}
 }
 /* Nav dropdown trigger looks clickable */
 .nav-dropdown>.nav-link{cursor:pointer}
+/* Header nav section links: keep targets clear of the sticky header */
+#calculators,#how-to-use,section[id]{scroll-margin-top:96px}
+.nav-link:focus-visible{outline:3px solid var(--accent-cyan,#14b8a6);outline-offset:2px}

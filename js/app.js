@@ -150,7 +150,6 @@ document.addEventListener('DOMContentLoaded', function() {
       '/blog/protein-intake-fat-loss-vs-muscle-building/': '/macro-calculator/',
       '/blog/tdee-for-physical-jobs/': '/accurate-activity-factor-questionnaire/',
       '/blog/when-to-recalculate-tdee/': '/calibrate-tdee-weight-trends/',
-      '/blog/': '/',
       '/how-we-calculate/': '/disclaimer/',
       '/sources/': '/about/',
       '/editorial-policy/': '/about/'
@@ -325,6 +324,35 @@ document.addEventListener('DOMContentLoaded', function() {
     // Do not intercept links with target="_blank" or static file extensions / image paths
     var isStaticAsset = href.startsWith('/images/') || href.startsWith('/css/') || href.startsWith('/js/') || href.match(/\.(png|jpg|jpeg|webp|gif|svg|xml|txt|pdf)$/i);
     var isBlankTarget = target.getAttribute('target') === '_blank';
+
+    // Hash links to homepage sections (e.g. /#calculators, /#how-to-use):
+    // scroll to the section instead of treating them as SPA routes.
+    var hashIndex = href.indexOf('#');
+    if (hashIndex !== -1 && !isBlankTarget) {
+      var linkPath = href.substring(0, hashIndex);
+      var hashId = href.substring(hashIndex + 1);
+      if (hashId && (linkPath === '' || linkPath === '/')) {
+        var onHomepageDom = !!document.getElementById('hero-workspace');
+        if (onHomepageDom) {
+          e.preventDefault();
+          // If an SPA subpage is showing, restore the homepage first
+          if (state.currentRoute !== '/') {
+            navigateTo('/');
+          }
+          var hashElem = document.getElementById(hashId);
+          if (hashElem) {
+            try { window.history.pushState({}, '', '/#' + hashId); } catch (err) {}
+            setTimeout(function() {
+              hashElem.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          }
+          return;
+        }
+        // On a static subpage without the homepage sections: let the
+        // browser load /#section normally (scroll-margin handles offset).
+        return;
+      }
+    }
 
     if (href.startsWith('/') && !isStaticAsset && !isBlankTarget) {
       e.preventDefault();
@@ -926,6 +954,17 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize
   updateCalculation();
   renderRoute(window.location.pathname);
+
+  // Arriving via a section link (e.g. /#calculators from a subpage):
+  // renderRoute scrolls to top, so jump to the section afterwards.
+  if (window.location.hash && window.location.hash.length > 1) {
+    var initialHashElem = document.getElementById(window.location.hash.substring(1));
+    if (initialHashElem) {
+      setTimeout(function() {
+        initialHashElem.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    }
+  }
 });
 
 /* ==========================================================================
