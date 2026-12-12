@@ -239,8 +239,8 @@ window.TDEEExtras = (function() {
     container.innerHTML =
       '<div class="glass-card extras-calc">' +
         '<div class="card-header">' +
-          '<h3 class="card-title"><span class="card-title-icon">🏋️‍♂️</span> ' + (isMuscle ? 'Muscle Building & Hypertrophy Calculator' : 'Calculator') + '</h3>' +
-          '<div class="segmented-control" style="width:140px;">' +
+          '<h3 class="card-title"><span class="card-title-icon">🏋️‍♂️</span> ' + (calcKey === 'bmr' ? 'Your resting calories (BMR)' : calcKey === 'maintenance' ? 'Calories to stay the same weight' : calcKey === 'deficit' ? 'Calories for losing fat' : calcKey === 'surplus' ? 'Calories for gaining weight' : calcKey === 'macro' ? 'Your protein, carbs & fat' : calcKey === 'burned' ? 'Calories you burn each day' : 'Calculator') + '</h3>' +
+          '<div class="segmented-control" style="min-width:178px;">' +
             '<button type="button" class="segmented-btn active" data-unit="metric">Metric</button>' +
             '<button type="button" class="segmented-btn" data-unit="imperial">Imperial</button>' +
           '</div>' +
@@ -277,25 +277,25 @@ window.TDEEExtras = (function() {
             : '') +
           (isBmr
             ? '<div class="form-group">' +
-                '<label class="form-label" for="ex-input-bodyfat">Body Fat % <span class="label-hint">(Optional — Katch-McArdle)</span></label>' +
+                '<label class="form-label" for="ex-input-bodyfat">Body Fat % <span class="label-hint">(only if you know it)</span></label>' +
                 '<input type="number" id="ex-input-bodyfat" class="input-field ex-bodyfat" placeholder="e.g. 18" min="3" max="60" inputmode="decimal" aria-label="Body Fat Percentage">' +
               '</div>'
             : '') +
           (!isBmr
             ? '<div class="form-group">' +
-                '<label class="form-label" for="ex-select-activity">Activity Level</label>' +
+                '<label class="form-label" for="ex-select-activity">How active are you each day?</label>' +
                 '<select id="ex-select-activity" class="select-field ex-activity" aria-label="Activity Level">' +
-                  '<option value="sedentary">Sedentary (desk job, little exercise)</option>' +
-                  '<option value="lightly_active">Lightly Active (1-3 workouts/wk)</option>' +
-                  '<option value="moderately_active" selected>Moderately Active (3-5 workouts/wk)</option>' +
-                  '<option value="very_active">Very Active (6-7 intense workouts)</option>' +
-                  '<option value="extra_active">Extra Active (physical job + training)</option>' +
+                  '<option value="sedentary">Not very active — desk job, little walking</option>' +
+                  '<option value="lightly_active">Lightly active — light exercise 1–3 days a week</option>' +
+                  '<option value="moderately_active" selected>Moderately active — exercise 3–5 days a week</option>' +
+                  '<option value="very_active">Very active — hard exercise 6–7 days a week</option>' +
+                  '<option value="extra_active">Extra active — physical job + daily training</option>' +
                 '</select>' +
               '</div>'
             : '') +
           (isMacro || calcKey === 'maintenance' || calcKey === 'deficit' || calcKey === 'surplus'
             ? '<div class="form-group">' +
-                '<label class="form-label" for="ex-select-goal">Goal</label>' +
+                '<label class="form-label" for="ex-select-goal">Your goal</label>' +
                 '<select id="ex-select-goal" class="select-field ex-goal" aria-label="Fitness Goal">' +
                   (calcKey === 'surplus'
                     ? '<option value="1">Maintain weight</option>' +
@@ -317,7 +317,7 @@ window.TDEEExtras = (function() {
             : '') +
           (isMacro
             ? '<div class="form-group">' +
-                '<label class="form-label" for="ex-select-preset">Macro Preset</label>' +
+                '<label class="form-label" for="ex-select-preset">How do you like to eat?</label>' +
                 '<select id="ex-select-preset" class="select-field ex-preset" aria-label="Macronutrient Preset">' +
                   '<option value="balanced" selected>Balanced (30/40/30)</option>' +
                   '<option value="high_protein">High Protein (2.2 g/kg)</option>' +
@@ -328,11 +328,11 @@ window.TDEEExtras = (function() {
             : '') +
           (isBurned
             ? '<div class="form-group">' +
-                '<label class="form-label" for="ex-input-steps">Daily Steps</label>' +
+                '<label class="form-label" for="ex-input-steps">Steps you walk each day</label>' +
                 '<input type="number" id="ex-input-steps" class="input-field ex-steps" value="8000" step="500" min="0" inputmode="decimal" aria-label="Daily Steps">' +
               '</div>' +
               '<div class="form-group">' +
-                '<label class="form-label" for="ex-input-workout">Workout Duration <span class="label-hint">min/day</span></label>' +
+                '<label class="form-label" for="ex-input-workout">Exercise time <span class="label-hint">minutes per day</span></label>' +
                 '<input type="number" id="ex-input-workout" class="input-field ex-workout" value="45" step="5" min="0" inputmode="decimal" aria-label="Workout Duration">' +
               '</div>'
             : '') +
@@ -860,7 +860,7 @@ window.TDEEExtras = (function() {
               'Split your calories and carbs between workout days and rest days while matching your exact weekly calorie target.' +
             '</p>' +
           '</div>' +
-          '<div class="segmented-control" style="width:140px;">' +
+          '<div class="segmented-control" style="min-width:178px;">' +
             '<button type="button" class="segmented-btn active rts-unit" data-unit="metric">Metric</button>' +
             '<button type="button" class="segmented-btn rts-unit" data-unit="imperial">Imperial</button>' +
           '</div>' +
@@ -890,8 +890,8 @@ window.TDEEExtras = (function() {
             '<label class="form-label" for="rts-activity">Activity Baseline</label>' +
             '<select id="rts-activity" class="select-field rts-select-activity">' +
               '<option value="sedentary">Sedentary (desk job, low steps)</option>' +
-              '<option value="lightly_active">Lightly Active (1-3 workouts/wk)</option>' +
-              '<option value="moderately_active" selected>Moderately Active (3-5 workouts/wk)</option>' +
+              '<option value="lightly_active">Lightly active — light exercise 1–3 days a week</option>' +
+              '<option value="moderately_active" selected>Moderately active — exercise 3–5 days a week</option>' +
               '<option value="very_active">Very Active (6-7 intense sessions)</option>' +
             '</select>' +
           '</div>' +

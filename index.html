@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0ea5e9">
+  <meta name="theme-color" content="#0f766e">
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,11 +63,7 @@
   <script>
     (function() {
       var savedTheme = localStorage.getItem('tdee_theme');
-      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
+      document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
     })();
   </script>
 
@@ -122,6 +118,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-calculator">Skip to calculator</a>
 
   <!-- Header Navigation -->
   <header class="header">
@@ -149,8 +146,8 @@
             <a href="/accurate-activity-factor-questionnaire/" class="dropdown-item">Activity Factor Questionnaire</a>
           </div>
         </li>
-        <li><a href="/macro-calculator/" class="nav-link">Macro Calculator</a></li>
-        <li><a href="/bmr-calculator/" class="nav-link">BMR Calculator</a></li>
+        <li><a href="/#calculators" class="nav-link">All Calculators</a></li>
+        <li><a href="/#how-to-use" class="nav-link">How to Use</a></li>
         <li><a href="/about/" class="nav-link">About</a></li>
       </ul>
       <div class="nav-actions">
@@ -158,7 +155,7 @@
           <span class="theme-icon moon">🌙</span>
           <span class="theme-icon sun">☀️</span>
         </button>
-        <a href="/calibrate-tdee-weight-trends/" class="header-cta">Calibrate TDEE</a>
+        <a href="/#main-calculator" class="header-cta">Calculate Now</a>
       </div>
     </div>
   </header>
@@ -167,23 +164,24 @@
   <div id="hero-workspace">
     <section class="hero-section">
       <div class="container">
-        <div class="hero-badge">⚡ Accurate & Adaptive Expenditure Engine</div>
-        <h1 class="hero-title">TDEE Calculator</h1>
-        <p class="hero-subtitle">Calculate your Total Daily Energy Expenditure (TDEE) and estimate how many calories you burn each day based on your body information and activity level.</p>
+        <div class="hero-badge">Free &bull; Simple &bull; For everyone</div>
+        <h1 class="hero-title">How many calories do you burn each day?</h1>
+        <p class="hero-subtitle">This free <strong>TDEE calculator</strong> gives you a clear daily calorie number in under a minute. Just enter your age, height, weight, and how active you are &mdash; no sign-up, works on any phone or computer.</p>
+        <div class="hero-chips" aria-label="Calculator benefits"><span>No sign-up</span><span>Metric &amp; Imperial</span><span>Instant result</span><span>Private &mdash; runs in your browser</span></div>
       </div>
     </section>
 
     <!-- Main Calculator Workspace Grid -->
-    <main class="container">
+    <main class="container" id="main-calculator">
       <div class="calc-grid">
 
         <!-- Left Panel: Quick Calculator Form -->
         <div class="glass-card">
           <div class="card-header">
             <h2 class="card-title">
-              <span class="card-title-icon">⚙️</span> TDEE Calculator
+              <span class="card-title-icon" aria-hidden="true">1</span> Your details
             </h2>
-            <div class="segmented-control" style="width: 140px;">
+            <div class="segmented-control" style="min-width: 178px;">
               <button id="unit-metric" class="segmented-btn active">Metric</button>
               <button id="unit-imperial" class="segmented-btn">Imperial</button>
             </div>
@@ -193,8 +191,8 @@
 
             <!-- Gender Selection -->
             <div class="form-group">
-              <label class="form-label">Sex</label>
-              <div class="segmented-control">
+              <label class="form-label" id="label-sex">I am</label>
+              <div class="segmented-control" role="group" aria-labelledby="label-sex">
                 <button id="gender-male" type="button" class="segmented-btn active">Male</button>
                 <button id="gender-female" type="button" class="segmented-btn">Female</button>
               </div>
@@ -203,7 +201,7 @@
             <!-- Age Input -->
             <div class="form-group">
               <label class="form-label" for="input-age">Age <span class="label-hint">years</span></label>
-              <input type="number" id="input-age" class="input-field" value="28" min="15" max="90">
+              <input type="number" id="input-age" class="input-field" value="28" min="15" max="90" inputmode="numeric" autocomplete="off" placeholder="e.g. 28">
             </div>
 
             <!-- Height Input -->
@@ -211,7 +209,7 @@
               <label class="form-label" for="input-height">Height <span id="height-unit-label"
                   class="label-hint">cm</span></label>
               <div class="input-with-unit">
-                <input type="number" id="input-height" class="input-field" value="175" min="50" max="250">
+                <input type="number" id="input-height" class="input-field" value="175" min="50" max="250" inputmode="decimal" autocomplete="off" placeholder="e.g. 175">
               </div>
             </div>
 
@@ -220,26 +218,25 @@
               <label class="form-label" for="input-weight">Weight <span id="weight-unit-label"
                   class="label-hint">kg</span></label>
               <div class="input-with-unit">
-                <input type="number" id="input-weight" class="input-field" value="75" min="30" max="300">
+                <input type="number" id="input-weight" class="input-field" value="75" min="30" max="300" inputmode="decimal" autocomplete="off" placeholder="e.g. 75">
               </div>
             </div>
 
             <!-- Body Fat % (Optional) -->
             <div class="form-group">
-              <label class="form-label" for="input-bodyfat">Body Fat % <span class="label-hint">(Optional — activates
-                  Katch-McArdle)</span></label>
+              <label class="form-label" for="input-bodyfat">Body Fat % <span class="label-hint">(only if you know it)</span></label>
               <input type="number" id="input-bodyfat" class="input-field" placeholder="e.g. 18" min="3" max="60">
             </div>
 
             <!-- Activity Level Selection -->
             <div class="form-group">
-              <label class="form-label" for="select-activity">Activity Level</label>
+              <label class="form-label" for="select-activity">How active are you each day?</label>
               <select id="select-activity" class="select-field">
-                <option value="sedentary">Sedentary (desk job, little exercise)</option>
-                <option value="lightly_active">Lightly Active (1-3 workout days or 6k steps)</option>
-                <option value="moderately_active" selected>Moderately Active (3-5 workout days or 9k steps)</option>
-                <option value="very_active">Very Active (6-7 intense workouts or 12k steps)</option>
-                <option value="extra_active">Extra Active (heavy physical job + daily training)</option>
+                <option value="sedentary">Not very active &mdash; desk job, little walking</option>
+                <option value="lightly_active">Lightly active &mdash; light exercise 1&ndash;3 days a week</option>
+                <option value="moderately_active" selected>Moderately active &mdash; exercise 3&ndash;5 days a week</option>
+                <option value="very_active">Very active &mdash; hard exercise 6&ndash;7 days a week</option>
+                <option value="extra_active">Extra active &mdash; physical job + daily training</option>
               </select>
             </div>
 
@@ -254,13 +251,13 @@
             <div class="result-header">
               <div>
                 <span
-                  style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Estimated
-                  Daily Expenditure</span>
+                  style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:#ccfbf1; font-weight:700;">You burn about</span>
                 <div id="display-tdee" class="tdee-number">2,450</div>
-                <div class="tdee-unit">calories / day</div>
+                <div class="tdee-unit">calories every day</div>
+                <p class="result-meaning">This is your <strong>TDEE</strong>. Eat about this much to stay the same weight. Eat less to lose weight, more to gain.</p>
               </div>
               <div class="confidence-badge">
-                <span>✓ High Confidence</span>
+                <span>Your result</span>
               </div>
             </div>
 
@@ -362,7 +359,7 @@
             </p>
             <div style="display:flex; gap:1rem; align-items:center;">
               <input type="number" id="input-extra-steps" class="input-field" value="3000" step="500"
-                style="width:140px;">
+                style="min-width:178px;">
               <div style="flex:1;">
                 <div id="display-sim-extra-burn"
                   style="font-size:1.2rem; font-weight:800; color:var(--accent-emerald);">+120 kcal/day</div>
@@ -601,9 +598,52 @@
         <div id="diagnostic-result" class="hidden" style="margin-top:1.5rem;"></div>
       </div>
     </section>
+
+    <!-- How to use + video + all calculators -->
+    <section id="how-to-use" class="container home-section" aria-labelledby="how-to-use-title">
+      <div class="section-head">
+        <span class="hero-badge">New here? Start here</span>
+        <h2 id="how-to-use-title">How to use the TDEE calculator</h2>
+        <p>Four easy steps. It takes less than one minute.</p>
+      </div>
+      <ol class="steps-grid">
+        <li class="step-card"><span class="step-num" aria-hidden="true">1</span><h3>Enter your details</h3><p>Choose Male or Female, then type your age, height, and weight. Use Metric (kg, cm) or Imperial (lb, inches) &mdash; whichever you know.</p></li>
+        <li class="step-card"><span class="step-num" aria-hidden="true">2</span><h3>Pick your activity</h3><p>Be honest about a normal week. Desk job with little walking? Choose &ldquo;Not very active&rdquo;. Not sure? Use the activity questionnaire below.</p></li>
+        <li class="step-card"><span class="step-num" aria-hidden="true">3</span><h3>Read your number</h3><p>The big number is the calories you burn each day (your TDEE). Eat about that much to stay the same weight.</p></li>
+        <li class="step-card"><span class="step-num" aria-hidden="true">4</span><h3>Choose your goal</h3><p>Want to lose or gain weight? Use the goal buttons under your result, or open the deficit, surplus, and macro calculators below.</p></li>
+      </ol>
+
+      <div class="video-card">
+        <div class="video-copy">
+          <h3>Watch: How to use TDEE, explained simply</h3>
+          <p>This short video by fitness coach <strong>Joanna Soh</strong> shows how daily calorie needs are worked out &mdash; resting calories first, then multiplied by your activity level. It uses the same Mifflin-St Jeor method as this calculator.</p>
+          <p class="video-credit">Video: &ldquo;How Much Should You Eat in a Day?&rdquo; by <a href="https://www.youtube.com/watch?v=X8Pf62GhoG4" target="_blank" rel="noopener noreferrer">Joanna Soh on YouTube</a>.</p>
+        </div>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/X8Pf62GhoG4" title="Watch: How to use TDEE, explained by Joanna Soh" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculators" class="container home-section" aria-labelledby="calculators-title">
+      <div class="section-head">
+        <span class="hero-badge">Free tools</span>
+        <h2 id="calculators-title">All calculators</h2>
+        <p>Pick the one that matches your goal. Every calculator is free and simple to use.</p>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-card" href="/bmr-calculator/"><span class="tool-icon" aria-hidden="true">B</span><h3>BMR Calculator</h3><p>Calories your body burns at complete rest.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/maintenance-calorie-calculator/"><span class="tool-icon" aria-hidden="true">M</span><h3>Maintenance Calories</h3><p>How much to eat to stay the same weight.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/calorie-deficit-calculator/"><span class="tool-icon" aria-hidden="true">D</span><h3>Calorie Deficit</h3><p>Safe daily calories for losing fat.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/calorie-surplus-calculator/"><span class="tool-icon" aria-hidden="true">S</span><h3>Calorie Surplus</h3><p>Daily calories for healthy weight gain.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/macro-calculator/"><span class="tool-icon" aria-hidden="true">P</span><h3>Macro Calculator</h3><p>Your protein, carbs, and fat in grams.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/calories-burned-calculator/"><span class="tool-icon" aria-hidden="true">C</span><h3>Calories Burned</h3><p>Burn from steps, workouts, and daily life.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/tdee-calculator-rest-training-day-macros/"><span class="tool-icon" aria-hidden="true">R</span><h3>Rest &amp; Training Days</h3><p>More food on training days, less on rest days.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/calibrate-tdee-weight-trends/"><span class="tool-icon" aria-hidden="true">A</span><h3>Adaptive Calibration</h3><p>Find your real TDEE from 14 days of logs.</p><span class="tool-open">Open calculator &rarr;</span></a>
+        <a class="tool-card" href="/accurate-activity-factor-questionnaire/"><span class="tool-icon" aria-hidden="true">Q</span><h3>Activity Questionnaire</h3><p>Not sure how active you are? Answer 3 questions.</p><span class="tool-open">Open calculator &rarr;</span></a>
+      </div>
+    </section>
   </div>
-
-
 
   <!-- Footer Navigation -->
   <footer class="footer">

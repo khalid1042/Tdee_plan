@@ -12,63 +12,63 @@ window.TDEEContent = {
       "metaDescription": "Free Basal Metabolic Rate (BMR) calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight for instant daily resting calorie estimates.",
       "category": "Calculators",
       "h1": "BMR Calculator",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Calculate your resting baseline calories (BMR) using Mifflin-St Jeor, Revised Harris-Benedict, or Katch-McArdle (with optional body fat percentage). Use the <a href=\"/\" data-link>Main TDEE Calculator</a> to include your daily activity level.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> shows the calories your body burns at complete rest, before any movement. <strong>What you need:</strong> age, height, and weight. Body fat % is optional &mdash; add it only if you know it. To include daily activity, use the <a href=\"/\" data-link>main TDEE calculator</a>.</p>"
     },
     "/maintenance-calorie-calculator/": {
       "title": "Maintenance Calorie Calculator: Find Daily Energy Needs",
       "metaDescription": "Calculate your daily maintenance calories using Mifflin-St Jeor and Physical Activity Level (PAL) multipliers, plus fat-loss deficit and lean-surplus targets.",
       "category": "Calculators",
       "h1": "Maintenance Calorie Calculator",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Estimate the daily calories needed to maintain your current body weight. Compare options with the <a href=\"/calorie-deficit-calculator/\" data-link>Calorie Deficit Calculator</a> or <a href=\"/calorie-surplus-calculator/\" data-link>Calorie Surplus Calculator</a>.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> shows how much to eat each day to stay the same weight. <strong>What you need:</strong> age, height, weight, and how active you are. Want to lose or gain instead? Try the <a href=\"/calorie-deficit-calculator/\" data-link>deficit</a> or <a href=\"/calorie-surplus-calculator/\" data-link>surplus</a> calculator.</p>"
     },
     "/calorie-deficit-calculator/": {
       "title": "Calorie Deficit Calculator: Safe Fat Loss Targets",
       "metaDescription": "Calculate your daily calorie deficit targets (-15%, -22%, -30%) based on your TDEE, body metrics, and activity level.",
       "category": "Calculators",
       "h1": "Calorie Deficit Calculator",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Compute mild (-15%), moderate (-22%), and aggressive (-30%) calorie deficit targets from your estimated TDEE. Split your calories into protein, carbs, and fats with the <a href=\"/macro-calculator/\" data-link>Macro Calculator</a>.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> gives you a safe daily calorie target for losing fat, at a slow, steady, or faster pace. <strong>What you need:</strong> age, height, weight, and activity. Then split your calories with the <a href=\"/macro-calculator/\" data-link>macro calculator</a>.</p>"
     },
     "/calorie-surplus-calculator/": {
       "title": "Calorie Surplus Calculator: Lean Bulking Targets",
       "metaDescription": "Calculate your daily calorie surplus (+10%, +15%, +20%) above maintenance TDEE for steady weight gain and lean muscle growth.",
       "category": "Calculators",
       "h1": "Calorie Surplus Calculator",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Determine controlled daily calorie surplus targets above maintenance TDEE. Plan workout and rest day fuel with the <a href=\"/tdee-calculator-rest-training-day-macros/\" data-link>Rest &amp; Training Day Macros Calculator</a>.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> gives you a daily calorie target for gaining weight and muscle steadily. <strong>What you need:</strong> age, height, weight, and activity. Training some days only? See <a href=\"/tdee-calculator-rest-training-day-macros/\" data-link>rest &amp; training day calories</a>.</p>"
     },
     "/macro-calculator/": {
       "title": "Macro Calculator: Protein, Carbs & Fat Targets Online",
       "metaDescription": "Calculate custom daily grams of protein, carbohydrates, and fats based on your TDEE, fitness goal, and preferred macro preset.",
       "category": "Calculators",
       "h1": "Macro Calculator",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Break your daily calorie target into protein, carbohydrate, and fat grams across Balanced, High-Protein, Low-Carb, and Keto presets.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> turns your daily calories into grams of protein, carbs, and fat. <strong>What you need:</strong> age, height, weight, activity, and your goal. Not sure of your calories? Start with the <a href=\"/\" data-link>main TDEE calculator</a>.</p>"
     },
     "/calories-burned-calculator/": {
       "title": "Calories Burned Calculator: Exercise & Workout Burn",
       "metaDescription": "Estimate daily calories burned from basal metabolism, daily steps, and structured workout minutes based on your body metrics.",
       "category": "Calculators",
       "h1": "Calories Burned Calculator",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Estimate your total daily burn by combining resting BMR, lifestyle activity, daily step count, and workout duration.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> estimates everything you burn in a day &mdash; resting burn, daily steps, and exercise. <strong>What you need:</strong> age, height, weight, your usual steps, and exercise minutes.</p>"
     },
     "/calibrate-tdee-weight-trends/": {
       "title": "Adaptive TDEE Calculator: Calibrate With Weight Trends",
       "metaDescription": "Free adaptive TDEE calculator using daily calorie intake and morning body-weight logs to compute your observed expenditure.",
       "category": "Calculators",
       "h1": "Adaptive TDEE Calibration Lab",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Log daily calories eaten and morning weight over 14+ days to calculate your observed real-world TDEE entirely in your browser.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> finds your real daily burn from your own food and weight logs &mdash; more personal than any formula. <strong>What you need:</strong> what you ate and your morning weight for about 14 days. Everything stays private in your browser.</p>"
     },
     "/accurate-activity-factor-questionnaire/": {
       "title": "TDEE Activity Level Calculator & Multiplier Quiz",
       "metaDescription": "Find your accurate TDEE Physical Activity Level (PAL) multiplier in 60 seconds by separating daily steps from gym workouts.",
       "category": "Calculators",
       "h1": "Activity Factor Questionnaire",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Select your daily step range, weekly workout frequency, and session intensity to compute a customized PAL multiplier.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> works out how active you really are, in 3 simple questions about steps, workouts, and effort. <strong>What you need:</strong> just honest answers about a normal week. Use the result in the <a href=\"/\" data-link>main TDEE calculator</a>.</p>"
     },
     "/tdee-calculator-rest-training-day-macros/": {
       "title": "Calorie Cycling Calculator: Training & Rest Day Macros",
       "metaDescription": "Calculate higher training-day and lower rest-day calories and macros while maintaining your weekly TDEE calorie budget.",
       "category": "Calculators",
       "h1": "Rest & Training Day Macros Calculator",
-      "content": "<p style=\"color: var(--text-muted); margin-top: 1rem;\">Cycle carbohydrates and calories between training days and rest days while keeping total weekly calories aligned with your target.</p>"
+      "content": "<p class=\"calc-intro\"><strong>What this does:</strong> gives you higher calories on training days and lower calories on rest days, while your weekly total stays on target. <strong>What you need:</strong> age, height, weight, activity, and how many days you train.</p>"
     },
     "/about/": {
       "title": "About TDEE Calculator (tdeecalculater.com)",

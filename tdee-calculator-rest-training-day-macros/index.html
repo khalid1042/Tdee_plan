@@ -33,7 +33,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0ea5e9">
+  <meta name="theme-color" content="#0f766e">
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,11 +63,7 @@
   <script>
     (function() {
       var savedTheme = localStorage.getItem('tdee_theme');
-      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
+      document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
     })();
   </script>
 
@@ -128,6 +124,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-calculator">Skip to calculator</a>
 
   <!-- Header Navigation -->
   <header class="header">
@@ -155,8 +152,8 @@
             <a href="/accurate-activity-factor-questionnaire/" class="dropdown-item">Activity Factor Questionnaire</a>
           </div>
         </li>
-        <li><a href="/macro-calculator/" class="nav-link">Macro Calculator</a></li>
-        <li><a href="/bmr-calculator/" class="nav-link">BMR Calculator</a></li>
+        <li><a href="/#calculators" class="nav-link">All Calculators</a></li>
+        <li><a href="/#how-to-use" class="nav-link">How to Use</a></li>
         <li><a href="/about/" class="nav-link">About</a></li>
       </ul>
       <div class="nav-actions">
@@ -164,7 +161,7 @@
           <span class="theme-icon moon">🌙</span>
           <span class="theme-icon sun">☀️</span>
         </button>
-        <a href="/calibrate-tdee-weight-trends/" class="header-cta">Calibrate TDEE</a>
+        <a href="/#main-calculator" class="header-cta">Calculate Now</a>
       </div>
     </div>
   </header>
@@ -245,7 +242,7 @@
       </div>
     </div>
       <div id="silo-body" class="article-body">
-<p style="color: var(--text-muted); margin-top: 1rem;">Cycle carbohydrates and calories between training days and rest days while keeping total weekly calories aligned with your target.</p>
+<p class="calc-intro"><strong>What this does:</strong> gives you higher calories on training days and lower calories on rest days, while your weekly total stays on target. <strong>What you need:</strong> age, height, weight, activity, and how many days you train.</p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>
