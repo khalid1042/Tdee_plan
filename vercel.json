@@ -25,7 +25,6 @@
     { "source": "/blog/protein-intake-fat-loss-vs-muscle-building/", "destination": "/macro-calculator/", "permanent": true },
     { "source": "/blog/tdee-for-physical-jobs/", "destination": "/accurate-activity-factor-questionnaire/", "permanent": true },
     { "source": "/blog/when-to-recalculate-tdee/", "destination": "/calibrate-tdee-weight-trends/", "permanent": true },
-    { "source": "/blog/", "destination": "/", "permanent": true },
     { "source": "/healthy-food-and-healthy-life/", "destination": "/", "permanent": true },
     { "source": "/how-we-calculate/", "destination": "/disclaimer/", "permanent": true },
     { "source": "/sources/", "destination": "/about/", "permanent": true },

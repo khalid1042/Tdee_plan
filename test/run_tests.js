@@ -130,10 +130,12 @@ const routes = [
   '/privacy-policy/',
   '/terms/',
   '/disclaimer/',
-  '/cookie-policy/'
+  '/cookie-policy/',
+  '/blog/',
+  '/blog/what-is-tdee-and-how-it-works/'
 ];
 
-assert(routes.length === 16, 'Total canonical calculator & legal routes inventory equals 16');
+assert(routes.length === 18, 'Total canonical calculator, legal & blog routes inventory equals 18');
 
 let allPagesExist = true;
 let allCanonicalValid = true;
@@ -185,10 +187,10 @@ routes.forEach(route => {
   }
 });
 
-assert(allPagesExist, 'All 16 canonical HTML files exist on disk');
-assert(allCanonicalValid, 'All 16 pages have exact self-referencing canonical URLs with trailing slashes');
-assert(allTitlesValid, 'All 16 page titles are concise (<68 chars)');
-assert(allDescriptionsValid, 'All 16 meta descriptions exist with valid search snippet lengths');
+assert(allPagesExist, 'All 18 canonical HTML files exist on disk');
+assert(allCanonicalValid, 'All 18 pages have exact self-referencing canonical URLs with trailing slashes');
+assert(allTitlesValid, 'All 18 page titles are concise (<68 chars)');
+assert(allDescriptionsValid, 'All 18 meta descriptions exist with valid search snippet lengths');
 assert(allH1Valid, 'Every canonical page has exactly one <h1> heading');
 
 // -----------------------------------------------------------------------------
@@ -289,7 +291,7 @@ assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in root directory');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 const sitemapUrls = [...sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 
-assert(sitemapUrls.length === 16, `sitemap.xml contains exactly 16 canonical URLs (Found: ${sitemapUrls.length})`);
+assert(sitemapUrls.length === 18, `sitemap.xml contains exactly 18 canonical URLs (Found: ${sitemapUrls.length})`);
 
 const expectedSitemapUrls = routes.map(r => `https://tdeecalculater.com${r}`);
 const missingSitemapUrls = expectedSitemapUrls.filter(u => !sitemapUrls.includes(u));
@@ -402,10 +404,12 @@ ssrCalculatorRoutes.forEach(r => {
 });
 assert(allCalcSsrMounted, 'All 9 dedicated calculator/tool routes ship with static SSR calculator HTML');
 
-// Verify blog/article directories removed from disk
-const removedPaths = ['blog', 'tdee-for-weight-gain', 'tdee-for-muscle-building', 'healthy-food-and-healthy-life', 'how-we-calculate', 'sources', 'editorial-policy'];
+// Weekly blog relaunched 2026-12-12: hub + Blog 1 exist; old removed pages stay removed
+const removedPaths = ['tdee-for-weight-gain', 'tdee-for-muscle-building', 'healthy-food-and-healthy-life', 'how-we-calculate', 'sources', 'editorial-policy'];
 const allRemoved = removedPaths.every(p => !fs.existsSync(path.join(ROOT_DIR, p)));
-assert(allRemoved, 'All blog guide and article directories removed cleanly from disk');
+const blogRelaunched = fs.existsSync(path.join(ROOT_DIR, 'blog', 'index.html'))
+  && fs.existsSync(path.join(ROOT_DIR, 'blog', 'what-is-tdee-and-how-it-works', 'index.html'));
+assert(allRemoved && blogRelaunched, 'Blog hub + Blog 1 exist; old removed guide directories stay removed');
 
 // Verify redirects in .htaccess cover removed guides and legacy calculators
 const htaccessContent = fs.readFileSync(path.join(ROOT_DIR, '.htaccess'), 'utf8');
@@ -420,8 +424,8 @@ const expectedRedirects = [
 ];
 assert(expectedRedirects.every(line => htaccessContent.includes(line)), 'All 301 redirects for removed guides & legacy calculators exist in .htaccess');
 
-// Homepage carries AEO answer sections (master SEO prompt 2026-12-12), still no blog hub
-assert(!indexHtmlForGA4.includes('Topical SEO Content Hub') && indexHtmlForGA4.includes('"@type": "FAQPage"') && indexHtmlForGA4.includes('Frequently Asked Questions') && !indexHtmlForGA4.includes('href="/blog/'), 'Homepage has FAQ answer section with FAQPage schema and no blog links');
+// Homepage carries AEO answer sections (master SEO prompt 2026-12-12) and links the relaunched blog hub
+assert(!indexHtmlForGA4.includes('Topical SEO Content Hub') && indexHtmlForGA4.includes('"@type": "FAQPage"') && indexHtmlForGA4.includes('Frequently Asked Questions') && indexHtmlForGA4.includes('href="/blog/"'), 'Homepage has FAQ answer section with FAQPage schema and Blog nav link');
 
 let utmLeakFound = false;
 let domainTypoFound = false;

@@ -64,7 +64,8 @@ function extractFaqsFromContent(content) {
 function updateHtmlForRoute(html, route, routeData) {
   let updatedHtml = html;
   const slug = route.replace(/^\/|\/$/g, '').replace(/\//g, '-');
-  const ogImageFilename = slug ? `og-${slug}.png` : 'mobile-final.png';
+  let ogImageFilename = slug ? `og-${slug}.png` : 'mobile-final.png';
+  if (slug && !fs.existsSync(path.join(__dirname, 'images', ogImageFilename))) ogImageFilename = 'og-blog-what-is-tdee.png';
   const ogImageUrl = `https://tdeecalculater.com/images/${ogImageFilename}`;
 
   // Update Title
@@ -552,19 +553,13 @@ ${routeData.content || ''}
     {
       "@type": "BreadcrumbList",
       "@id": `${fullUrl}#breadcrumb`,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://tdeecalculater.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": pageTitle,
-          "item": fullUrl
-        }
+      "itemListElement": route.startsWith('/blog/') && route !== '/blog/' ? [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tdeecalculater.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tdeecalculater.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": pageTitle, "item": fullUrl }
+      ] : [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tdeecalculater.com/" },
+        { "@type": "ListItem", "position": 2, "name": pageTitle, "item": fullUrl }
       ]
     }
   ];
@@ -624,6 +619,23 @@ ${routeData.content || ''}
     "jobTitle": "Founder",
     "worksFor": { "@id": "https://tdeecalculater.com/#organization" }
   });
+
+  // Article schema for blog posts (visible byline + dates in content)
+  if (route.startsWith('/blog/') && route !== '/blog/') {
+    graphNodes.push({
+      "@type": "Article",
+      "@id": `${fullUrl}#article`,
+      "headline": pageTitle,
+      "description": pageDesc,
+      "url": fullUrl,
+      "mainEntityOfPage": { "@id": `${fullUrl}#webpage` },
+      "author": { "@id": "https://tdeecalculater.com/#author" },
+      "publisher": { "@id": "https://tdeecalculater.com/#organization" },
+      "datePublished": routeData.datePublished || "2026-12-12",
+      "dateModified": routeData.dateModified || routeData.datePublished || "2026-12-12",
+      "inLanguage": "en-US"
+    });
+  }
 
   // FAQPage schema only where visible FAQs exist in the page content
   const faqs = extractFaqsFromContent(routeData.content || '');
@@ -713,8 +725,16 @@ function generateSitemapXml() {
     '/privacy-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
     '/terms/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
     '/disclaimer/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
-    '/cookie-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' }
+    '/cookie-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
+    '/blog/': { priority: '0.7', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/blog/what-is-tdee-and-how-it-works/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' }
   };
+  // Auto-add any route missing from the config (future blog posts)
+  for (const [route, routeData] of Object.entries(routes)) {
+    if (route !== '/' && !sitemapConfig[route]) {
+      sitemapConfig[route] = { priority: '0.7', changefreq: 'monthly', lastmod: (routeData && (routeData.dateModified || routeData.datePublished)) || '2026-12-12' };
+    }
+  }
 
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
