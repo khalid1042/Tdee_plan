@@ -358,11 +358,41 @@ document.addEventListener('DOMContentLoaded', function() {
   function updateCalculation() {
     if (!displayTdee || !inputAge || !inputHeight || !inputWeight || !selectActivity) return;
 
-    // Read Inputs
-    state.age = parseFloat(inputAge.value) || 28;
+    // Friendly inline validation (no silent fallback to defaults)
+    var ranges = state.unit === 'imperial'
+      ? { age: [15, 90, 'Please enter an age between 15 and 90.'],
+          height: [40, 100, 'Please enter your height in inches (for example 69).'],
+          weight: [66, 660, 'Please enter your weight in pounds (for example 165).'] }
+      : { age: [15, 90, 'Please enter an age between 15 and 90.'],
+          height: [100, 250, 'Please enter your height in centimetres (for example 175).'],
+          weight: [30, 300, 'Please enter your weight in kilograms (for example 75).'] };
+    var valid = true;
+    [[inputAge, ranges.age], [inputHeight, ranges.height], [inputWeight, ranges.weight]].forEach(function(pair) {
+      var el = pair[0], r = pair[1], v = parseFloat(el.value);
+      var bad = isNaN(v) || v < r[0] || v > r[1];
+      var group = el.closest('.form-group');
+      if (group) {
+        group.classList.toggle('has-error', bad);
+        var err = group.querySelector('.field-error');
+        if (!err) {
+          err = document.createElement('p');
+          err.className = 'field-error';
+          err.setAttribute('role', 'alert');
+          group.appendChild(err);
+        }
+        err.textContent = bad ? r[2] : '';
+      }
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) valid = false;
+    });
+    var mainCard = document.querySelector('.tdee-main-card');
+    if (mainCard) mainCard.classList.toggle('result-stale', !valid);
+    if (!valid) return; // keep last good result visible
 
-    var heightVal = parseFloat(inputHeight.value) || 175;
-    var weightVal = parseFloat(inputWeight.value) || 75;
+    // Read Inputs
+    state.age = parseFloat(inputAge.value);
+    var heightVal = parseFloat(inputHeight.value);
+    var weightVal = parseFloat(inputWeight.value);
 
     // Unit Conversion to metric internally
     if (state.unit === 'imperial') {
@@ -388,7 +418,17 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Update Main Hero Output
-    if (displayTdee) displayTdee.textContent = calcResult.tdee.toLocaleString();
+    if (displayTdee) {
+      var newText = calcResult.tdee.toLocaleString();
+      if (displayTdee.textContent !== newText) {
+        displayTdee.textContent = newText;
+        displayTdee.classList.remove('result-pulse');
+        void displayTdee.offsetWidth;
+        displayTdee.classList.add('result-pulse');
+      }
+    }
+    var stickyTdee = document.getElementById('sticky-tdee');
+    if (stickyTdee) stickyTdee.textContent = calcResult.tdee.toLocaleString();
     if (displayBmr) displayBmr.textContent = calcResult.bmr.toLocaleString();
     if (displayFormula) displayFormula.textContent = calcResult.formulaName;
     if (displayMinRange) displayMinRange.textContent = calcResult.minRange.toLocaleString() + ' kcal';
@@ -446,7 +486,10 @@ document.addEventListener('DOMContentLoaded', function() {
     unitBtnMetric.addEventListener('click', function() {
       if (state.unit === 'imperial') {
         state.unit = 'metric';
+        try { localStorage.setItem('tdee_unit', 'metric'); } catch (e) {}
         unitBtnMetric.classList.add('active');
+        unitBtnMetric.setAttribute('aria-pressed', 'true');
+        if (unitBtnImperial) unitBtnImperial.setAttribute('aria-pressed', 'false');
         if (unitBtnImperial) unitBtnImperial.classList.remove('active');
         if (heightUnitLabel) heightUnitLabel.textContent = 'cm';
         if (weightUnitLabel) weightUnitLabel.textContent = 'kg';
@@ -462,7 +505,10 @@ document.addEventListener('DOMContentLoaded', function() {
     unitBtnImperial.addEventListener('click', function() {
       if (state.unit === 'metric') {
         state.unit = 'imperial';
+        try { localStorage.setItem('tdee_unit', 'imperial'); } catch (e) {}
         unitBtnImperial.classList.add('active');
+        unitBtnImperial.setAttribute('aria-pressed', 'true');
+        if (unitBtnMetric) unitBtnMetric.setAttribute('aria-pressed', 'false');
         if (unitBtnMetric) unitBtnMetric.classList.remove('active');
         if (heightUnitLabel) heightUnitLabel.textContent = 'in';
         if (weightUnitLabel) weightUnitLabel.textContent = 'lbs';
@@ -479,6 +525,8 @@ document.addEventListener('DOMContentLoaded', function() {
     genderBtnMale.addEventListener('click', function() {
       state.gender = 'male';
       genderBtnMale.classList.add('active');
+      genderBtnMale.setAttribute('aria-pressed', 'true');
+      if (genderBtnFemale) genderBtnFemale.setAttribute('aria-pressed', 'false');
       if (genderBtnFemale) genderBtnFemale.classList.remove('active');
       updateCalculation();
     });
@@ -488,6 +536,8 @@ document.addEventListener('DOMContentLoaded', function() {
     genderBtnFemale.addEventListener('click', function() {
       state.gender = 'female';
       genderBtnFemale.classList.add('active');
+      genderBtnFemale.setAttribute('aria-pressed', 'true');
+      if (genderBtnMale) genderBtnMale.setAttribute('aria-pressed', 'false');
       if (genderBtnMale) genderBtnMale.classList.remove('active');
       updateCalculation();
     });
@@ -505,8 +555,9 @@ document.addEventListener('DOMContentLoaded', function() {
   var goalTabs = document.querySelectorAll('.goal-tab-btn');
   goalTabs.forEach(function(btn) {
     btn.addEventListener('click', function() {
-      goalTabs.forEach(function(b) { b.classList.remove('active'); });
+      goalTabs.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       state.activeGoal = btn.getAttribute('data-goal');
       tdeeTrack('goal_select', { goal: state.activeGoal });
       updateCalculation();
@@ -793,6 +844,82 @@ document.addEventListener('DOMContentLoaded', function() {
     q.addEventListener('click', function() {
       var item = q.parentElement;
       item.classList.toggle('open');
+    });
+  });
+
+  // Restore remembered unit choice
+  try {
+    if (localStorage.getItem('tdee_unit') === 'imperial' && unitBtnImperial) unitBtnImperial.click();
+  } catch (e) {}
+
+  // Copy result button
+  var copyBtn = document.getElementById('btn-copy-result');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function() {
+      var text = 'My TDEE is about ' + (displayTdee ? displayTdee.textContent : '') +
+        ' calories per day (BMR ' + (displayBmr ? displayBmr.textContent : '') +
+        ' kcal). Calculated free at tdeecalculater.com';
+      function done() {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function() { copyBtn.textContent = 'Copy my result'; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function() {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      tdeeTrack('copy_result', {});
+    });
+  }
+
+  // Sticky mobile result bar -> scroll to full result
+  var stickyBar = document.getElementById('sticky-result');
+  if (stickyBar) {
+    stickyBar.addEventListener('click', function() {
+      var card = document.querySelector('.tdee-main-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // FAQ accordion enhancement (text stays in DOM for search/AI)
+  document.querySelectorAll('#faq .article-body h3').forEach(function(h, i) {
+    var answer = h.nextElementSibling;
+    if (!answer || answer.tagName !== 'P') return;
+    var item = document.createElement('div');
+    item.className = 'faq-item' + (i === 0 ? ' open' : '');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'faq-q-btn';
+    btn.setAttribute('aria-expanded', i === 0 ? 'true' : 'false');
+    btn.innerHTML = '<span>' + h.textContent + '</span><span class="faq-chevron" aria-hidden="true">▾</span>';
+    var region = document.createElement('div');
+    region.className = 'faq-a';
+    h.parentNode.insertBefore(item, h);
+    item.appendChild(btn);
+    region.appendChild(answer);
+    item.appendChild(region);
+    h.remove();
+    btn.addEventListener('click', function() {
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Wizard option cards: keyboard accessible
+  document.querySelectorAll('.wizard-option').forEach(function(card) {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-pressed', card.classList.contains('selected') ? 'true' : 'false');
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+    card.addEventListener('click', function() {
+      card.parentElement.querySelectorAll('.wizard-option').forEach(function(c) {
+        c.setAttribute('aria-pressed', c === card ? 'true' : 'false');
+      });
     });
   });
 

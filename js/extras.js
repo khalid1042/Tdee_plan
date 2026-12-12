@@ -241,16 +241,16 @@ window.TDEEExtras = (function() {
         '<div class="card-header">' +
           '<h3 class="card-title"><span class="card-title-icon">🏋️‍♂️</span> ' + (calcKey === 'bmr' ? 'Your resting calories (BMR)' : calcKey === 'maintenance' ? 'Calories to stay the same weight' : calcKey === 'deficit' ? 'Calories for losing fat' : calcKey === 'surplus' ? 'Calories for gaining weight' : calcKey === 'macro' ? 'Your protein, carbs & fat' : calcKey === 'burned' ? 'Calories you burn each day' : 'Calculator') + '</h3>' +
           '<div class="segmented-control" style="min-width:178px;">' +
-            '<button type="button" class="segmented-btn active" data-unit="metric">Metric</button>' +
-            '<button type="button" class="segmented-btn" data-unit="imperial">Imperial</button>' +
+            '<button type="button" class="segmented-btn active" data-unit="metric" aria-pressed="true">Metric</button>' +
+            '<button type="button" class="segmented-btn" data-unit="imperial" aria-pressed="false">Imperial</button>' +
           '</div>' +
         '</div>' +
         '<div class="extras-form-grid">' +
           '<div class="form-group">' +
             '<label class="form-label" id="lbl-sex">Sex</label>' +
             '<div class="segmented-control" role="group" aria-labelledby="lbl-sex">' +
-              '<button type="button" class="segmented-btn active" data-gender="male" aria-label="Male">Male</button>' +
-              '<button type="button" class="segmented-btn" data-gender="female" aria-label="Female">Female</button>' +
+              '<button type="button" class="segmented-btn active" data-gender="male" aria-label="Male" aria-pressed="true">Male</button>' +
+              '<button type="button" class="segmented-btn" data-gender="female" aria-label="Female" aria-pressed="false">Female</button>' +
             '</div>' +
           '</div>' +
           '<div class="form-group">' +
@@ -350,8 +350,9 @@ window.TDEEExtras = (function() {
         '</div>' +
         '<div class="extras-result">' +
           '<div class="ex-result-label">' + (isMuscle ? 'Your Target Muscle Building Energy Intake' : 'Your Estimated Daily Calorie Needs') + '</div>' +
-          '<div class="ex-result-value">—</div>' +
+          '<div class="ex-result-value" aria-live="polite">—</div>' +
           '<div class="ex-result-formula"></div>' +
+          '<button type="button" class="copy-result-btn ex-copy-btn">Copy my result</button>' +
         '</div>' +
         '<div class="extras-breakdown"></div>' +
         '<div class="calculator-disclaimer" style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-tertiary); border-left: 4px solid var(--accent-cyan); border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">' +
@@ -366,8 +367,10 @@ window.TDEEExtras = (function() {
     /* --- segmented toggles --- */
     root.querySelectorAll('[data-unit]').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        root.querySelectorAll('[data-unit]').forEach(function(b) { b.classList.remove('active'); });
+        root.querySelectorAll('[data-unit]').forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        try { localStorage.setItem('tdee_unit', btn.getAttribute('data-unit')); } catch (e) {}
         var imperial = btn.getAttribute('data-unit') === 'imperial';
         root.querySelector('.ex-hunit').textContent = imperial ? 'in' : 'cm';
         root.querySelector('.ex-wunit').textContent = imperial ? 'lb' : 'kg';
@@ -386,8 +389,9 @@ window.TDEEExtras = (function() {
 
     root.querySelectorAll('[data-gender]').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        root.querySelectorAll('[data-gender]').forEach(function(b) { b.classList.remove('active'); });
+        root.querySelectorAll('[data-gender]').forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         recalc();
       });
     });
@@ -425,7 +429,55 @@ window.TDEEExtras = (function() {
       return inputs;
     }
 
+    var copyBtn = root.querySelector('.ex-copy-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        var val = root.querySelector('.ex-result-value').textContent;
+        var label = root.querySelector('.ex-result-label').textContent;
+        var text = label + ': ' + val + '. Calculated free at tdeecalculater.com';
+        function done() {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function() { copyBtn.textContent = 'Copy my result'; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function() {});
+        }
+      });
+    }
+
     function recalc() {
+      // Friendly validation: highlight bad fields, keep last good result
+      var imperialNow = root.querySelector('[data-unit].active').getAttribute('data-unit') === 'imperial';
+      var checks = [
+        [root.querySelector('.ex-age'), 15, 90, 'Please enter an age between 15 and 90.'],
+        [root.querySelector('.ex-height'), imperialNow ? 40 : 100, imperialNow ? 100 : 250,
+          imperialNow ? 'Please enter your height in inches (for example 69).' : 'Please enter your height in centimetres (for example 175).'],
+        [root.querySelector('.ex-weight'), imperialNow ? 66 : 30, imperialNow ? 660 : 300,
+          imperialNow ? 'Please enter your weight in pounds (for example 165).' : 'Please enter your weight in kilograms (for example 75).']
+      ];
+      var valid = true;
+      checks.forEach(function(c) {
+        if (!c[0]) return;
+        var v = parseFloat(c[0].value);
+        var bad = isNaN(v) || v < c[1] || v > c[2];
+        var group = c[0].closest('.form-group');
+        if (group) {
+          group.classList.toggle('has-error', bad);
+          var err = group.querySelector('.field-error');
+          if (!err) {
+            err = document.createElement('p');
+            err.className = 'field-error';
+            err.setAttribute('role', 'alert');
+            group.appendChild(err);
+          }
+          err.textContent = bad ? c[3] : '';
+        }
+        c[0].setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (bad) valid = false;
+      });
+      var resCard = root.querySelector('.extras-result');
+      if (resCard) resCard.classList.toggle('result-stale', !valid);
+      if (!valid) return;
       var inputs = readInputs();
       var unit = inputs.imperial ? 'imperial' : 'metric';
       var result;
@@ -460,6 +512,13 @@ window.TDEEExtras = (function() {
       bd.innerHTML = html;
     }
 
+    // Restore remembered unit choice
+    try {
+      if (localStorage.getItem('tdee_unit') === 'imperial') {
+        var impBtn = root.querySelector('[data-unit="imperial"]');
+        if (impBtn) impBtn.click();
+      }
+    } catch (e) {}
     recalc();
   }
 

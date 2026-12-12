@@ -282,19 +282,20 @@
               <span class="card-title-icon" aria-hidden="true">1</span> Your details
             </h2>
             <div class="segmented-control" style="min-width: 178px;">
-              <button id="unit-metric" class="segmented-btn active">Metric</button>
-              <button id="unit-imperial" class="segmented-btn">Imperial</button>
+              <button id="unit-metric" type="button" class="segmented-btn active" aria-pressed="true">Metric</button>
+              <button id="unit-imperial" type="button" class="segmented-btn" aria-pressed="false">Imperial</button>
             </div>
           </div>
 
-          <form id="tdee-form" onsubmit="return false;">
+          <div class="step-chips" aria-label="Calculator steps"><span class="step-chip"><b>1</b> Your details</span><span class="step-chip"><b>2</b> Activity</span><span class="step-chip"><b>3</b> Your result</span></div>
+          <form id="tdee-form" onsubmit="return false;" novalidate>
 
             <!-- Gender Selection -->
             <div class="form-group">
               <label class="form-label" id="label-sex">I am</label>
               <div class="segmented-control" role="group" aria-labelledby="label-sex">
-                <button id="gender-male" type="button" class="segmented-btn active">Male</button>
-                <button id="gender-female" type="button" class="segmented-btn">Female</button>
+                <button id="gender-male" type="button" class="segmented-btn active" aria-pressed="true">Male</button>
+                <button id="gender-female" type="button" class="segmented-btn" aria-pressed="false">Female</button>
               </div>
             </div>
 
@@ -352,8 +353,9 @@
               <div>
                 <span
                   style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:#ccfbf1; font-weight:700;">You burn about</span>
-                <div id="display-tdee" class="tdee-number">2,450</div>
+                <div id="display-tdee" class="tdee-number" aria-live="polite">2,450</div>
                 <div class="tdee-unit">calories every day</div>
+                <button type="button" id="btn-copy-result" class="copy-result-btn">Copy my result</button>
                 <p class="result-meaning">This is your <strong>TDEE</strong>. Eat about this much to stay the same weight. Eat less to lose weight, more to gain.</p>
               </div>
               <div class="confidence-badge">
@@ -814,6 +816,8 @@
       </div>
     </section>
   </div>
+
+  <button type="button" id="sticky-result" class="sticky-result" aria-label="Your TDEE result. Tap to see full result"><span><span class="sr-label">You burn about</span><span class="sr-value"><span id="sticky-tdee">2,450</span> cal/day</span></span><span class="sr-go">See result &uarr;</span></button>
 
   <!-- Footer Navigation -->
   <footer class="footer">
