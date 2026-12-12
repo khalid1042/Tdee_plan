@@ -144,6 +144,13 @@ document.addEventListener('DOMContentLoaded', function() {
       '/blog/what-is-tdee/': '/',
       '/how-to-calculate-tdee/': '/',
       '/blog/how-to-calculate-tdee/': '/',
+      '/blog/apple-watch-calories-vs-tdee/': '/calories-burned-calculator/',
+      '/blog/calorie-deficit-by-body-fat/': '/calorie-deficit-calculator/',
+      '/blog/neat-and-daily-steps/': '/accurate-activity-factor-questionnaire/',
+      '/blog/protein-intake-fat-loss-vs-muscle-building/': '/macro-calculator/',
+      '/blog/tdee-for-physical-jobs/': '/accurate-activity-factor-questionnaire/',
+      '/blog/when-to-recalculate-tdee/': '/calibrate-tdee-weight-trends/',
+      '/blog/': '/',
       '/how-we-calculate/': '/disclaimer/',
       '/sources/': '/about/',
       '/editorial-policy/': '/about/'
