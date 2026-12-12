@@ -4,21 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calorie Surplus Calculator: Lean Bulking Targets</title>
-  <meta name="description" content="Calculate your daily calorie surplus (+10%, +15%, +20%) above maintenance TDEE for steady weight gain and lean muscle growth.">
+  <title>Calorie Surplus Calculator: Gain Weight & Muscle</title>
+  <meta name="description" content="Calorie surplus calculator for weight gain and lean muscle growth. Find daily calorie targets above maintenance based on your TDEE and training.">
   <link rel="canonical" href="https://tdeecalculater.com/calorie-surplus-calculator/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="Calorie Surplus Calculator: Lean Bulking Targets">
-  <meta property="og:description" content="Calculate your daily calorie surplus (+10%, +15%, +20%) above maintenance TDEE for steady weight gain and lean muscle growth.">
+  <meta property="og:title" content="Calorie Surplus Calculator: Gain Weight & Muscle">
+  <meta property="og:description" content="Calorie surplus calculator for weight gain and lean muscle growth. Find daily calorie targets above maintenance based on your TDEE and training.">
   <meta property="og:url" content="https://tdeecalculater.com/calorie-surplus-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/images/og-calorie-surplus-calculator.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
-  <meta name="twitter:title" content="Calorie Surplus Calculator: Lean Bulking Targets">
-  <meta name="twitter:description" content="Calculate your daily calorie surplus (+10%, +15%, +20%) above maintenance TDEE for steady weight gain and lean muscle growth.">
+  <meta name="twitter:title" content="Calorie Surplus Calculator: Gain Weight & Muscle">
+  <meta name="twitter:description" content="Calorie surplus calculator for weight gain and lean muscle growth. Find daily calorie targets above maintenance based on your TDEE and training.">
   <meta name="twitter:image" content="https://tdeecalculater.com/images/og-calorie-surplus-calculator.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -85,7 +85,10 @@
             "@id": "https://tdeecalculater.com/#organization",
             "name": "TDEE Calculator",
             "alternateName": "tdeecalculater.com",
-            "url": "https://tdeecalculater.com/"
+            "url": "https://tdeecalculater.com/",
+            "founder": {
+                "@id": "https://tdeecalculater.com/#author"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -117,6 +120,68 @@
                 "price": "0",
                 "priceCurrency": "USD"
             }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/calorie-surplus-calculator/#webpage",
+            "url": "https://tdeecalculater.com/calorie-surplus-calculator/",
+            "name": "Calorie Surplus Calculator",
+            "description": "Calorie surplus calculator for weight gain and lean muscle growth. Find daily calorie targets above maintenance based on your TDEE and training.",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "author": {
+                "@id": "https://tdeecalculater.com/#author"
+            },
+            "dateModified": "2026-12-12",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://tdeecalculater.com/#author",
+            "name": "Khalid Rauf Khan",
+            "jobTitle": "Founder",
+            "worksFor": {
+                "@id": "https://tdeecalculater.com/#organization"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/calorie-surplus-calculator/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How many calories should I eat to gain muscle?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Eat about 5&ndash;15% above your TDEE. For a TDEE of 2,759 calories, that is roughly 2,900&ndash;3,175 calories per day. Combine the surplus with progressive resistance training and about 1.6&ndash;2.2 g of protein per kilogram of body weight."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What is a lean bulk?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "A lean bulk is a small calorie surplus, often 200&ndash;300 calories per day, designed to gain muscle while limiting fat gain. Weight rises slowly, around 0.25% of body weight per week for many lifters, so less dieting is needed afterwards."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why am I not gaining weight in a surplus?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Your true TDEE may be higher than estimated, activity may have increased, or tracking may miss calories. Confirm intake for two weeks, check the average weight trend, then add about 100&ndash;200 calories per day and reassess."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How fast should I gain weight?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Beginners can often gain about 0.5% of body weight per week with a good share as muscle. Intermediate and advanced lifters should aim slower, around 0.25% per week or less, because muscle growth slows with training age."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -241,6 +306,22 @@
     </div>
       <div id="silo-body" class="article-body">
 <p class="calc-intro"><strong>What this does:</strong> gives you a daily calorie target for gaining weight and muscle steadily. <strong>What you need:</strong> age, height, weight, and activity. Training some days only? See <a href="/tdee-calculator-rest-training-day-macros/" data-link>rest &amp; training day calories</a>.</p>
+<h2>What is a calorie surplus?</h2>
+<p>A calorie surplus means eating more calories than you burn (your TDEE), giving your body extra energy to build tissue. Paired with resistance training and enough protein, a small surplus supports muscle gain; a very large surplus mostly adds body fat.</p>
+<h2>How does this surplus calculator work?</h2>
+<p>It estimates TDEE with the <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor equation (PubMed)</a> and an activity factor, then adds a surplus above maintenance. About 5&ndash;15% above TDEE (often roughly 200&ndash;400 calories) is a lean-bulk starting range for most lifters. Beginners and underweight people can usually gain faster than advanced lifters.</p>
+<h2>Worked example</h2>
+<p>If your TDEE is about 2,759 calories, a 10% surplus adds about 276 calories, giving a target near <strong>3,035 calories per day</strong>. That pace supports roughly 0.25 kg of gain per week. If the scale rises much faster than about 0.5% of body weight per week, trim the surplus; if nothing moves for three weeks, add about 100&ndash;150 calories.</p>
+<h2>Lean bulk tips</h2>
+<ul>
+<li>Train progressively &mdash; surplus calories without a training stimulus become fat, not muscle.</li>
+<li>Eat about 1.6&ndash;2.2 g of protein per kg of body weight daily; set exact grams with the <a href="/macro-calculator/" data-link>macro calculator</a>.</li>
+<li>Gain slowly. Muscle growth is slow, so patience beats aggressive bulking for most people.</li>
+<li>Recalculate as you gain: a heavier body has a higher TDEE.</li>
+</ul>
+<h2>Frequently Asked Questions</h2><h3>How many calories should I eat to gain muscle?</h3><p>Eat about 5&ndash;15% above your TDEE. For a TDEE of 2,759 calories, that is roughly 2,900&ndash;3,175 calories per day. Combine the surplus with progressive resistance training and about 1.6&ndash;2.2 g of protein per kilogram of body weight.</p><h3>What is a lean bulk?</h3><p>A lean bulk is a small calorie surplus, often 200&ndash;300 calories per day, designed to gain muscle while limiting fat gain. Weight rises slowly, around 0.25% of body weight per week for many lifters, so less dieting is needed afterwards.</p><h3>Why am I not gaining weight in a surplus?</h3><p>Your true TDEE may be higher than estimated, activity may have increased, or tracking may miss calories. Confirm intake for two weeks, check the average weight trend, then add about 100&ndash;200 calories per day and reassess.</p><h3>How fast should I gain weight?</h3><p>Beginners can often gain about 0.5% of body weight per week with a good share as muscle. Intermediate and advanced lifters should aim slower, around 0.25% per week or less, because muscle growth slows with training age.</p>
+<h2>Related calculators</h2><p><a href="/" data-link>TDEE calculator</a> &middot; <a href="/maintenance-calorie-calculator/" data-link>Maintenance calorie calculator</a> &middot; <a href="/macro-calculator/" data-link>Macro calculator</a> &middot; <a href="/tdee-calculator-rest-training-day-macros/" data-link>Rest & training day macros</a></p>
+<p class="calc-note"><strong>Please note:</strong> results are estimates for general education, not medical advice. See our <a href="/disclaimer/" data-link>medical disclaimer</a>. Last updated December 12, 2026 by Khalid Rauf Khan, founder.</p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>

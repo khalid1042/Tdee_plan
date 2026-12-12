@@ -58,3 +58,6 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+
+# Custom 404 page
+ErrorDocument 404 /404.html

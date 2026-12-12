@@ -546,7 +546,8 @@ ${routeData.content || ''}
       "@id": "https://tdeecalculater.com/#organization",
       "name": "TDEE Calculator",
       "alternateName": "tdeecalculater.com",
-      "url": "https://tdeecalculater.com/"
+      "url": "https://tdeecalculater.com/",
+      "founder": { "@id": "https://tdeecalculater.com/#author" }
     },
     {
       "@type": "BreadcrumbList",
@@ -601,6 +602,40 @@ ${routeData.content || ''}
       "name": pageTitle,
       "url": fullUrl,
       "description": pageDesc
+    });
+  }
+
+  // WebPage + author (genuine founder byline) on every route
+  if (!graphNodes.some(n => n["@type"] === "WebPage")) graphNodes.push({
+    "@type": "WebPage",
+    "@id": `${fullUrl}#webpage`,
+    "url": fullUrl,
+    "name": pageTitle,
+    "description": pageDesc,
+    "isPartOf": { "@id": "https://tdeecalculater.com/#website" },
+    "author": { "@id": "https://tdeecalculater.com/#author" },
+    "dateModified": "2026-12-12",
+    "inLanguage": "en-US"
+  });
+  graphNodes.push({
+    "@type": "Person",
+    "@id": "https://tdeecalculater.com/#author",
+    "name": "Khalid Rauf Khan",
+    "jobTitle": "Founder",
+    "worksFor": { "@id": "https://tdeecalculater.com/#organization" }
+  });
+
+  // FAQPage schema only where visible FAQs exist in the page content
+  const faqs = extractFaqsFromContent(routeData.content || '');
+  if (faqs.length > 0) {
+    graphNodes.push({
+      "@type": "FAQPage",
+      "@id": `${fullUrl}#faq`,
+      "mainEntity": faqs.map(f => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+      }))
     });
   }
 
@@ -698,6 +733,33 @@ function generateSitemapXml() {
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), xml, 'utf-8');
   console.log(`Generated dynamic sitemap.xml with ${Object.keys(sitemapConfig).length} canonical URLs (honest lastmod mapping)`);
 }
+
+// Generate a helpful 404 page (served via .htaccess ErrorDocument)
+fs.writeFileSync(path.join(__dirname, '404.html'), `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | TDEE Calculator</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="container" style="padding:4rem 1rem;text-align:center;">
+    <h1>Page not found</h1>
+    <p>That page does not exist or has moved. Try one of our free calculators instead:</p>
+    <p>
+      <a href="/">TDEE Calculator</a> &middot;
+      <a href="/bmr-calculator/">BMR Calculator</a> &middot;
+      <a href="/maintenance-calorie-calculator/">Maintenance Calories</a> &middot;
+      <a href="/calorie-deficit-calculator/">Calorie Deficit</a> &middot;
+      <a href="/macro-calculator/">Macro Calculator</a>
+    </p>
+  </main>
+</body>
+</html>`, 'utf-8');
+console.log('Generated 404.html');
 
 generateSitemapXml();
 

@@ -4,21 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calories Burned Calculator: Exercise & Workout Burn</title>
-  <meta name="description" content="Estimate daily calories burned from basal metabolism, daily steps, and structured workout minutes based on your body metrics.">
+  <title>Calories Burned Calculator: Exercise & Daily Activity</title>
+  <meta name="description" content="Calories burned calculator for exercise and daily activity. Estimate burn from resting metabolism, steps, and workout minutes by body weight.">
   <link rel="canonical" href="https://tdeecalculater.com/calories-burned-calculator/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="Calories Burned Calculator: Exercise & Workout Burn">
-  <meta property="og:description" content="Estimate daily calories burned from basal metabolism, daily steps, and structured workout minutes based on your body metrics.">
+  <meta property="og:title" content="Calories Burned Calculator: Exercise & Daily Activity">
+  <meta property="og:description" content="Calories burned calculator for exercise and daily activity. Estimate burn from resting metabolism, steps, and workout minutes by body weight.">
   <meta property="og:url" content="https://tdeecalculater.com/calories-burned-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/images/og-calories-burned-calculator.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
-  <meta name="twitter:title" content="Calories Burned Calculator: Exercise & Workout Burn">
-  <meta name="twitter:description" content="Estimate daily calories burned from basal metabolism, daily steps, and structured workout minutes based on your body metrics.">
+  <meta name="twitter:title" content="Calories Burned Calculator: Exercise & Daily Activity">
+  <meta name="twitter:description" content="Calories burned calculator for exercise and daily activity. Estimate burn from resting metabolism, steps, and workout minutes by body weight.">
   <meta name="twitter:image" content="https://tdeecalculater.com/images/og-calories-burned-calculator.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -85,7 +85,10 @@
             "@id": "https://tdeecalculater.com/#organization",
             "name": "TDEE Calculator",
             "alternateName": "tdeecalculater.com",
-            "url": "https://tdeecalculater.com/"
+            "url": "https://tdeecalculater.com/",
+            "founder": {
+                "@id": "https://tdeecalculater.com/#author"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -117,6 +120,68 @@
                 "price": "0",
                 "priceCurrency": "USD"
             }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/calories-burned-calculator/#webpage",
+            "url": "https://tdeecalculater.com/calories-burned-calculator/",
+            "name": "Calories Burned Calculator",
+            "description": "Calories burned calculator for exercise and daily activity. Estimate burn from resting metabolism, steps, and workout minutes by body weight.",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "author": {
+                "@id": "https://tdeecalculater.com/#author"
+            },
+            "dateModified": "2026-12-12",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://tdeecalculater.com/#author",
+            "name": "Khalid Rauf Khan",
+            "jobTitle": "Founder",
+            "worksFor": {
+                "@id": "https://tdeecalculater.com/#organization"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/calories-burned-calculator/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How many calories does walking burn?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "An 80 kg person burns roughly 170 calories in 30 minutes of brisk walking, or about 340 calories per hour. Lighter people burn less and heavier people more, because moving more mass costs more energy. Pace and hills also change the total."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does exercise increase TDEE?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, but often less than people expect. A hard 30-minute run might add about 300&ndash;400 calories for an 80 kg person, while resting burn and daily steps usually dominate the total. Regular training still helps health, muscle, and long-term weight control."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why does my watch show different calories?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Watches estimate burn from heart rate and movement, and studies find large errors for energy expenditure even when heart rate is fairly accurate. Treat watch numbers as rough guides and judge your real TDEE from weight trend over two to four weeks."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What burns the most calories?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Running, rowing, cycling hard, and swimming burn the most per minute. The best choice is the activity you repeat consistently, because weekly totals beat single heroic workouts. Daily steps are the most underrated lever for total burn."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -242,7 +307,22 @@
       </div>
     </div>
       <div id="silo-body" class="article-body">
-<p class="calc-intro"><strong>What this does:</strong> estimates everything you burn in a day &mdash; resting burn, daily steps, and exercise. <strong>What you need:</strong> age, height, weight, your usual steps, and exercise minutes.</p>
+<p class="calc-intro"><strong>What this does:</strong> estimates everything you burn in a day &mdash; resting burn, daily steps, and exercise. <strong>What you need:</strong> age, height, weight, your usual steps, and exercise minutes. Compare the result with the <a href="/" data-link>main TDEE calculator</a>.</p>
+<h2>How many calories do I burn daily?</h2>
+<p>Daily burn (TDEE) has four parts: basal metabolic rate (resting burn), everyday movement such as steps and chores (called NEAT), planned exercise, and the energy used digesting food. For most people, resting burn is the biggest part and exercise is smaller than expected.</p>
+<h2>How does this calories burned calculator work?</h2>
+<p>Resting burn comes from the <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor equation (PubMed)</a>. Activity burn uses MET values from the <a href="https://pubmed.ncbi.nlm.nih.gov/38242596/" target="_blank" rel="noopener noreferrer">2024 Adult Compendium of Physical Activities (PubMed)</a>: calories per minute roughly equal MET &times; body weight in kg &divide; 60. Sitting quietly is 1 MET; brisk walking is about 4.3 METs; running is around 9.8 METs depending on speed.</p>
+<h2>Worked example</h2>
+<p>An 80 kg person walking briskly for 30 minutes burns about 4.3 &times; 80 &times; 0.5 = <strong>172 calories</strong>. Running for 30 minutes at about 9.8 METs burns roughly <strong>392 calories</strong>. These are gross estimates including resting burn during that time, which is why adding watch &ldquo;active calories&rdquo; on top of a TDEE target double-counts.</p>
+<h2>Important considerations</h2>
+<ul>
+<li>Wearable calorie estimates can be off by a wide margin; use them for trends, not exact eating targets.</li>
+<li>Steps matter: moving from 4,000 to 10,000 daily steps can add a few hundred calories of burn for many adults.</li>
+<li>Do not eat back all exercise calories automatically &mdash; your TDEE already includes typical activity.</li>
+</ul>
+<h2>Frequently Asked Questions</h2><h3>How many calories does walking burn?</h3><p>An 80 kg person burns roughly 170 calories in 30 minutes of brisk walking, or about 340 calories per hour. Lighter people burn less and heavier people more, because moving more mass costs more energy. Pace and hills also change the total.</p><h3>Does exercise increase TDEE?</h3><p>Yes, but often less than people expect. A hard 30-minute run might add about 300&ndash;400 calories for an 80 kg person, while resting burn and daily steps usually dominate the total. Regular training still helps health, muscle, and long-term weight control.</p><h3>Why does my watch show different calories?</h3><p>Watches estimate burn from heart rate and movement, and studies find large errors for energy expenditure even when heart rate is fairly accurate. Treat watch numbers as rough guides and judge your real TDEE from weight trend over two to four weeks.</p><h3>What burns the most calories?</h3><p>Running, rowing, cycling hard, and swimming burn the most per minute. The best choice is the activity you repeat consistently, because weekly totals beat single heroic workouts. Daily steps are the most underrated lever for total burn.</p>
+<h2>Related calculators</h2><p><a href="/" data-link>TDEE calculator</a> &middot; <a href="/bmr-calculator/" data-link>BMR calculator</a> &middot; <a href="/accurate-activity-factor-questionnaire/" data-link>Activity level calculator</a> &middot; <a href="/maintenance-calorie-calculator/" data-link>Maintenance calorie calculator</a></p>
+<p class="calc-note"><strong>Please note:</strong> results are estimates for general education, not medical advice. See our <a href="/disclaimer/" data-link>medical disclaimer</a>. Last updated December 12, 2026 by Khalid Rauf Khan, founder.</p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>

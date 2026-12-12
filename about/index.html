@@ -4,21 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About TDEE Calculator (tdeecalculater.com)</title>
-  <meta name="description" content="About tdeecalculater.com, a free client-side calorie, BMR, macro, and adaptive TDEE calculator suite built by Khalid Rauf Khan.">
+  <title>About TDEE Calculator: Method, Sources & Author</title>
+  <meta name="description" content="About tdeecalculater.com: free calorie calculators by Khalid Rauf Khan, built on Mifflin-St Jeor and peer-reviewed energy expenditure research.">
   <link rel="canonical" href="https://tdeecalculater.com/about/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="About TDEE Calculator (tdeecalculater.com)">
-  <meta property="og:description" content="About tdeecalculater.com, a free client-side calorie, BMR, macro, and adaptive TDEE calculator suite built by Khalid Rauf Khan.">
+  <meta property="og:title" content="About TDEE Calculator: Method, Sources & Author">
+  <meta property="og:description" content="About tdeecalculater.com: free calorie calculators by Khalid Rauf Khan, built on Mifflin-St Jeor and peer-reviewed energy expenditure research.">
   <meta property="og:url" content="https://tdeecalculater.com/about/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/images/og-about.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
-  <meta name="twitter:title" content="About TDEE Calculator (tdeecalculater.com)">
-  <meta name="twitter:description" content="About tdeecalculater.com, a free client-side calorie, BMR, macro, and adaptive TDEE calculator suite built by Khalid Rauf Khan.">
+  <meta name="twitter:title" content="About TDEE Calculator: Method, Sources & Author">
+  <meta name="twitter:description" content="About tdeecalculater.com: free calorie calculators by Khalid Rauf Khan, built on Mifflin-St Jeor and peer-reviewed energy expenditure research.">
   <meta name="twitter:image" content="https://tdeecalculater.com/images/og-about.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -85,7 +85,10 @@
             "@id": "https://tdeecalculater.com/#organization",
             "name": "TDEE Calculator",
             "alternateName": "tdeecalculater.com",
-            "url": "https://tdeecalculater.com/"
+            "url": "https://tdeecalculater.com/",
+            "founder": {
+                "@id": "https://tdeecalculater.com/#author"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -110,7 +113,31 @@
             "@id": "https://tdeecalculater.com/about/#aboutpage",
             "name": "About TDEE Calculator",
             "url": "https://tdeecalculater.com/about/",
-            "description": "About tdeecalculater.com, a free client-side calorie, BMR, macro, and adaptive TDEE calculator suite built by Khalid Rauf Khan."
+            "description": "About tdeecalculater.com: free calorie calculators by Khalid Rauf Khan, built on Mifflin-St Jeor and peer-reviewed energy expenditure research."
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/about/#webpage",
+            "url": "https://tdeecalculater.com/about/",
+            "name": "About TDEE Calculator",
+            "description": "About tdeecalculater.com: free calorie calculators by Khalid Rauf Khan, built on Mifflin-St Jeor and peer-reviewed energy expenditure research.",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "author": {
+                "@id": "https://tdeecalculater.com/#author"
+            },
+            "dateModified": "2026-12-12",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://tdeecalculater.com/#author",
+            "name": "Khalid Rauf Khan",
+            "jobTitle": "Founder",
+            "worksFor": {
+                "@id": "https://tdeecalculater.com/#organization"
+            }
         }
     ]
 }
@@ -169,7 +196,16 @@
       <h1 id="silo-title" style="margin: 1rem 0 0.75rem;">About TDEE Calculator</h1>
       <div id="silo-calculator-mount"></div>
       <div id="silo-body" class="article-body">
-<p><strong>tdeecalculater.com</strong> provides free, browser-based energy expenditure tools including TDEE, BMR, calorie deficit, calorie surplus, macro, and adaptive calibration calculators.</p><p>Created by Khalid Rauf Khan. All calculations run locally in your browser using Mifflin-St Jeor and Katch-McArdle equations for general informational estimates only.</p>
+<p class="calc-intro"><strong>What this site is:</strong> free, simple calorie calculators that help you estimate daily energy needs for weight loss, maintenance, and muscle gain &mdash; no sign-up, and calculations run privately in your browser.</p>
+<h2>Who built this site?</h2>
+<p>TDEE Calculator (tdeecalculater.com) is built and maintained by <strong>Khalid Rauf Khan</strong>, founder. The goal is practical: clear tools, honest estimates, and explanations a beginner can follow, without fake credentials or medical claims.</p>
+<h2>Our methodology</h2>
+<p>Resting calories use the <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor equation (PubMed)</a>, with Katch-McArdle available when body fat percentage is known. Activity multipliers follow the physical activity level approach described in <a href="https://pubmed.ncbi.nlm.nih.gov/23637685/" target="_blank" rel="noopener noreferrer">physical activity level research (PubMed)</a>, and exercise burn uses MET values from the <a href="https://pubmed.ncbi.nlm.nih.gov/38242596/" target="_blank" rel="noopener noreferrer">2024 Adult Compendium of Physical Activities (PubMed)</a>. The adaptive calibration lab goes further, estimating expenditure from your own intake and weight trend.</p>
+<h2>How accurate are the results?</h2>
+<p>All calorie calculators produce estimates. Individual metabolism, activity, and tracking accuracy vary, so treat results as a starting point and confirm with two to four weeks of weight trend. Results are educational estimates, not medical advice &mdash; see the <a href="/disclaimer/" data-link>medical disclaimer</a>.</p>
+<h2>Last updated</h2>
+<p>Calculators and explanations were last reviewed and updated on December 12, 2026. Corrections and feedback are welcome via the <a href="/contact/" data-link>contact page</a>.</p>
+<h2>Related calculators</h2><p><a href="/" data-link>TDEE calculator</a> &middot; <a href="/bmr-calculator/" data-link>BMR calculator</a> &middot; <a href="/calibrate-tdee-weight-trends/" data-link>Adaptive TDEE calibration</a> &middot; <a href="/disclaimer/" data-link>Medical disclaimer</a></p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>

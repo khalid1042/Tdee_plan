@@ -4,21 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TDEE Calculator: Estimate Your Daily Calorie Needs</title>
-  <meta name="description" content="Calculate your Total Daily Energy Expenditure (TDEE). Accurate estimates using Mifflin-St Jeor, activity multipliers, and calorie deficit targets.">
+  <title>Free TDEE Calculator: Daily Calorie Needs Online</title>
+  <meta name="description" content="Free TDEE calculator to estimate daily calorie needs for weight loss, maintenance, or muscle gain. Uses the Mifflin-St Jeor formula and activity level.">
   <link rel="canonical" href="https://tdeecalculater.com/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="TDEE Calculator: Estimate Your Daily Calorie Needs">
-  <meta property="og:description" content="Calculate your Total Daily Energy Expenditure (TDEE). Accurate estimates using Mifflin-St Jeor, activity multipliers, and calorie deficit targets.">
+  <meta property="og:title" content="Free TDEE Calculator: Daily Calorie Needs Online">
+  <meta property="og:description" content="Free TDEE calculator to estimate daily calorie needs for weight loss, maintenance, or muscle gain. Uses the Mifflin-St Jeor formula and activity level.">
   <meta property="og:url" content="https://tdeecalculater.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/mobile-final.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
-  <meta name="twitter:title" content="TDEE Calculator: Estimate Your Daily Calorie Needs">
-  <meta name="twitter:description" content="Calculate your Total Daily Energy Expenditure (TDEE). Accurate estimates using Mifflin-St Jeor, activity multipliers, and calorie deficit targets.">
+  <meta name="twitter:title" content="Free TDEE Calculator: Daily Calorie Needs Online">
+  <meta name="twitter:description" content="Free TDEE calculator to estimate daily calorie needs for weight loss, maintenance, or muscle gain. Uses the Mifflin-St Jeor formula and activity level.">
   <meta name="twitter:image" content="https://tdeecalculater.com/mobile-final.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -87,7 +87,10 @@
         "name": "TDEE Calculator",
         "alternateName": "tdeecalculater.com",
         "url": "https://tdeecalculater.com/",
-        "logo": "https://tdeecalculater.com/mobile-final.png"
+        "logo": "https://tdeecalculater.com/mobile-final.png",
+        "founder": {
+          "@id": "https://tdeecalculater.com/#author"
+        }
       },
       {
         "@type": "WebApplication",
@@ -111,6 +114,103 @@
           "price": "0",
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://tdeecalculater.com/#webpage",
+        "url": "https://tdeecalculater.com/",
+        "name": "Free TDEE Calculator: Daily Calorie Needs Online",
+        "description": "Free TDEE calculator to estimate daily calorie needs for weight loss, maintenance, or muscle gain. Uses the Mifflin-St Jeor formula and activity level.",
+        "isPartOf": {
+          "@id": "https://tdeecalculater.com/#website"
+        },
+        "about": {
+          "@id": "https://tdeecalculater.com/#webapp"
+        },
+        "author": {
+          "@id": "https://tdeecalculater.com/#author"
+        },
+        "dateModified": "2026-12-12",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://tdeecalculater.com/#author",
+        "name": "Khalid Rauf Khan",
+        "jobTitle": "Founder",
+        "worksFor": {
+          "@id": "https://tdeecalculater.com/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tdeecalculater.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is TDEE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TDEE means total daily energy expenditure: all the calories you burn in one day. It includes resting burn (BMR), everyday movement, exercise, and digesting food. Eating near your TDEE maintains weight; eating below it loses fat; eating above it gains weight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is TDEE calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First estimate resting calories (BMR) with the Mifflin-St Jeor equation from sex, age, height, and weight. Then multiply by an activity factor from 1.2 (sedentary) to 1.9 (extra active). For example, a BMR of 1,780 at moderate activity gives about 2,759 calories per day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a normal TDEE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no single normal TDEE, because size and activity differ. Many women fall roughly between 1,800 and 2,400 calories per day and many men between 2,200 and 3,000. Your calculated value, confirmed by weight trend, matters more than any population average."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between BMR and TDEE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BMR is calories burned at complete rest. TDEE is your full daily burn including movement, exercise, and digestion, so TDEE is always higher. Plan meals from TDEE (maintenance calories), not BMR, which is almost always too little to eat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many calories should I eat per day?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Eat near your TDEE to maintain weight, about 15\u201325% below it to lose fat, or about 5\u201315% above it to gain muscle. Use the calculator above for your number, then adjust from your two-to-four-week weight trend rather than daily scale swings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is a TDEE calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A good TDEE calculator is a solid starting estimate, but individual error of a few hundred calories per day is common. Activity choice is the biggest source of error. Calibrating with 14\u201328 days of food and weight logs gives a more personal, accurate target."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does TDEE change with age?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. TDEE usually falls slowly with age because resting burn declines, mainly as muscle mass decreases, and many people move less. Keeping muscle with resistance training and staying active offsets much of the decline. Recalculate as your body and routine change."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I increase my TDEE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Move more each day (steps are the biggest lever), train with resistance to build muscle, and avoid very aggressive diets that shrink lean mass. Small consistent increases in daily movement usually raise TDEE more sustainably than occasional intense workouts alone."
+            }
+          }
+        ]
       }
     ]
   }
@@ -641,6 +741,76 @@
         <a class="tool-card" href="/tdee-calculator-rest-training-day-macros/"><span class="tool-icon" aria-hidden="true">R</span><h3>Rest &amp; Training Days</h3><p>More food on training days, less on rest days.</p><span class="tool-open">Open calculator &rarr;</span></a>
         <a class="tool-card" href="/calibrate-tdee-weight-trends/"><span class="tool-icon" aria-hidden="true">A</span><h3>Adaptive Calibration</h3><p>Find your real TDEE from 14 days of logs.</p><span class="tool-open">Open calculator &rarr;</span></a>
         <a class="tool-card" href="/accurate-activity-factor-questionnaire/"><span class="tool-icon" aria-hidden="true">Q</span><h3>Activity Questionnaire</h3><p>Not sure how active you are? Answer 3 questions.</p><span class="tool-open">Open calculator &rarr;</span></a>
+      </div>
+    </section>
+
+    <section id="what-is-tdee" class="container home-section" aria-labelledby="what-is-tdee-title">
+      <div class="section-head">
+        <span class="hero-badge">Learn the basics</span>
+        <h2 id="what-is-tdee-title">What is TDEE?</h2>
+        <p>TDEE stands for <strong>total daily energy expenditure</strong> &mdash; all the calories you burn in one day. This free online TDEE calculator estimates it from your sex, age, height, weight, and activity level, so you can set daily calorie needs for weight loss, maintenance, or muscle gain.</p>
+      </div>
+      <div class="article-body">
+        <h3>How to calculate TDEE</h3>
+        <p><strong>TDEE = BMR &times; activity factor.</strong> BMR (basal metabolic rate) is estimated with the <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor equation (PubMed)</a>: men use 10 &times; weight (kg) + 6.25 &times; height (cm) &minus; 5 &times; age + 5; women use the same formula minus 161 instead of plus 5. Then multiply by how active you are:</p>
+        <table>
+          <thead><tr><th>Activity level</th><th>Factor</th><th>Typical week</th></tr></thead>
+          <tbody>
+            <tr><td>Sedentary</td><td>1.2</td><td>Desk job, little walking, under about 5,000 steps</td></tr>
+            <tr><td>Lightly active</td><td>1.375</td><td>Light walking or exercise 1&ndash;3 days a week</td></tr>
+            <tr><td>Moderately active</td><td>1.55</td><td>Regular training or an on-your-feet job</td></tr>
+            <tr><td>Very active</td><td>1.725</td><td>Hard training most days or physical work</td></tr>
+            <tr><td>Extra active</td><td>1.9</td><td>Heavy physical job plus daily hard training</td></tr>
+          </tbody>
+        </table>
+        <p>Example: a 30-year-old man (80 kg, 180 cm) has a BMR of about 1,780 calories. Moderately active, his TDEE is 1,780 &times; 1.55 = about <strong>2,759 calories per day</strong>. Not sure of your level? Use the <a href="/accurate-activity-factor-questionnaire/">activity level calculator</a>.</p>
+        <h3>BMR vs TDEE</h3>
+        <table>
+          <thead><tr><th></th><th>BMR</th><th>TDEE</th></tr></thead>
+          <tbody>
+            <tr><td>Meaning</td><td>Calories burned at complete rest</td><td>All calories burned in a full day</td></tr>
+            <tr><td>Includes</td><td>Breathing, heartbeat, temperature, repair</td><td>BMR + movement + exercise + digestion</td></tr>
+            <tr><td>Use it to</td><td>Understand resting burn (<a href="/bmr-calculator/">BMR calculator</a>)</td><td>Set how much to eat (<a href="/maintenance-calorie-calculator/">maintenance calories</a>)</td></tr>
+          </tbody>
+        </table>
+        <p>From your TDEE, set a <a href="/calorie-deficit-calculator/">calorie deficit for fat loss</a>, a <a href="/calorie-surplus-calculator/">calorie surplus for muscle gain</a>, or split calories with the <a href="/macro-calculator/">macro calculator</a>. For a personalised target, calibrate with real logs in the <a href="/calibrate-tdee-weight-trends/">adaptive TDEE lab</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="container home-section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="hero-badge">Quick answers</span>
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p>Short, direct answers about TDEE and daily calorie needs.</p>
+      </div>
+      <div class="article-body">
+        <h3>What is TDEE?</h3>
+        <p>TDEE means total daily energy expenditure: all the calories you burn in one day. It includes resting burn (BMR), everyday movement, exercise, and digesting food. Eating near your TDEE maintains weight; eating below it loses fat; eating above it gains weight.</p>
+        <h3>How is TDEE calculated?</h3>
+        <p>First estimate resting calories (BMR) with the Mifflin-St Jeor equation from sex, age, height, and weight. Then multiply by an activity factor from 1.2 (sedentary) to 1.9 (extra active). For example, a BMR of 1,780 at moderate activity gives about 2,759 calories per day.</p>
+        <h3>What is a normal TDEE?</h3>
+        <p>There is no single normal TDEE, because size and activity differ. Many women fall roughly between 1,800 and 2,400 calories per day and many men between 2,200 and 3,000. Your calculated value, confirmed by weight trend, matters more than any population average.</p>
+        <h3>What is the difference between BMR and TDEE?</h3>
+        <p>BMR is calories burned at complete rest. TDEE is your full daily burn including movement, exercise, and digestion, so TDEE is always higher. Plan meals from TDEE (maintenance calories), not BMR, which is almost always too little to eat.</p>
+        <h3>How many calories should I eat per day?</h3>
+        <p>Eat near your TDEE to maintain weight, about 15–25% below it to lose fat, or about 5–15% above it to gain muscle. Use the calculator above for your number, then adjust from your two-to-four-week weight trend rather than daily scale swings.</p>
+        <h3>How accurate is a TDEE calculator?</h3>
+        <p>A good TDEE calculator is a solid starting estimate, but individual error of a few hundred calories per day is common. Activity choice is the biggest source of error. Calibrating with 14–28 days of food and weight logs gives a more personal, accurate target.</p>
+        <h3>Does TDEE change with age?</h3>
+        <p>Yes. TDEE usually falls slowly with age because resting burn declines, mainly as muscle mass decreases, and many people move less. Keeping muscle with resistance training and staying active offsets much of the decline. Recalculate as your body and routine change.</p>
+        <h3>How can I increase my TDEE?</h3>
+        <p>Move more each day (steps are the biggest lever), train with resistance to build muscle, and avoid very aggressive diets that shrink lean mass. Small consistent increases in daily movement usually raise TDEE more sustainably than occasional intense workouts alone.</p>
+      </div>
+    </section>
+
+    <section id="methodology" class="container home-section" aria-labelledby="methodology-title">
+      <div class="section-head">
+        <span class="hero-badge">Method &amp; trust</span>
+        <h2 id="methodology-title">How this calculator works</h2>
+      </div>
+      <div class="article-body">
+        <p>Resting calories use the Mifflin-St Jeor equation, with Katch-McArdle available when body fat percentage is known. Activity multipliers follow the physical activity level approach in <a href="https://pubmed.ncbi.nlm.nih.gov/23637685/" target="_blank" rel="noopener noreferrer">peer-reviewed energy expenditure research (PubMed)</a>, and exercise burn uses MET values from the <a href="https://pubmed.ncbi.nlm.nih.gov/38242596/" target="_blank" rel="noopener noreferrer">2024 Adult Compendium of Physical Activities (PubMed)</a>.</p>
+        <p>By <strong>Khalid Rauf Khan</strong>, founder of TDEE Calculator. Last updated December 12, 2026. Results are estimates for general education, not medical advice &mdash; see our <a href="/disclaimer/">medical disclaimer</a> and <a href="/about/">about page</a> for methodology and sources.</p>
       </div>
     </section>
   </div>

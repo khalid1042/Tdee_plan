@@ -5,20 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maintenance Calorie Calculator: Find Daily Energy Needs</title>
-  <meta name="description" content="Calculate your daily maintenance calories using Mifflin-St Jeor and Physical Activity Level (PAL) multipliers, plus fat-loss deficit and lean-surplus targets.">
+  <meta name="description" content="Maintenance calorie calculator: find how many calories to eat daily to maintain weight, using Mifflin-St Jeor and your activity level. Free and instant.">
   <link rel="canonical" href="https://tdeecalculater.com/maintenance-calorie-calculator/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
   <meta property="og:title" content="Maintenance Calorie Calculator: Find Daily Energy Needs">
-  <meta property="og:description" content="Calculate your daily maintenance calories using Mifflin-St Jeor and Physical Activity Level (PAL) multipliers, plus fat-loss deficit and lean-surplus targets.">
+  <meta property="og:description" content="Maintenance calorie calculator: find how many calories to eat daily to maintain weight, using Mifflin-St Jeor and your activity level. Free and instant.">
   <meta property="og:url" content="https://tdeecalculater.com/maintenance-calorie-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/images/og-maintenance-calorie-calculator.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
   <meta name="twitter:title" content="Maintenance Calorie Calculator: Find Daily Energy Needs">
-  <meta name="twitter:description" content="Calculate your daily maintenance calories using Mifflin-St Jeor and Physical Activity Level (PAL) multipliers, plus fat-loss deficit and lean-surplus targets.">
+  <meta name="twitter:description" content="Maintenance calorie calculator: find how many calories to eat daily to maintain weight, using Mifflin-St Jeor and your activity level. Free and instant.">
   <meta name="twitter:image" content="https://tdeecalculater.com/images/og-maintenance-calorie-calculator.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -85,7 +85,10 @@
             "@id": "https://tdeecalculater.com/#organization",
             "name": "TDEE Calculator",
             "alternateName": "tdeecalculater.com",
-            "url": "https://tdeecalculater.com/"
+            "url": "https://tdeecalculater.com/",
+            "founder": {
+                "@id": "https://tdeecalculater.com/#author"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -117,6 +120,68 @@
                 "price": "0",
                 "priceCurrency": "USD"
             }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/maintenance-calorie-calculator/#webpage",
+            "url": "https://tdeecalculater.com/maintenance-calorie-calculator/",
+            "name": "Maintenance Calorie Calculator",
+            "description": "Maintenance calorie calculator: find how many calories to eat daily to maintain weight, using Mifflin-St Jeor and your activity level. Free and instant.",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "author": {
+                "@id": "https://tdeecalculater.com/#author"
+            },
+            "dateModified": "2026-12-12",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://tdeecalculater.com/#author",
+            "name": "Khalid Rauf Khan",
+            "jobTitle": "Founder",
+            "worksFor": {
+                "@id": "https://tdeecalculater.com/#organization"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/maintenance-calorie-calculator/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How many calories should I eat to maintain weight?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Eat close to your TDEE. For many adults that is roughly 1,800&ndash;2,400 calories per day for women and 2,200&ndash;3,000 for men, depending on size and activity. Use the calculator above with your own details, then confirm with two to four weeks of weight trend."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is maintenance the same as TDEE?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, in practice. TDEE is what you burn in a day; maintenance calories are what you eat to match that burn. If intake equals TDEE over time, weight stays broadly stable, apart from normal water-weight swings of a kilogram or more."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why is my weight changing at maintenance calories?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Usually because the estimate is off, activity changed, or food tracking is incomplete. Water, salt, and digestion also move the scale for days at a time. Judge by the two-to-four-week average trend, not single weigh-ins, and adjust intake in small steps."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How often should I recalculate maintenance calories?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Recalculate after a weight change of about 3&ndash;5 kg, a big activity change such as a new job or training plan, or every few months during a long diet or bulk. Smaller changes rarely move the target enough to matter."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -241,6 +306,17 @@
     </div>
       <div id="silo-body" class="article-body">
 <p class="calc-intro"><strong>What this does:</strong> shows how much to eat each day to stay the same weight. <strong>What you need:</strong> age, height, weight, and how active you are. Want to lose or gain instead? Try the <a href="/calorie-deficit-calculator/" data-link>deficit</a> or <a href="/calorie-surplus-calculator/" data-link>surplus</a> calculator.</p>
+<h2>What are maintenance calories?</h2>
+<p>Maintenance calories are the amount you can eat each day while your weight stays about the same. For most people this equals TDEE (total daily energy expenditure): your resting burn (BMR) multiplied by an activity factor that reflects your job, steps, and workouts.</p>
+<h2>How are maintenance calories calculated?</h2>
+<p>First, resting calories are estimated with the <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor equation (PubMed)</a>. Then the result is multiplied by an activity factor &mdash; 1.2 for sedentary, 1.375 for lightly active, 1.55 for moderately active, 1.725 for very active, and 1.9 for extra active. These multipliers follow the physical activity level approach used in <a href="https://pubmed.ncbi.nlm.nih.gov/23637685/" target="_blank" rel="noopener noreferrer">physical activity level research (PubMed)</a>.</p>
+<h2>Worked example: how many calories to maintain weight?</h2>
+<p>A moderately active 30-year-old man (80 kg, 180 cm) has a BMR of about 1,780 calories. Maintenance = 1,780 &times; 1.55 = about <strong>2,759 calories per day</strong>. A lightly active 30-year-old woman (65 kg, 165 cm) has a BMR of about 1,370, so maintenance = 1,370 &times; 1.375 = about <strong>1,884 calories per day</strong>.</p>
+<h2>How to check your maintenance calories</h2>
+<p>Formulas are a starting point, not a measurement. Eat near the estimate for 14&ndash;28 days and watch your average morning weight. Stable weight means the estimate is close. Gaining or losing slowly means you adjust by about 100&ndash;200 calories. The <a href="/calibrate-tdee-weight-trends/" data-link>adaptive TDEE calibration lab</a> does this maths from your own logs.</p>
+<h2>Frequently Asked Questions</h2><h3>How many calories should I eat to maintain weight?</h3><p>Eat close to your TDEE. For many adults that is roughly 1,800&ndash;2,400 calories per day for women and 2,200&ndash;3,000 for men, depending on size and activity. Use the calculator above with your own details, then confirm with two to four weeks of weight trend.</p><h3>Is maintenance the same as TDEE?</h3><p>Yes, in practice. TDEE is what you burn in a day; maintenance calories are what you eat to match that burn. If intake equals TDEE over time, weight stays broadly stable, apart from normal water-weight swings of a kilogram or more.</p><h3>Why is my weight changing at maintenance calories?</h3><p>Usually because the estimate is off, activity changed, or food tracking is incomplete. Water, salt, and digestion also move the scale for days at a time. Judge by the two-to-four-week average trend, not single weigh-ins, and adjust intake in small steps.</p><h3>How often should I recalculate maintenance calories?</h3><p>Recalculate after a weight change of about 3&ndash;5 kg, a big activity change such as a new job or training plan, or every few months during a long diet or bulk. Smaller changes rarely move the target enough to matter.</p>
+<h2>Related calculators</h2><p><a href="/" data-link>TDEE calculator</a> &middot; <a href="/bmr-calculator/" data-link>BMR calculator</a> &middot; <a href="/calorie-deficit-calculator/" data-link>Calorie deficit calculator</a> &middot; <a href="/calorie-surplus-calculator/" data-link>Calorie surplus calculator</a></p>
+<p class="calc-note"><strong>Please note:</strong> results are estimates for general education, not medical advice. See our <a href="/disclaimer/" data-link>medical disclaimer</a>. Last updated December 12, 2026 by Khalid Rauf Khan, founder.</p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>

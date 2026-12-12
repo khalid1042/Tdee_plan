@@ -5,20 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Macro Calculator: Protein, Carbs & Fat Targets Online</title>
-  <meta name="description" content="Calculate custom daily grams of protein, carbohydrates, and fats based on your TDEE, fitness goal, and preferred macro preset.">
+  <meta name="description" content="Free macro calculator: turn daily calories into protein, carb, and fat grams for fat loss, maintenance, or muscle gain based on your goal.">
   <link rel="canonical" href="https://tdeecalculater.com/macro-calculator/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
   <meta property="og:title" content="Macro Calculator: Protein, Carbs & Fat Targets Online">
-  <meta property="og:description" content="Calculate custom daily grams of protein, carbohydrates, and fats based on your TDEE, fitness goal, and preferred macro preset.">
+  <meta property="og:description" content="Free macro calculator: turn daily calories into protein, carb, and fat grams for fat loss, maintenance, or muscle gain based on your goal.">
   <meta property="og:url" content="https://tdeecalculater.com/macro-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/images/og-macro-calculator.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
   <meta name="twitter:title" content="Macro Calculator: Protein, Carbs & Fat Targets Online">
-  <meta name="twitter:description" content="Calculate custom daily grams of protein, carbohydrates, and fats based on your TDEE, fitness goal, and preferred macro preset.">
+  <meta name="twitter:description" content="Free macro calculator: turn daily calories into protein, carb, and fat grams for fat loss, maintenance, or muscle gain based on your goal.">
   <meta name="twitter:image" content="https://tdeecalculater.com/images/og-macro-calculator.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -85,7 +85,10 @@
             "@id": "https://tdeecalculater.com/#organization",
             "name": "TDEE Calculator",
             "alternateName": "tdeecalculater.com",
-            "url": "https://tdeecalculater.com/"
+            "url": "https://tdeecalculater.com/",
+            "founder": {
+                "@id": "https://tdeecalculater.com/#author"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -117,6 +120,68 @@
                 "price": "0",
                 "priceCurrency": "USD"
             }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/macro-calculator/#webpage",
+            "url": "https://tdeecalculater.com/macro-calculator/",
+            "name": "Macro Calculator",
+            "description": "Free macro calculator: turn daily calories into protein, carb, and fat grams for fat loss, maintenance, or muscle gain based on your goal.",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "author": {
+                "@id": "https://tdeecalculater.com/#author"
+            },
+            "dateModified": "2026-12-12",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://tdeecalculater.com/#author",
+            "name": "Khalid Rauf Khan",
+            "jobTitle": "Founder",
+            "worksFor": {
+                "@id": "https://tdeecalculater.com/#organization"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/macro-calculator/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How much protein do I need per day?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "For active people, about 1.6&ndash;2.2 grams per kilogram of body weight per day covers muscle building and retention in most research. An 80 kg person would aim for roughly 128&ndash;176 grams daily, spread across meals. Sedentary minimums are lower."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What is the best macro split for weight loss?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "There is no single best split. A common starting point is high protein (about 30% of calories), moderate fat (25&ndash;30%), and the rest carbohydrate. Total calories drive fat loss; protein and food choices decide how hungry and strong you feel."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Do macros matter if calories are right?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Calories decide the direction of weight change, but macros shape the result. Enough protein protects muscle, enough fat supports hormones and health, and carbohydrates fuel hard training. Two diets with equal calories can feel and perform very differently."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How do I calculate my macros?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Find your TDEE, adjust for your goal, set protein near 1.6&ndash;2.2 g/kg, set fat around 0.7&ndash;1 g/kg, then fill the remaining calories with carbohydrate. This calculator does that maths for you from your details and goal."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -249,6 +314,21 @@
     </div>
       <div id="silo-body" class="article-body">
 <p class="calc-intro"><strong>What this does:</strong> turns your daily calories into grams of protein, carbs, and fat. <strong>What you need:</strong> age, height, weight, activity, and your goal. Not sure of your calories? Start with the <a href="/" data-link>main TDEE calculator</a>.</p>
+<h2>What are macros?</h2>
+<p>Macros (macronutrients) are protein, carbohydrates, and fat &mdash; the nutrients that provide calories. Protein and carbs give about 4 calories per gram, fat about 9. Your calorie total decides weight change; your macro split influences muscle retention, hunger, performance, and how easy the diet feels.</p>
+<h2>How does this macro calculator work?</h2>
+<p>It estimates your TDEE with the <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor equation (PubMed)</a>, adjusts calories for your goal (deficit, maintenance, or surplus), then splits them into grams. Protein is set high enough to protect muscle &mdash; research generally supports about 1.6&ndash;2.2 g per kg of body weight for active people &mdash; fat is kept at a healthy minimum, and carbohydrates fill the remaining calories for training energy.</p>
+<h2>Worked example</h2>
+<p>An 80 kg person eating 2,207 calories for fat loss might target 160 g protein (640 calories), 70 g fat (630 calories), and about 234 g carbohydrate (937 calories). That is roughly 29% protein, 29% fat, and 42% carbs. Exact grams matter less than hitting total calories and protein consistently.</p>
+<h2>Choosing your macro split</h2>
+<ul>
+<li><strong>Fat loss:</strong> higher protein helps fullness and muscle retention; keep fat moderate, not zero.</li>
+<li><strong>Muscle gain:</strong> protein stays similar; extra calories mostly go to carbohydrates for training fuel.</li>
+<li><strong>Preference matters:</strong> the best split is the one you can follow for months. Adjust carbs and fat to foods you enjoy.</li>
+</ul>
+<h2>Frequently Asked Questions</h2><h3>How much protein do I need per day?</h3><p>For active people, about 1.6&ndash;2.2 grams per kilogram of body weight per day covers muscle building and retention in most research. An 80 kg person would aim for roughly 128&ndash;176 grams daily, spread across meals. Sedentary minimums are lower.</p><h3>What is the best macro split for weight loss?</h3><p>There is no single best split. A common starting point is high protein (about 30% of calories), moderate fat (25&ndash;30%), and the rest carbohydrate. Total calories drive fat loss; protein and food choices decide how hungry and strong you feel.</p><h3>Do macros matter if calories are right?</h3><p>Calories decide the direction of weight change, but macros shape the result. Enough protein protects muscle, enough fat supports hormones and health, and carbohydrates fuel hard training. Two diets with equal calories can feel and perform very differently.</p><h3>How do I calculate my macros?</h3><p>Find your TDEE, adjust for your goal, set protein near 1.6&ndash;2.2 g/kg, set fat around 0.7&ndash;1 g/kg, then fill the remaining calories with carbohydrate. This calculator does that maths for you from your details and goal.</p>
+<h2>Related calculators</h2><p><a href="/" data-link>TDEE calculator</a> &middot; <a href="/calorie-deficit-calculator/" data-link>Calorie deficit calculator</a> &middot; <a href="/calorie-surplus-calculator/" data-link>Calorie surplus calculator</a> &middot; <a href="/maintenance-calorie-calculator/" data-link>Maintenance calorie calculator</a></p>
+<p class="calc-note"><strong>Please note:</strong> results are estimates for general education, not medical advice. See our <a href="/disclaimer/" data-link>medical disclaimer</a>. Last updated December 12, 2026 by Khalid Rauf Khan, founder.</p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>

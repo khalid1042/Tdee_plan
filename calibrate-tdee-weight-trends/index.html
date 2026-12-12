@@ -5,20 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adaptive TDEE Calculator: Calibrate With Weight Trends</title>
-  <meta name="description" content="Free adaptive TDEE calculator using daily calorie intake and morning body-weight logs to compute your observed expenditure.">
+  <meta name="description" content="Adaptive TDEE calculator that finds your real maintenance calories from 14 days of food and weight logs. Free, private, and runs in your browser.">
   <link rel="canonical" href="https://tdeecalculater.com/calibrate-tdee-weight-trends/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
   <meta property="og:title" content="Adaptive TDEE Calculator: Calibrate With Weight Trends">
-  <meta property="og:description" content="Free adaptive TDEE calculator using daily calorie intake and morning body-weight logs to compute your observed expenditure.">
+  <meta property="og:description" content="Adaptive TDEE calculator that finds your real maintenance calories from 14 days of food and weight logs. Free, private, and runs in your browser.">
   <meta property="og:url" content="https://tdeecalculater.com/calibrate-tdee-weight-trends/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/images/og-calibrate-tdee-weight-trends.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
   <meta name="twitter:title" content="Adaptive TDEE Calculator: Calibrate With Weight Trends">
-  <meta name="twitter:description" content="Free adaptive TDEE calculator using daily calorie intake and morning body-weight logs to compute your observed expenditure.">
+  <meta name="twitter:description" content="Adaptive TDEE calculator that finds your real maintenance calories from 14 days of food and weight logs. Free, private, and runs in your browser.">
   <meta name="twitter:image" content="https://tdeecalculater.com/images/og-calibrate-tdee-weight-trends.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -85,7 +85,10 @@
             "@id": "https://tdeecalculater.com/#organization",
             "name": "TDEE Calculator",
             "alternateName": "tdeecalculater.com",
-            "url": "https://tdeecalculater.com/"
+            "url": "https://tdeecalculater.com/",
+            "founder": {
+                "@id": "https://tdeecalculater.com/#author"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -117,6 +120,68 @@
                 "price": "0",
                 "priceCurrency": "USD"
             }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/calibrate-tdee-weight-trends/#webpage",
+            "url": "https://tdeecalculater.com/calibrate-tdee-weight-trends/",
+            "name": "Adaptive TDEE Calibration Lab",
+            "description": "Adaptive TDEE calculator that finds your real maintenance calories from 14 days of food and weight logs. Free, private, and runs in your browser.",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "author": {
+                "@id": "https://tdeecalculater.com/#author"
+            },
+            "dateModified": "2026-12-12",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://tdeecalculater.com/#author",
+            "name": "Khalid Rauf Khan",
+            "jobTitle": "Founder",
+            "worksFor": {
+                "@id": "https://tdeecalculater.com/#organization"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/calibrate-tdee-weight-trends/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How accurate are TDEE calculators?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Formula calculators are useful starting estimates, but individual error of a few hundred calories per day is common because activity and metabolism vary. Calibrating with two to four weeks of intake and weight trend usually beats any formula for your personal target."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How often should I recalculate my TDEE?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Recalculate after a weight change of about 3&ndash;5 kg, a major activity change, or when progress stalls for three to four weeks despite consistent tracking. During a long diet or bulk, checking monthly keeps targets honest."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Why does my calibrated TDEE differ from the formula?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Formulas use population averages for resting burn and activity. Your muscle mass, job, steps, sleep, and tracking habits are individual. A difference of 100&ndash;300 calories is normal and is exactly what calibration is designed to reveal."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is my data sent anywhere?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. The calibration lab runs entirely in your browser. Your food and weight logs are not uploaded to a server, which makes it safe to paste real personal data and experiment with sample data first."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -249,6 +314,22 @@
     </div>
       <div id="silo-body" class="article-body">
 <p class="calc-intro"><strong>What this does:</strong> finds your real daily burn from your own food and weight logs &mdash; more personal than any formula. <strong>What you need:</strong> what you ate and your morning weight for about 14 days. Everything stays private in your browser.</p>
+<h2>What is adaptive TDEE?</h2>
+<p>Adaptive TDEE is your maintenance calories estimated from real life instead of a formula: average calories eaten, adjusted for how your body weight actually changed. If you ate 2,500 calories daily and your average weight stayed flat, your true TDEE is near 2,500 &mdash; whatever any calculator predicted.</p>
+<h2>How does calibration work?</h2>
+<p>Log daily intake and morning weight for about 14&ndash;28 days. The lab compares rolling 7-day weight averages to cancel water-weight noise, converts weight change to energy (about 7,700 calories per kilogram of fat tissue), and solves for the expenditure that explains your trend. Longer, consistent logs give a tighter estimate.</p>
+<h2>Worked example</h2>
+<p>Suppose you average 2,300 calories per day for 14 days and your 7-day average weight falls by 0.5 kg. That loss represents about 3,850 calories over the period, or roughly 275 calories per day. Your observed TDEE is therefore about 2,300 + 275 = <strong>2,575 calories per day</strong> &mdash; use that, not the formula guess, to set your next target.</p>
+<h2>How to get a reliable result</h2>
+<ul>
+<li>Weigh each morning after the bathroom, before eating, and log honestly &mdash; including weekends.</li>
+<li>Keep activity broadly normal; a sudden step or training change shifts true TDEE.</li>
+<li>Fourteen days is a minimum; 28 days is better, especially for women with monthly water-weight cycles.</li>
+<li>Start from the <a href="/" data-link>formula TDEE estimate</a>, then let calibration correct it.</li>
+</ul>
+<h2>Frequently Asked Questions</h2><h3>How accurate are TDEE calculators?</h3><p>Formula calculators are useful starting estimates, but individual error of a few hundred calories per day is common because activity and metabolism vary. Calibrating with two to four weeks of intake and weight trend usually beats any formula for your personal target.</p><h3>How often should I recalculate my TDEE?</h3><p>Recalculate after a weight change of about 3&ndash;5 kg, a major activity change, or when progress stalls for three to four weeks despite consistent tracking. During a long diet or bulk, checking monthly keeps targets honest.</p><h3>Why does my calibrated TDEE differ from the formula?</h3><p>Formulas use population averages for resting burn and activity. Your muscle mass, job, steps, sleep, and tracking habits are individual. A difference of 100&ndash;300 calories is normal and is exactly what calibration is designed to reveal.</p><h3>Is my data sent anywhere?</h3><p>No. The calibration lab runs entirely in your browser. Your food and weight logs are not uploaded to a server, which makes it safe to paste real personal data and experiment with sample data first.</p>
+<h2>Related calculators</h2><p><a href="/" data-link>TDEE calculator</a> &middot; <a href="/maintenance-calorie-calculator/" data-link>Maintenance calorie calculator</a> &middot; <a href="/calorie-deficit-calculator/" data-link>Calorie deficit calculator</a> &middot; <a href="/accurate-activity-factor-questionnaire/" data-link>Activity level calculator</a></p>
+<p class="calc-note"><strong>Please note:</strong> results are estimates for general education, not medical advice. See our <a href="/disclaimer/" data-link>medical disclaimer</a>. Last updated December 12, 2026 by Khalid Rauf Khan, founder.</p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>

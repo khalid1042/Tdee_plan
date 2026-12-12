@@ -5,20 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BMR Calculator: Calculate Basal Metabolic Rate Online</title>
-  <meta name="description" content="Free Basal Metabolic Rate (BMR) calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight for instant daily resting calorie estimates.">
+  <meta name="description" content="Free BMR calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight to estimate resting daily calories.">
   <link rel="canonical" href="https://tdeecalculater.com/bmr-calculator/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph -->
   <meta property="og:title" content="BMR Calculator: Calculate Basal Metabolic Rate Online">
-  <meta property="og:description" content="Free Basal Metabolic Rate (BMR) calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight for instant daily resting calorie estimates.">
+  <meta property="og:description" content="Free BMR calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight to estimate resting daily calories.">
   <meta property="og:url" content="https://tdeecalculater.com/bmr-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://tdeecalculater.com/images/og-bmr-calculator.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@tdeecalculator">
   <meta name="twitter:title" content="BMR Calculator: Calculate Basal Metabolic Rate Online">
-  <meta name="twitter:description" content="Free Basal Metabolic Rate (BMR) calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight for instant daily resting calorie estimates.">
+  <meta name="twitter:description" content="Free BMR calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight to estimate resting daily calories.">
   <meta name="twitter:image" content="https://tdeecalculater.com/images/og-bmr-calculator.png">
   
   <!-- Sitemap Link for Crawlers -->
@@ -85,7 +85,10 @@
             "@id": "https://tdeecalculater.com/#organization",
             "name": "TDEE Calculator",
             "alternateName": "tdeecalculater.com",
-            "url": "https://tdeecalculater.com/"
+            "url": "https://tdeecalculater.com/",
+            "founder": {
+                "@id": "https://tdeecalculater.com/#author"
+            }
         },
         {
             "@type": "BreadcrumbList",
@@ -117,6 +120,76 @@
                 "price": "0",
                 "priceCurrency": "USD"
             }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://tdeecalculater.com/bmr-calculator/#webpage",
+            "url": "https://tdeecalculater.com/bmr-calculator/",
+            "name": "BMR Calculator",
+            "description": "Free BMR calculator using Mifflin-St Jeor and Katch-McArdle equations. Enter age, sex, height, and weight to estimate resting daily calories.",
+            "isPartOf": {
+                "@id": "https://tdeecalculater.com/#website"
+            },
+            "author": {
+                "@id": "https://tdeecalculater.com/#author"
+            },
+            "dateModified": "2026-12-12",
+            "inLanguage": "en-US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://tdeecalculater.com/#author",
+            "name": "Khalid Rauf Khan",
+            "jobTitle": "Founder",
+            "worksFor": {
+                "@id": "https://tdeecalculater.com/#organization"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://tdeecalculater.com/bmr-calculator/#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "What is a normal BMR?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "There is no single normal BMR, because it depends on sex, age, height, and weight. Many adult women fall roughly between 1,200 and 1,500 calories per day and many adult men between 1,600 and 1,900, but your own calculated value matters more than any average."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does BMR change with age?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. BMR usually falls slowly with age, mainly because muscle mass tends to decline. The Mifflin-St Jeor equation subtracts about 5 calories per day for each year of age, so keeping muscle with resistance training helps protect your resting burn."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Which BMR formula is most accurate?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "For most adults, Mifflin-St Jeor is considered the most reliable prediction equation and is the default here. Katch-McArdle can be better if you accurately know your body fat percentage, especially if you are lean and muscular. All formulas give estimates, not measurements."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Should I eat at my BMR to lose weight?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. BMR does not include activity, so eating only your BMR creates a very large deficit that is hard to sustain and can cost muscle. Base your target on TDEE instead, then subtract a moderate deficit with the calorie deficit calculator."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How can I increase my BMR?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "The main lever is muscle mass: more lean tissue burns more calories at rest. Resistance training, enough protein, and avoiding very aggressive diets help. Sleep and overall health also matter, but no food or supplement meaningfully raises BMR on its own."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -230,6 +303,19 @@
     </div>
       <div id="silo-body" class="article-body">
 <p class="calc-intro"><strong>What this does:</strong> shows the calories your body burns at complete rest, before any movement. <strong>What you need:</strong> age, height, and weight. Body fat % is optional &mdash; add it only if you know it. To include daily activity, use the <a href="/" data-link>main TDEE calculator</a>.</p>
+<h2>What is BMR (basal metabolic rate)?</h2>
+<p>BMR is the number of calories your body burns at complete rest to keep you alive &mdash; breathing, heartbeat, body temperature, and cell repair. It is usually the largest part of your total daily energy expenditure (TDEE), often about 60&ndash;70% for a typical adult.</p>
+<h2>How does this BMR calculator work?</h2>
+<p>By default it uses the <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin-St Jeor equation (PubMed)</a>, the equation most dietitians use for resting energy needs:</p>
+<p><strong>Men:</strong> BMR = 10 &times; weight (kg) + 6.25 &times; height (cm) &minus; 5 &times; age + 5<br><strong>Women:</strong> BMR = 10 &times; weight (kg) + 6.25 &times; height (cm) &minus; 5 &times; age &minus; 161</p>
+<p>If you enter body fat percentage, the calculator can also use the Katch-McArdle equation, which is based on lean body mass and can suit lean, muscular people better.</p>
+<h2>Worked example</h2>
+<p>A 30-year-old man who weighs 80 kg and is 180 cm tall: BMR = 800 + 1,125 &minus; 150 + 5 = <strong>1,780 calories per day</strong> at rest. A 30-year-old woman at 65 kg and 165 cm: BMR = 650 + 1,031 &minus; 150 &minus; 161 = about <strong>1,370 calories per day</strong>. Multiply BMR by an activity factor to get TDEE &mdash; for example, 1,780 &times; 1.55 (moderately active) = about 2,759 calories per day.</p>
+<h2>BMR vs TDEE: what is the difference?</h2>
+<p>BMR is resting burn only. TDEE is everything you burn in a full day: BMR plus daily movement, exercise, and the energy used to digest food. Eating at your BMR is almost always too little; use TDEE &mdash; your <a href="/maintenance-calorie-calculator/" data-link>maintenance calories</a> &mdash; to plan meals.</p>
+<h2>Frequently Asked Questions</h2><h3>What is a normal BMR?</h3><p>There is no single normal BMR, because it depends on sex, age, height, and weight. Many adult women fall roughly between 1,200 and 1,500 calories per day and many adult men between 1,600 and 1,900, but your own calculated value matters more than any average.</p><h3>Does BMR change with age?</h3><p>Yes. BMR usually falls slowly with age, mainly because muscle mass tends to decline. The Mifflin-St Jeor equation subtracts about 5 calories per day for each year of age, so keeping muscle with resistance training helps protect your resting burn.</p><h3>Which BMR formula is most accurate?</h3><p>For most adults, Mifflin-St Jeor is considered the most reliable prediction equation and is the default here. Katch-McArdle can be better if you accurately know your body fat percentage, especially if you are lean and muscular. All formulas give estimates, not measurements.</p><h3>Should I eat at my BMR to lose weight?</h3><p>No. BMR does not include activity, so eating only your BMR creates a very large deficit that is hard to sustain and can cost muscle. Base your target on TDEE instead, then subtract a moderate deficit with the calorie deficit calculator.</p><h3>How can I increase my BMR?</h3><p>The main lever is muscle mass: more lean tissue burns more calories at rest. Resistance training, enough protein, and avoiding very aggressive diets help. Sleep and overall health also matter, but no food or supplement meaningfully raises BMR on its own.</p>
+<h2>Related calculators</h2><p><a href="/" data-link>TDEE calculator</a> &middot; <a href="/maintenance-calorie-calculator/" data-link>Maintenance calorie calculator</a> &middot; <a href="/calorie-deficit-calculator/" data-link>Calorie deficit calculator</a> &middot; <a href="/accurate-activity-factor-questionnaire/" data-link>Activity level calculator</a></p>
+<p class="calc-note"><strong>Please note:</strong> results are estimates for general education, not medical advice. See our <a href="/disclaimer/" data-link>medical disclaimer</a>. Last updated December 12, 2026 by Khalid Rauf Khan, founder.</p>
       </div>
       <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
         <a href="/" class="btn-secondary">← Back to Main TDEE Calculator</a>

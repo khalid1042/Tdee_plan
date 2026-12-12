@@ -420,8 +420,8 @@ const expectedRedirects = [
 ];
 assert(expectedRedirects.every(line => htaccessContent.includes(line)), 'All 301 redirects for removed guides & legacy calculators exist in .htaccess');
 
-// Verify zero FAQ/Article bloat on homepage and zero utm_source leaks
-assert(!indexHtmlForGA4.includes('Topical SEO Content Hub') && !indexHtmlForGA4.includes('"@type": "FAQPage"'), 'Homepage contains calculators only with article/FAQ sections removed');
+// Homepage carries AEO answer sections (master SEO prompt 2026-12-12), still no blog hub
+assert(!indexHtmlForGA4.includes('Topical SEO Content Hub') && indexHtmlForGA4.includes('"@type": "FAQPage"') && indexHtmlForGA4.includes('Frequently Asked Questions') && !indexHtmlForGA4.includes('href="/blog/'), 'Homepage has FAQ answer section with FAQPage schema and no blog links');
 
 let utmLeakFound = false;
 let domainTypoFound = false;
