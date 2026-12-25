@@ -137,10 +137,11 @@ const routes = [
   '/blog/what-is-tdee-and-how-it-works/',
   '/blog/how-to-calculate-your-tdee/',
   '/blog/tdee-vs-bmr-difference/',
-  '/blog/how-many-calories-to-lose-weight/'
+  '/blog/how-many-calories-to-lose-weight/',
+  '/blog/how-to-calculate-maintenance-calories/'
 ];
 
-assert(routes.length === 23, 'Total canonical calculator, legal & blog routes inventory equals 23');
+assert(routes.length === 24, 'Total canonical calculator, legal & blog routes inventory equals 24');
 
 let allPagesExist = true;
 let allCanonicalValid = true;
@@ -296,7 +297,7 @@ assert(fs.existsSync(sitemapPath), 'sitemap.xml exists in root directory');
 const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 const sitemapUrls = [...sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 
-assert(sitemapUrls.length === 23, `sitemap.xml contains exactly 23 canonical URLs (Found: ${sitemapUrls.length})`);
+assert(sitemapUrls.length === 24, `sitemap.xml contains exactly 24 canonical URLs (Found: ${sitemapUrls.length})`);
 
 const expectedSitemapUrls = routes.map(r => `https://tdeecalculater.com${r}`);
 const missingSitemapUrls = expectedSitemapUrls.filter(u => !sitemapUrls.includes(u));
@@ -409,15 +410,16 @@ ssrCalculatorRoutes.forEach(r => {
 });
 assert(allCalcSsrMounted, 'All 9 dedicated calculator/tool routes ship with static SSR calculator HTML');
 
-// Weekly blog relaunched 2026-12-12: hub + Blog 1 exist; Blog 2 added 2026-12-15; Blog 3 added 2026-12-18; Blog 4 added 2026-12-22; old removed pages stay removed
+// Weekly blog relaunched 2026-12-12: hub + Blog 1 exist; Blog 2 added 2026-12-15; Blog 3 added 2026-12-18; Blog 4 added 2026-12-22; Blog 5 added 2026-12-25; old removed pages stay removed
 const removedPaths = ['tdee-for-weight-gain', 'tdee-for-muscle-building', 'healthy-food-and-healthy-life', 'how-we-calculate', 'sources', 'editorial-policy'];
 const allRemoved = removedPaths.every(p => !fs.existsSync(path.join(ROOT_DIR, p)));
 const blogRelaunched = fs.existsSync(path.join(ROOT_DIR, 'blog', 'index.html'))
   && fs.existsSync(path.join(ROOT_DIR, 'blog', 'what-is-tdee-and-how-it-works', 'index.html'))
   && fs.existsSync(path.join(ROOT_DIR, 'blog', 'how-to-calculate-your-tdee', 'index.html'))
   && fs.existsSync(path.join(ROOT_DIR, 'blog', 'tdee-vs-bmr-difference', 'index.html'))
-  && fs.existsSync(path.join(ROOT_DIR, 'blog', 'how-many-calories-to-lose-weight', 'index.html'));
-assert(allRemoved && blogRelaunched, 'Blog hub + Blogs 1-4 exist; old removed guide directories stay removed');
+  && fs.existsSync(path.join(ROOT_DIR, 'blog', 'how-many-calories-to-lose-weight', 'index.html'))
+  && fs.existsSync(path.join(ROOT_DIR, 'blog', 'how-to-calculate-maintenance-calories', 'index.html'));
+assert(allRemoved && blogRelaunched, 'Blog hub + Blogs 1-5 exist; old removed guide directories stay removed');
 
 // Verify redirects in .htaccess cover removed guides and legacy calculators
 const htaccessContent = fs.readFileSync(path.join(ROOT_DIR, '.htaccess'), 'utf8');
