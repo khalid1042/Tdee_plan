@@ -609,7 +609,7 @@ ${routeData.content || ''}
     "description": pageDesc,
     "isPartOf": { "@id": "https://tdeecalculater.com/#website" },
     "author": { "@id": "https://tdeecalculater.com/#author" },
-    "dateModified": "2026-12-12",
+    "dateModified": routeData.dateModified || "2026-12-12",
     "inLanguage": "en-US"
   });
   graphNodes.push({
@@ -711,13 +711,13 @@ for (const [oldPath, newPath] of Object.entries(legacyRedirects)) {
 function generateSitemapXml() {
   const sitemapConfig = {
     '/': { priority: '1.0', changefreq: 'daily', lastmod: '2026-12-12' },
-    '/bmr-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
-    '/maintenance-calorie-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
-    '/calorie-deficit-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/bmr-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-30' },
+    '/maintenance-calorie-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-30' },
+    '/calorie-deficit-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-30' },
     '/calorie-surplus-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
-    '/macro-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
-    '/calories-burned-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
-    '/calibrate-tdee-weight-trends/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
+    '/macro-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-30' },
+    '/calories-burned-calculator/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-30' },
+    '/calibrate-tdee-weight-trends/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-30' },
     '/accurate-activity-factor-questionnaire/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
     '/tdee-calculator-rest-training-day-macros/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
     '/about/': { priority: '0.5', changefreq: 'monthly', lastmod: '2026-12-12' },
@@ -727,9 +727,10 @@ function generateSitemapXml() {
     '/disclaimer/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
     '/cookie-policy/': { priority: '0.3', changefreq: 'yearly', lastmod: '2026-12-12' },
     '/calculators/': { priority: '0.8', changefreq: 'weekly', lastmod: '2026-12-12' },
-    '/how-to-use-tdee-calculator/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' },
+    '/how-to-use-tdee-calculator/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-30' },
     '/blog/': { priority: '0.7', changefreq: 'weekly', lastmod: '2026-12-12' },
-    '/blog/what-is-tdee-and-how-it-works/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' }
+    '/blog/what-is-tdee-and-how-it-works/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-12' },
+    '/blog/mifflin-st-jeor-equation/': { priority: '0.7', changefreq: 'monthly', lastmod: '2026-12-30' }
   };
   // Auto-add any route missing from the config (future blog posts)
   for (const [route, routeData] of Object.entries(routes)) {

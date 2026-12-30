@@ -14,7 +14,6 @@
     { "source": "/tdee-for-muscle-building/", "destination": "/calorie-surplus-calculator/", "permanent": true },
     { "source": "/blog/tdee-for-weight-loss/", "destination": "/calorie-deficit-calculator/", "permanent": true },
     { "source": "/blog/tdee-vs-bmr/", "destination": "/bmr-calculator/", "permanent": true },
-    { "source": "/blog/mifflin-st-jeor-equation/", "destination": "/bmr-calculator/", "permanent": true },
     { "source": "/what-is-tdee/", "destination": "/", "permanent": true },
     { "source": "/blog/what-is-tdee/", "destination": "/", "permanent": true },
     { "source": "/how-to-calculate-tdee/", "destination": "/", "permanent": true },
